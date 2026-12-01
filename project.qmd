@@ -25,7 +25,7 @@ alongside parks with millions of visits.
 library(tidyverse)
 
 annual_visits <- read_csv(
-  "nps_annual_visits_1979_2025.csv",
+  "nps_data/nps_annual_visits_1979_2025.csv",
   show_col_types = FALSE
 )
 

@@ -9,18 +9,18 @@ project:
     - about.qmd
 
 website:
-  title: "National Parks"
+  title: "The National Park Journal"
   navbar:
-    title: "National Park Visitation Through the Years"
+    title: "The National Park Journal: Tracking Visits & Popularity"
     left:
       - href: index.qmd
-        text: Home
+        text: The Big Picture
       - href: explore.qmd
-        text: Park Attendance
+        text: Find Your Park
       - href: map.qmd
-        text: Park Map
+        text: Map
       - href: top-parks.qmd
-        text: Top Parks Over Time
+        text: Top Parks
       - href: story.qmd
         text: Shifts After 2020
       - href: about.qmd

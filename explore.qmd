@@ -1,6 +1,6 @@
 ---
-title: "Explore by Park"
-subtitle: "Compare annual visitation and system rank for individual NPS units"
+title: "Find Your Park: Individual Attendance"
+subtitle: "Annual visitation trajectories, system rank, and seasonal patterns across National Park Service units"
 execute:
   echo: false
   warning: false
@@ -26,7 +26,7 @@ library(jsonlite)
 library(htmltools)
 
 annual_visits <- read_csv(
-  "nps_annual_visits_1979_2025.csv",
+  "nps_data/nps_annual_visits_1979_2025.csv",
   show_col_types = FALSE
 ) |>
   filter(year >= 2000, year <= 2025) |>
@@ -40,7 +40,7 @@ annual_visits <- read_csv(
     )
   ) |>
   left_join(
-    read_csv("nps_locations.csv", show_col_types = FALSE),
+    read_csv("nps_data/nps_locations.csv", show_col_types = FALSE),
     by = "park"
   ) |>
   group_by(year) |>
@@ -986,7 +986,7 @@ available NPS exports.
 #| column: page-inset
 
 monthly_exports <- list.files(
-  "monthly_data",
+  "nps_data/monthly_data",
   pattern = "^Query Builder for Public Use Statistics.*\\.csv$",
   full.names = TRUE
 )

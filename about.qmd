@@ -1,19 +1,37 @@
 ---
 title: "About"
+subtitle: "Data sources, scope, and notes on National Park Service visitation numbers"
 ---
 
-::: {.card style="background-color:#F3EFE4; border:1px solid #D5D2C4; border-radius:12px; padding:22px 26px; margin-bottom:24px; box-shadow:0 3px 12px rgba(30,56,43,0.04);"}
+::: {.card style="background-color:#F3EFE4; border:1px solid #D5D2C4; border-radius:12px; padding:20px 24px; margin-bottom:20px;"}
+### Project Overview
+
+This project tracks attendance and popularity patterns across U.S. National Park Service (NPS) units from 2000 to 2025. It looks at how visitation changes over time, which parks draw the largest crowds, how attendance shifts month-to-month, and how visits recovered following the 2020 pandemic.
+:::
+
+::: {.card style="background-color:#F3EFE4; border:1px solid #D5D2C4; border-radius:12px; padding:20px 24px; margin-bottom:20px;"}
+### Data & Scope
+
+- **System-Wide Scope:** As of 2025, the National Park System includes **429 official units**. Our historical dataset covers the 400 units that report public recreation visits between 2000 and 2025, totaling 9,612 park-year observations.
+- **Specialized 87-Park Database:** Because the 429 units range from tiny single-building historic sites to multi-million-acre wilderness areas, we made a methodological decision to create a specialized database of **87 focused units**. This cohort includes all 63 congressionally designated National Parks and Preserves, plus 24 high-profile exceptions (such as the Blue Ridge Parkway, Cape Cod National Seashore, and the Lincoln Memorial) that represent America's most visited and recognizable public lands.
+- **Monthly Data:** Monthly recreation visit reports from the NPS stats portal used for state and seasonal comparisons.
+- **Sources:** [NPS IRMA Portal](https://irma.nps.gov/Stats/) and the [NPS Visitor Use Statistics Dashboard](https://www.nps.gov/subjects/socialscience/visitor-use-statistics-dashboard.htm).
+:::
+
+::: {.card style="background-color:#F3EFE4; border:1px solid #D5D2C4; border-radius:12px; padding:20px 24px; margin-bottom:20px;"}
+### Notes on the Numbers
+
+1. **Visits vs. People:** NPS counts *recreation visits* (entries onto park land), not individual unique visitors. Entering a park three days in a row counts as three visits.
+2. **Counting Methods:** Units use different estimation methods (road counters, permits, gate tallies) that can be revised over time.
+3. **Parkways:** Roadways like the Blue Ridge Parkway record high numbers partly because they serve both recreational travelers and everyday local traffic.
+:::
+
+::: {.card style="background-color:#F3EFE4; border:1px solid #D5D2C4; border-radius:12px; padding:20px 24px;"}
 ### About the Author
 
-This project was created by **Alexa Titherington** as a final data science project at [New College of Florida](https://www.ncf.edu).
+Created by **Alexa Titherington** as a data science project at [New College of Florida](https://www.ncf.edu).
 
 - **Contact:** [a.titherington30@ncf.edu](mailto:a.titherington30@ncf.edu)
 - **GitHub:** [github.com/alexajt](https://github.com/alexajt)
-- **Project Repository:** [github.com/alexajt/national-parks](https://github.com/alexajt/national-parks)
-:::
-
-::: {.card style="background-color:#F3EFE4; border:1px solid #D5D2C4; border-radius:12px; padding:22px 26px; box-shadow:0 3px 12px rgba(30,56,43,0.04);"}
-### Data and Purpose
-
-This project uses NPS-reported annual recreation visits to compare visitation across units and years. The 2000–2025 dataset contains 9,612 park-year records from 400 units. Counts represent reported visits, not unique people; reporting units and counting methods can vary. Data: [NPS IRMA Stats Portal](https://irma.nps.gov/Stats/) and [NPS Visitor Use Statistics Dashboard](https://www.nps.gov/subjects/socialscience/visitor-use-statistics-dashboard.htm).
+- **Repository:** [github.com/alexajt/national-parks](https://github.com/alexajt/national-parks)
 :::

@@ -1,5 +1,5 @@
 ---
-title: "Top Parks Over Time"
+title: "Top Parks"
 subtitle: "Watch the ranking of the 10 busiest National Park Service units change from 2000 to 2025"
 execute:
   echo: false
@@ -14,7 +14,7 @@ library(tidyverse)
 library(plotly)
 
 annual_visits <- read_csv(
-  "nps_annual_visits_1979_2025.csv",
+  "nps_data/nps_annual_visits_1979_2025.csv",
   show_col_types = FALSE
 ) |>
   filter(year >= 2000, year <= 2025)

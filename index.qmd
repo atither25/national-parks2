@@ -1,12 +1,14 @@
 ---
-title: "National Park Visitation Through the Years"
-subtitle: "Annual patterns from 2000 to 2025 across 9,612 park-year observations"
+title: "The Big Picture: System-Wide Visitation"
+subtitle: "Annual visitation patterns from 2000 to 2025 across 9,612 park-year observations"
 execute:
   echo: false
   warning: false
   message: false
 toc: false
 ---
+
+As of 2025, the National Park System encompasses **429 official units**, with 400 reporting public recreation visits in modern records. This project examines **2000–2025** attendance patterns across the full system, while establishing a specialized database of **87 curated units** (all 63 designated National Parks and Preserves, plus 24 high-profile parkways, memorials, and recreation areas) for focused analysis. You can explore individual parks on [Find Your Park](explore.qmd), view state totals on [Map](map.qmd), see the annual leaders on [Top Parks](top-parks.qmd), or look at post-pandemic recovery on [Shifts After 2020](story.qmd).
 
 ```{r}
 #| label: setup-home
@@ -16,7 +18,7 @@ library(plotly)
 set.seed(2026)
 
 annual_visits <- read_csv(
-  "nps_annual_visits_1979_2025.csv",
+  "nps_data/nps_annual_visits_1979_2025.csv",
   show_col_types = FALSE
 ) |>
   filter(year >= 2000, year <= 2025) |>
@@ -52,7 +54,7 @@ n_parks <- n_distinct(annual_visits$park)
 
 ## How Do Visits Vary Across Park Categories?
 
-Each dot is one NPS unit-year, colored by park category and nudged slightly around its year to reveal overlapping observations. Hover for the unit and visit count; drag horizontally to zoom. Use [Park Attendance](explore.qmd) for annual and monthly views, or [Visitation After 2020](story.qmd) for a fixed-period comparison.
+Each point below represents one NPS unit in a single calendar year, jittered slightly horizontally to reveal density. Points are categorized into four major NPS designations on a logarithmic scale. Hover over any dot to see the unit and visit count, or use the legend to isolate specific categories. You can also explore individual parks on [Find Your Park](explore.qmd), view state geographic totals on [Map by State](map.qmd), or follow post-pandemic recovery on [Shifts After 2020](story.qmd).
 
 ```{r}
 #| label: fig-park-visitation-by-type
@@ -151,25 +153,27 @@ p |>
   )
 ```
 
-## Key Takeaways (2000–2025)
+## National Park System Classifications
+
+The National Park System encompasses **429 official units as of 2025**, representing diverse congressional and administrative designations. In our system-wide analysis, reporting units are grouped into four main classifications:
 
 ::: {.row .g-3 .mt-2}
 ::: {.col-sm-6 .col-lg-3}
-::: {.card .h-100 style="background-color:#F3EFE4; border:1px solid #D5D2C4; border-top:4px solid #4A7C82; border-radius:10px; padding:16px 18px;"}
-<h4 style="font-size:1rem; margin-top:0; color:#1E382B;">Recreation Areas & Parkways</h4>
-<p style="font-size:1.55rem; font-weight:700; color:#4A7C82; margin:4px 0 6px 0;">1.09M</p>
+::: {.card .h-100 style="background-color:#F3EFE4; border:1px solid #D5D2C4; border-top:4px solid #2F6B48; border-radius:10px; padding:16px 18px;"}
+<h4 style="font-size:1rem; margin-top:0; color:#1E382B;">National Parks & Preserves</h4>
+<p style="font-size:1.45rem; font-weight:700; color:#2F6B48; margin:4px 0 6px 0;">520K median</p>
 <p style="font-size:0.84rem; color:#4A5B51; margin-bottom:0;">
-Median annual visits across 44 units (1,109 observations). Open scenic parkways and shorelines lead the system in typical volume.
+Large, congressionally designated natural landscapes known for scenic, geological, and ecological significance. Preserves share park characteristics but permit regulated hunting and trapping.
 </p>
 :::
 :::
 
 ::: {.col-sm-6 .col-lg-3}
-::: {.card .h-100 style="background-color:#F3EFE4; border:1px solid #D5D2C4; border-top:4px solid #2F6B48; border-radius:10px; padding:16px 18px;"}
-<h4 style="font-size:1rem; margin-top:0; color:#1E382B;">National Parks & Preserves</h4>
-<p style="font-size:1.55rem; font-weight:700; color:#2F6B48; margin:4px 0 6px 0;">520K</p>
+::: {.card .h-100 style="background-color:#F3EFE4; border:1px solid #D5D2C4; border-top:4px solid #4A7C82; border-radius:10px; padding:16px 18px;"}
+<h4 style="font-size:1rem; margin-top:0; color:#1E382B;">Recreation Areas & Parkways</h4>
+<p style="font-size:1.45rem; font-weight:700; color:#4A7C82; margin:4px 0 6px 0;">1.09M median</p>
 <p style="font-size:0.84rem; color:#4A5B51; margin-bottom:0;">
-Median annual visits across 76 units (1,953 observations). Flagship natural parks draw sustained crowds, with leaders exceeding 10M visits.
+Units focused on outdoor water recreation, coastal shorelines, and scenic driving corridors. Open access and multi-entry road networks contribute to high annual volume.
 </p>
 :::
 :::
@@ -177,9 +181,9 @@ Median annual visits across 76 units (1,953 observations). Flagship natural park
 ::: {.col-sm-6 .col-lg-3}
 ::: {.card .h-100 style="background-color:#F3EFE4; border:1px solid #D5D2C4; border-top:4px solid #C48347; border-radius:10px; padding:16px 18px;"}
 <h4 style="font-size:1rem; margin-top:0; color:#1E382B;">Historic Sites & Memorials</h4>
-<p style="font-size:1.55rem; font-weight:700; color:#C48347; margin:4px 0 6px 0;">113K</p>
+<p style="font-size:1.45rem; font-weight:700; color:#C48347; margin:4px 0 6px 0;">113K median</p>
 <p style="font-size:0.84rem; color:#4A5B51; margin-bottom:0;">
-Median annual visits across 208 units (4,922 observations). Over half of all reporting units preserve focused historical and memorial heritage.
+Sites dedicated to American history, military battlefields, and national commemorative memorials. These make up over half of all system units and emphasize education and preservation.
 </p>
 :::
 :::
@@ -187,9 +191,9 @@ Median annual visits across 208 units (4,922 observations). Over half of all rep
 ::: {.col-sm-6 .col-lg-3}
 ::: {.card .h-100 style="background-color:#F3EFE4; border:1px solid #D5D2C4; border-top:4px solid #A45D57; border-radius:10px; padding:16px 18px;"}
 <h4 style="font-size:1rem; margin-top:0; color:#1E382B;">National Monuments</h4>
-<p style="font-size:1.55rem; font-weight:700; color:#A45D57; margin:4px 0 6px 0;">97K</p>
+<p style="font-size:1.45rem; font-weight:700; color:#A45D57; margin:4px 0 6px 0;">97K median</p>
 <p style="font-size:0.84rem; color:#4A5B51; margin-bottom:0;">
-Median annual visits across 72 units (1,628 observations). Protects landmark geological, archaeological, and cultural sites across the nation.
+Established primarily by Presidential proclamation under the Antiquities Act to protect specific historic landmarks, archaeological sites, or scientific resources.
 </p>
 :::
 :::

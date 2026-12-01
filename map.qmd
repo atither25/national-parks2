@@ -1,6 +1,6 @@
 ---
-title: "Explore Park Visitation Across the U.S."
-subtitle: "Compare monthly National Park Service attendance by state"
+title: "Map by State: Geographic Distribution"
+subtitle: "Explore monthly National Park Service attendance and regional concentrations across the United States"
 execute:
   echo: false
   warning: false
@@ -27,7 +27,7 @@ state_lookup <- tibble(
 )
 
 monthly_exports <- list.files(
-  "monthly_data",
+  "nps_data/monthly_data",
   pattern = "^Query Builder for Public Use Statistics.*\\.csv$",
   full.names = TRUE
 )
