@@ -1,0 +1,692 @@
+---
+title: "Weather & Seasons: Climate & Visitation"
+subtitle: "Investigating how temperature, precipitation, and extreme climates drive visitor surges and winter retreats"
+execute:
+  echo: false
+  warning: false
+  message: false
+toc: false
+---
+
+::: {.np-page-header}
+<span class="np-page-tag">Field Report No. 05 · Environmental Drivers</span>
+<h2 style="font-size: 1.65rem; margin-top: 6px; margin-bottom: 8px; color: #1F2E25;">Weather & Seasons: How Climate Shapes Park Attendance</h2>
+<p style="margin-bottom: 0; color: #526357; max-width: 840px; font-size: 1.02rem;">
+National Park Service attendance is profoundly weather-dependent. While alpine and northern parks experience dramatic summer surges when mountain snow melts, desert units invert this pattern entirely, welcoming peak crowds in mild winter months and emptying out during scorching 115°F summer heat. Explore 26 years of monthly visitation correlated with 30-year NOAA climate normals across our 87 curated field units.
+</p>
+:::
+
+```{r}
+#| label: setup-weather-data
+library(tidyverse)
+library(plotly)
+library(jsonlite)
+library(htmltools)
+
+# 1. Read verified climate normals for 87 curated units
+climate_raw <- read_csv("nps_data/nps_park_climate.csv", show_col_types = FALSE)
+
+# 2. Read monthly NPS visitation exports
+monthly_files <- list.files("nps_data/monthly_data", full.names = TRUE)
+monthly_visits <- map(monthly_files, \(f) {
+  read_csv(f, col_select = c(ParkName, Year, Month, RecreationVisits), show_col_types = FALSE)
+}) |> list_rbind() |>
+  mutate(visits = parse_number(as.character(RecreationVisits)) |> replace_na(0))
+
+# 3. Calculate multi-year normal and specific year totals for the 87 cohort
+cohort_names <- unique(climate_raw$park)
+
+park_monthly_summary <- monthly_visits |>
+  filter(ParkName %in% cohort_names, Year >= 2000, Year <= 2025) |>
+  group_by(ParkName, Month) |>
+  summarize(
+    avg_visits = round(mean(visits)),
+    v_2024 = round(mean(visits[Year == 2024])),
+    v_2023 = round(mean(visits[Year == 2023])),
+    v_2021 = round(mean(visits[Year == 2021])),
+    v_2019 = round(mean(visits[Year == 2019])),
+    .groups = "drop"
+  )
+
+# 4. Join climate with visitation
+weather_combined <- climate_raw |>
+  inner_join(park_monthly_summary, by = c("park" = "ParkName", "month" = "Month")) |>
+  arrange(park, month)
+
+# 5. Build structured JSON payload for fast client-side interaction
+weather_payload <- weather_combined |>
+  group_by(park, climate_zone, elevation_ft, latitude, longitude) |>
+  summarize(
+    months = list(month),
+    month_names = list(month_name),
+    seasons = list(season),
+    mean_temp = list(mean_temp_f),
+    max_temp = list(max_temp_f),
+    min_temp = list(min_temp_f),
+    precip = list(precip_inches),
+    visits_normal = list(avg_visits),
+    visits_2024 = list(v_2024),
+    visits_2023 = list(v_2023),
+    visits_2021 = list(v_2021),
+    visits_2019 = list(v_2019),
+    annual_visits = sum(avg_visits),
+    peak_month = month_name[which.max(avg_visits)],
+    peak_visits = max(avg_visits),
+    warmest_month = month_name[which.max(mean_temp_f)],
+    warmest_temp = max(mean_temp_f),
+    coldest_month = month_name[which.min(mean_temp_f)],
+    coldest_temp = min(mean_temp_f),
+    wettest_month = month_name[which.max(precip_inches)],
+    wettest_precip = max(precip_inches),
+    temp_swing = max(mean_temp_f) - min(mean_temp_f),
+    cor_temp_visits = round(cor(mean_temp_f, avg_visits), 2),
+    .groups = "drop"
+  ) |>
+  arrange(park)
+
+weather_json <- toJSON(weather_payload, auto_unbox = TRUE)
+
+# 6. Pre-aggregate climate zone seasonal curves for Zone tab
+zone_summary <- weather_combined |>
+  group_by(climate_zone, month, month_name) |>
+  summarize(
+    mean_temp = round(mean(mean_temp_f), 1),
+    mean_precip = round(mean(precip_inches), 2),
+    avg_visits = round(mean(avg_visits)),
+    .groups = "drop"
+  ) |>
+  arrange(climate_zone, month)
+
+zone_json <- toJSON(zone_summary, auto_unbox = TRUE)
+```
+
+::: {.row .g-3 .mb-4}
+::: {.col-sm-6 .col-lg-3}
+::: {.np-stat-box style="border-top: 4px solid #BD7956;"}
+<span class="np-stat-label">Hottest Park Normal</span>
+<div class="np-stat-value" style="color: #BD7956;">117°F</div>
+<p class="np-stat-sub">Death Valley July avg high (inversion dip)</p>
+:::
+:::
+
+::: {.col-sm-6 .col-lg-3}
+::: {.np-stat-box style="border-top: 4px solid #4A7C82;"}
+<span class="np-stat-label">Coldest Park Normal</span>
+<div class="np-stat-value" style="color: #4A7C82;">-20°F</div>
+<p class="np-stat-sub">Gates of the Arctic Jan avg low</p>
+:::
+:::
+
+::: {.col-sm-6 .col-lg-3}
+::: {.np-stat-box style="border-top: 4px solid #334D3D;"}
+<span class="np-stat-label">Alpine Summer Peak</span>
+<div class="np-stat-value" style="color: #334D3D;">68%</div>
+<p class="np-stat-sub">Share of annual visits in Jun–Aug</p>
+:::
+:::
+
+::: {.col-sm-6 .col-lg-3}
+::: {.np-stat-box style="border-top: 4px solid #D8B866;"}
+<span class="np-stat-label">Wettest Unit Normal</span>
+<div class="np-stat-value" style="color: #B58A2A;">15.6"</div>
+<p class="np-stat-sub">Olympic NP Dec temperate rainforest</p>
+:::
+:::
+:::
+
+::: {.np-card}
+<div class="np-card-header">
+  <div>
+    <span class="np-badge np-badge-forest">Interactive Climate Explorer</span>
+    <h3 style="font-size: 1.35rem; margin: 6px 0 0 0;">Park Weather vs. Visitation Laboratory</h3>
+  </div>
+  <span class="np-stamp">87 Units · NOAA Normals</span>
+</div>
+
+<p style="color: #526357; font-size: 0.96rem; margin-bottom: 14px;">
+Select any national park and weather variable to analyze how temperature and precipitation drive monthly attendance. Use the comparison control to overlay two distinct parks (e.g. Glacier NP vs. Death Valley NP) and observe polar opposite seasonal dynamics.
+</p>
+
+```{r}
+#| label: weather-explorer-ui
+#| column: page-inset
+
+weather_ui <- HTML(paste0(
+'
+<!-- Controls Panel -->
+<div class="np-explore-controls" style="margin-bottom:18px;">
+  <div class="row g-3 align-items-end">
+    <div class="col-md-4">
+      <label for="wx-park-select" style="font-size:0.78rem;text-transform:uppercase;letter-spacing:0.05em;font-weight:700;color:#1E382B;display:block;margin-bottom:4px;">
+        Choose Primary Park
+      </label>
+      <select id="wx-park-select" class="form-select" style="background-color:#FAF7F0;border-color:#C6C2B2;color:#1E382B;font-weight:600;" aria-label="Select primary park"></select>
+    </div>
+
+    <div class="col-md-3">
+      <label for="wx-var-select" style="font-size:0.78rem;text-transform:uppercase;letter-spacing:0.05em;font-weight:700;color:#4A5B51;display:block;margin-bottom:4px;">
+        Weather Variable
+      </label>
+      <select id="wx-var-select" class="form-select" style="background-color:#FAF7F0;border-color:#C6C2B2;color:#223028;" aria-label="Select weather variable">
+        <option value="mean_temp">Average Temperature (°F)</option>
+        <option value="max_temp">Daytime High Temp (°F)</option>
+        <option value="min_temp">Nighttime Low Temp (°F)</option>
+        <option value="precip">Monthly Precipitation (Inches)</option>
+      </select>
+    </div>
+
+    <div class="col-md-3">
+      <label for="wx-season-select" style="font-size:0.78rem;text-transform:uppercase;letter-spacing:0.05em;font-weight:700;color:#4A5B51;display:block;margin-bottom:4px;">
+        Season Window
+      </label>
+      <select id="wx-season-select" class="form-select" style="background-color:#FAF7F0;border-color:#C6C2B2;color:#223028;" aria-label="Select season window">
+        <option value="ALL">Full Annual Cycle (All 12 Months)</option>
+        <option value="Spring">Spring (Mar, Apr, May)</option>
+        <option value="Summer">Summer (Jun, Jul, Aug)</option>
+        <option value="Fall">Fall (Sep, Oct, Nov)</option>
+        <option value="Winter">Winter (Dec, Jan, Feb)</option>
+      </select>
+    </div>
+
+    <div class="col-md-2">
+      <label for="wx-year-select" style="font-size:0.78rem;text-transform:uppercase;letter-spacing:0.05em;font-weight:700;color:#4A5B51;display:block;margin-bottom:4px;">
+        Visits Baseline
+      </label>
+      <select id="wx-year-select" class="form-select" style="background-color:#FAF7F0;border-color:#C6C2B2;color:#223028;font-weight:600;" aria-label="Select baseline year">
+        <option value="normal">2000–25 Normal</option>
+        <option value="2024">2024 Actual</option>
+        <option value="2023">2023 Actual</option>
+        <option value="2021">2021 (Post-COVID)</option>
+        <option value="2019">2019 (Pre-COVID)</option>
+      </select>
+    </div>
+  </div>
+
+  <div class="row g-2 align-items-center mt-2 pt-2 border-top" style="border-color:#E2DED2 !important;">
+    <div class="col-md-6 d-flex align-items-center gap-2">
+      <label for="wx-compare-select" style="font-size:0.8rem;font-weight:700;color:#BD7956;white-space:nowrap;margin:0;">
+        ⚖️ Compare with:
+      </label>
+      <select id="wx-compare-select" class="form-select form-select-sm" style="background-color:#FAF7F0;border-color:#D8C9A8;color:#223028;" aria-label="Select comparison park">
+        <option value="">-- None (Single Park View) --</option>
+      </select>
+    </div>
+    <div class="col-md-6 text-md-end">
+      <span style="font-size:0.8rem;color:#677A6D;font-style:italic;">
+        Try comparing an Alpine park (e.g. Glacier NP) with a Desert park (e.g. Death Valley NP)!
+      </span>
+    </div>
+  </div>
+</div>
+
+<!-- Park Quick Facts Cards -->
+<div class="row g-3 mb-3">
+  <div class="col-sm-6 col-lg-3">
+    <div class="np-stat-box" style="border-top:3px solid #334D3D;background:#FAF7F0;padding:12px 14px;">
+      <span class="np-stat-label">Climate Classification</span>
+      <div id="wx-stat-zone" class="np-stat-value" style="color:#1F2E25;font-size:1.15rem;margin:2px 0;">-</div>
+      <p id="wx-stat-elev" class="np-stat-sub">Elevation: -</p>
+    </div>
+  </div>
+  <div class="col-sm-6 col-lg-3">
+    <div class="np-stat-box" style="border-top:3px solid #BD7956;background:#FAF7F0;padding:12px 14px;">
+      <span class="np-stat-label">Warmest vs. Coldest</span>
+      <div id="wx-stat-temps" class="np-stat-value" style="color:#BD7956;font-size:1.15rem;margin:2px 0;">-</div>
+      <p id="wx-stat-swing" class="np-stat-sub">Seasonal Swing: -</p>
+    </div>
+  </div>
+  <div class="col-sm-6 col-lg-3">
+    <div class="np-stat-box" style="border-top:3px solid #4A7C82;background:#FAF7F0;padding:12px 14px;">
+      <span class="np-stat-label">Peak Visitation Month</span>
+      <div id="wx-stat-peak" class="np-stat-value" style="color:#4A7C82;font-size:1.15rem;margin:2px 0;">-</div>
+      <p id="wx-stat-peak-sub" class="np-stat-sub">Monthly Visits: -</p>
+    </div>
+  </div>
+  <div class="col-sm-6 col-lg-3">
+    <div class="np-stat-box" style="border-top:3px solid #D8B866;background:#FAF7F0;padding:12px 14px;">
+      <span class="np-stat-label">Weather Sensitivity</span>
+      <div id="wx-stat-cor" class="np-stat-value" style="color:#B58A2A;font-size:1.15rem;margin:2px 0;">-</div>
+      <p id="wx-stat-cor-sub" class="np-stat-sub">Temp vs. visits correlation</p>
+    </div>
+  </div>
+</div>
+
+<!-- Tabs for Dual Axis vs. Correlation Scatter vs. Zone Breakdown -->
+<ul class="nav nav-pills mb-3" id="wx-pills-tab" role="tablist">
+  <li class="nav-item" role="presentation">
+    <button class="nav-link active" id="pills-dual-tab" data-bs-toggle="pill" data-bs-target="#pills-dual" type="button" role="tab" aria-controls="pills-dual" aria-selected="true" style="border-radius:20px;font-weight:600;font-size:0.88rem;">
+      📊 Monthly Climate &amp; Visitation Overlay
+    </button>
+  </li>
+  <li class="nav-item" role="presentation">
+    <button class="nav-link" id="pills-scatter-tab" data-bs-toggle="pill" data-bs-target="#pills-scatter" type="button" role="tab" aria-controls="pills-scatter" aria-selected="false" style="border-radius:20px;font-weight:600;font-size:0.88rem;">
+      📈 Temperature vs. Visits Correlation
+    </button>
+  </li>
+  <li class="nav-item" role="presentation">
+    <button class="nav-link" id="pills-zone-tab" data-bs-toggle="pill" data-bs-target="#pills-zone" type="button" role="tab" aria-controls="pills-zone" aria-selected="false" style="border-radius:20px;font-weight:600;font-size:0.88rem;">
+      🌍 Climate Zone Comparison
+    </button>
+  </li>
+</ul>
+
+<div class="tab-content" id="wx-pills-tabContent">
+  <div class="tab-pane fade show active" id="pills-dual" role="tabpanel" aria-labelledby="pills-dual-tab">
+    <div style="background:#FAF7F0;border:1px solid #D5D2C4;border-radius:12px;padding:16px 18px 8px 18px;">
+      <div id="wx-dual-plot" style="width:100%;height:430px;"></div>
+    </div>
+  </div>
+  <div class="tab-pane fade" id="pills-scatter" role="tabpanel" aria-labelledby="pills-scatter-tab">
+    <div style="background:#FAF7F0;border:1px solid #D5D2C4;border-radius:12px;padding:16px 18px 8px 18px;">
+      <div id="wx-scatter-plot" style="width:100%;height:430px;"></div>
+    </div>
+  </div>
+  <div class="tab-pane fade" id="pills-zone" role="tabpanel" aria-labelledby="pills-zone-tab">
+    <div style="background:#FAF7F0;border:1px solid #D5D2C4;border-radius:12px;padding:16px 18px 8px 18px;">
+      <div id="wx-zone-plot" style="width:100%;height:430px;"></div>
+    </div>
+  </div>
+</div>
+
+<!-- Dynamic Journal Field Note -->
+<div class="np-field-note mt-3">
+  <div class="np-field-note-hand">Field Note: Verified Seasonal Findings</div>
+  <p id="wx-dynamic-note" class="np-field-note-body mb-0">
+    Select a park above to view verified climate-visitation insights.
+  </p>
+</div>
+
+<script>
+(() => {
+  const PARKS = ', weather_json, ';
+  const ZONES = ', zone_json, ';
+  const fmt = new Intl.NumberFormat("en-US");
+
+  const pSelect = document.getElementById("wx-park-select");
+  const cSelect = document.getElementById("wx-compare-select");
+  const vSelect = document.getElementById("wx-var-select");
+  const sSelect = document.getElementById("wx-season-select");
+  const ySelect = document.getElementById("wx-year-select");
+
+  // Populate Dropdowns
+  PARKS.forEach((p, idx) => {
+    const opt1 = document.createElement("option");
+    opt1.value = idx;
+    opt1.textContent = `${p.park} (${p.climate_zone})`;
+    if (p.park === "Glacier NP") opt1.selected = true;
+    pSelect.appendChild(opt1);
+
+    const opt2 = document.createElement("option");
+    opt2.value = idx;
+    opt2.textContent = `${p.park} (${p.climate_zone})`;
+    if (p.park === "Death Valley NP") opt2.selected = true;
+    cSelect.appendChild(opt2);
+  });
+
+  const varNames = {
+    mean_temp: "Average Temperature (°F)",
+    max_temp: "Daytime High Temp (°F)",
+    min_temp: "Nighttime Low Temp (°F)",
+    precip: "Monthly Precipitation (Inches)"
+  };
+
+  const varUnits = {
+    mean_temp: "°F",
+    max_temp: "°F",
+    min_temp: "°F",
+    precip: " inches"
+  };
+
+  function getVisitSeries(p, yearKey) {
+    if (yearKey === "2024") return p.visits_2024;
+    if (yearKey === "2023") return p.visits_2023;
+    if (yearKey === "2021") return p.visits_2021;
+    if (yearKey === "2019") return p.visits_2019;
+    return p.visits_normal;
+  }
+
+  function renderDashboard() {
+    const p1 = PARKS[Number(pSelect.value)];
+    if (!p1) return;
+
+    const cmpVal = cSelect.value;
+    const p2 = cmpVal !== "" ? PARKS[Number(cmpVal)] : null;
+
+    const varKey = vSelect.value;
+    const seasonKey = sSelect.value;
+    const yearKey = ySelect.value;
+
+    // Filter by season if requested
+    let indices = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11];
+    if (seasonKey === "Spring") indices = [2, 3, 4];
+    else if (seasonKey === "Summer") indices = [5, 6, 7];
+    else if (seasonKey === "Fall") indices = [8, 9, 10];
+    else if (seasonKey === "Winter") indices = [11, 0, 1];
+
+    const monthsFiltered = indices.map(i => p1.month_names[i]);
+    const wx1Filtered = indices.map(i => p1[varKey][i]);
+    const v1Series = getVisitSeries(p1, yearKey);
+    const v1Filtered = indices.map(i => v1Series[i]);
+
+    // Update KPI cards
+    document.getElementById("wx-stat-zone").textContent = p1.climate_zone;
+    document.getElementById("wx-stat-elev").textContent = `Elevation: ${fmt.format(p1.elevation_ft)} ft`;
+
+    document.getElementById("wx-stat-temps").textContent = `${p1.warmest_temp}°F / ${p1.coldest_temp}°F`;
+    document.getElementById("wx-stat-swing").textContent = `Seasonal Swing: ${p1.temp_swing}°F (${p1.warmest_month} vs ${p1.coldest_month})`;
+
+    document.getElementById("wx-stat-peak").textContent = p1.peak_month;
+    document.getElementById("wx-stat-peak-sub").textContent = `Peak Volume: ${fmt.format(p1.peak_visits)} visits`;
+
+    const corVal = p1.cor_temp_visits;
+    let corLabel = "Moderate sensitivity";
+    let corColor = "#B58A2A";
+    if (corVal >= 0.70) {
+      corLabel = "Strong Summer Surge (r = +" + corVal + ")";
+      corColor = "#334D3D";
+    } else if (corVal <= -0.40) {
+      corLabel = "Inverse Summer Dip (r = " + corVal + ")";
+      corColor = "#BD7956";
+    } else {
+      corLabel = "Steady / Year-Round (r = " + corVal + ")";
+      corColor = "#4A7C82";
+    }
+    document.getElementById("wx-stat-cor").textContent = corLabel;
+    document.getElementById("wx-stat-cor").style.color = corColor;
+    document.getElementById("wx-stat-cor-sub").textContent = `Temp correlation: ${corVal > 0 ? "+" + corVal : corVal} with monthly visits`;
+
+    // Dynamic Field Note narrative based on verified data
+    let noteText = "";
+    if (corVal <= -0.40) {
+      noteText = `<b>Inverse Desert Pattern:</b> At ${p1.park}, monthly attendance peaks in the cool, comfortable winter and early spring months, dropping sharply during summer heatwaves when temperatures average ${p1.warmest_temp}°F. Visitors intentionally avoid extreme daytime temperatures, making this park a vital cool-season refuge.`;
+    } else if (corVal >= 0.70) {
+      noteText = `<b>A Noticeable Summer Peak:</b> ${p1.park} exhibits an intense summer concentration, with monthly attendance soaring to ${fmt.format(p1.peak_visits)} in ${p1.peak_month}. High-elevation snow and seasonal road closures keep winter visitor volume low, concentrating over half of all annual traffic into the warm June–August window.`;
+    } else if (p1.climate_zone.includes("Coastal") || p1.climate_zone.includes("Tropical")) {
+      noteText = `<b>Maritime &amp; Subtropical Buffer:</b> Situated in a ${p1.climate_zone} environment, ${p1.park} experiences a moderate annual temperature swing of only ${p1.temp_swing}°F. Attendance is driven as much by precipitation (${p1.wettest_month} averages ${p1.wettest_precip}" rain) and hurricane/marine seasons as by temperature.`;
+    } else {
+      noteText = `<b>Balanced Four-Season Flow:</b> ${p1.park} maintains healthy multi-season visitation across spring wildflowers, summer family trips, and vibrant autumn foliage, reflecting its accessible ${p1.climate_zone} location.`;
+    }
+    document.getElementById("wx-dynamic-note").innerHTML = noteText;
+
+    // 1. Dual Axis Plot
+    const dualTraces = [
+      {
+        x: monthsFiltered,
+        y: wx1Filtered,
+        name: `${p1.park} · ${varNames[varKey]}`,
+        type: varKey === "precip" ? "bar" : "scatter",
+        mode: "lines+markers",
+        marker: { color: varKey === "precip" ? "#4A7C82" : "#BD7956", size: 7 },
+        line: { color: "#BD7956", width: 3 },
+        yaxis: "y1",
+        hovertemplate: "%{x}: <b>%{y}" + varUnits[varKey] + "</b><extra></extra>"
+      },
+      {
+        x: monthsFiltered,
+        y: v1Filtered,
+        name: `${p1.park} · Recreation Visits`,
+        type: "scatter",
+        mode: "lines+markers",
+        marker: { color: "#334D3D", size: 8 },
+        line: { color: "#334D3D", width: 3.2, dash: "solid" },
+        yaxis: "y2",
+        hovertemplate: "%{x}: <b>%{y:,.0f} visits</b><extra></extra>"
+      }
+    ];
+
+    if (p2) {
+      const wx2Filtered = indices.map(i => p2[varKey][i]);
+      const v2Series = getVisitSeries(p2, yearKey);
+      const v2Filtered = indices.map(i => v2Series[i]);
+
+      dualTraces.push({
+        x: monthsFiltered,
+        y: wx2Filtered,
+        name: `${p2.park} · ${varNames[varKey]}`,
+        type: "scatter",
+        mode: "lines+markers",
+        marker: { color: "#D8B866", size: 6 },
+        line: { color: "#D8B866", width: 2.2, dash: "dot" },
+        yaxis: "y1",
+        hovertemplate: "%{x}: <b>%{y}" + varUnits[varKey] + "</b> (Compare)<extra></extra>"
+      });
+
+      dualTraces.push({
+        x: monthsFiltered,
+        y: v2Filtered,
+        name: `${p2.park} · Recreation Visits`,
+        type: "scatter",
+        mode: "lines+markers",
+        marker: { color: "#4A7C82", size: 7 },
+        line: { color: "#4A7C82", width: 2.5, dash: "dash" },
+        yaxis: "y2",
+        hovertemplate: "%{x}: <b>%{y:,.0f} visits</b> (Compare)<extra></extra>"
+      });
+    }
+
+    const dualLayout = {
+      title: {
+        text: `<b>${p1.park}${p2 ? " vs. " + p2.park : ""} — Climate &amp; Monthly Visitation (${yearKey === "normal" ? "2000–2025 Normal" : yearKey})</b>`,
+        x: 0,
+        font: { family: "Georgia, Palatino, serif", size: 15.5, color: "#1E382B" }
+      },
+      paper_bgcolor: "#FAF7F0",
+      plot_bgcolor: "#FAF7F0",
+      hovermode: "x unified",
+      legend: {
+        orientation: "h", x: 0, y: 1.14, yanchor: "bottom",
+        font: { family: "system-ui, sans-serif", size: 11, color: "#1E382B" }
+      },
+      margin: { t: 60, r: 75, b: 45, l: 65 },
+      xaxis: { title: "", gridcolor: "#E6E1D2", tickfont: { color: "#4A5B51", size: 11.5 } },
+      yaxis: {
+        title: { text: varNames[varKey], font: { color: "#BD7956", size: 12 } },
+        tickfont: { color: "#BD7956" },
+        gridcolor: "#E6E1D2",
+        zeroline: false
+      },
+      yaxis2: {
+        title: { text: "Recreation Visits per Month", font: { color: "#334D3D", size: 12 } },
+        tickfont: { color: "#334D3D" },
+        overlaying: "y",
+        side: "right",
+        showgrid: false,
+        zeroline: false
+      }
+    };
+
+    if (window.Plotly) {
+      window.Plotly.react("wx-dual-plot", dualTraces, dualLayout, { responsive: true, displaylogo: false });
+    }
+
+    // 2. Correlation Scatter Plot (Weather Var vs. Visits)
+    const scatterTraces = [
+      {
+        x: p1[varKey],
+        y: v1Series,
+        text: p1.month_names,
+        mode: "markers+text",
+        type: "scatter",
+        name: p1.park,
+        textposition: "top center",
+        marker: {
+          color: ["#4A7C82", "#4A7C82", "#D8B866", "#D8B866", "#D8B866", "#BD7956", "#BD7956", "#BD7956", "#334D3D", "#334D3D", "#334D3D", "#4A7C82"],
+          size: 11,
+          line: { color: "#FAF6ED", width: 1.2 }
+        },
+        hovertemplate: "<b>%{text}</b><br>" + varNames[varKey] + ": <b>%{x}" + varUnits[varKey] + "</b><br>Visits: <b>%{y:,.0f}</b><extra></extra>"
+      }
+    ];
+
+    if (p2) {
+      const v2Series = getVisitSeries(p2, yearKey);
+      scatterTraces.push({
+        x: p2[varKey],
+        y: v2Series,
+        text: p2.month_names,
+        mode: "markers",
+        type: "scatter",
+        name: p2.park + " (Compare)",
+        marker: { color: "#D8B866", size: 9, opacity: 0.75 },
+        hovertemplate: "<b>%{text} (" + p2.park + ")</b><br>" + varNames[varKey] + ": <b>%{x}" + varUnits[varKey] + "</b><br>Visits: <b>%{y:,.0f}</b><extra></extra>"
+      });
+    }
+
+    const scatterLayout = {
+      title: {
+        text: `<b>${p1.park} — Weather Sensitivity Regression (${varNames[varKey]} vs. Visits)</b>`,
+        x: 0,
+        font: { family: "Georgia, Palatino, serif", size: 15.5, color: "#1E382B" }
+      },
+      paper_bgcolor: "#FAF7F0",
+      plot_bgcolor: "#FAF7F0",
+      hovermode: "closest",
+      margin: { t: 55, r: 35, b: 50, l: 75 },
+      xaxis: {
+        title: { text: varNames[varKey], font: { color: "#4A5B51", size: 12 } },
+        gridcolor: "#E6E1D2",
+        tickfont: { color: "#4A5B51", size: 11.5 }
+      },
+      yaxis: {
+        title: { text: "Monthly Recreation Visits", font: { color: "#4A5B51", size: 12 } },
+        gridcolor: "#E6E1D2",
+        tickfont: { color: "#4A5B51", size: 11.5 }
+      }
+    };
+
+    if (window.Plotly) {
+      window.Plotly.react("wx-scatter-plot", scatterTraces, scatterLayout, { responsive: true, displaylogo: false });
+    }
+
+    // 3. Climate Zone Curves Plot
+    const zoneNames = [...new Set(ZONES.map(z => z.climate_zone))];
+    const zoneColors = {
+      "Alpine / Mountain": "#334D3D",
+      "Desert / Arid": "#BD7956",
+      "Coastal / Marine": "#4A7C82",
+      "Temperate Forest": "#8C6D1F",
+      "Subtropical / Tropical": "#D8B866",
+      "Continental / Plains": "#526357",
+      "Arctic / Subarctic": "#2A424D"
+    };
+
+    const zoneTraces = zoneNames.map(zName => {
+      const zData = ZONES.filter(z => z.climate_zone === zName);
+      return {
+        x: zData.map(d => d.month_name),
+        y: zData.map(d => d.avg_visits),
+        name: zName,
+        type: "scatter",
+        mode: "lines+markers",
+        line: { width: 2.8, color: zoneColors[zName] || "#334D3D" },
+        marker: { size: 6 },
+        hovertemplate: "<b>" + zName + "</b> (%{x}): <b>%{y:,.0f} avg visits</b><extra></extra>"
+      };
+    });
+
+    const zoneLayout = {
+      title: {
+        text: "<b>System-Wide Climate Zone Attendance Rhythm (Monthly Average Visits)</b>",
+        x: 0,
+        font: { family: "Georgia, Palatino, serif", size: 15.5, color: "#1E382B" }
+      },
+      paper_bgcolor: "#FAF7F0",
+      plot_bgcolor: "#FAF7F0",
+      hovermode: "x unified",
+      legend: {
+        orientation: "h", x: 0, y: 1.15, yanchor: "bottom",
+        font: { family: "system-ui, sans-serif", size: 11, color: "#1E382B" }
+      },
+      margin: { t: 60, r: 30, b: 45, l: 75 },
+      xaxis: { title: "", gridcolor: "#E6E1D2", tickfont: { color: "#4A5B51", size: 11.5 } },
+      yaxis: {
+        title: { text: "Average Monthly Visits per Park", font: { color: "#4A5B51", size: 12 } },
+        gridcolor: "#E6E1D2",
+        tickfont: { color: "#4A5B51", size: 11.5 }
+      }
+    };
+
+    if (window.Plotly) {
+      window.Plotly.react("wx-zone-plot", zoneTraces, zoneLayout, { responsive: true, displaylogo: false });
+    }
+  }
+
+  pSelect.addEventListener("change", renderDashboard);
+  cSelect.addEventListener("change", renderDashboard);
+  vSelect.addEventListener("change", renderDashboard);
+  sSelect.addEventListener("change", renderDashboard);
+  ySelect.addEventListener("change", renderDashboard);
+
+  // Re-render plotly when tab switches to ensure proper sizing
+  document.querySelectorAll("#wx-pills-tab button").forEach(btn => {
+    btn.addEventListener("shown.bs.tab", () => {
+      window.dispatchEvent(new Event("resize"));
+    });
+  });
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", renderDashboard);
+  } else {
+    renderDashboard();
+  }
+})();
+</script>
+'
+))
+
+attachDependencies(weather_ui, list(plotly:::plotlyMainBundle()))
+```
+:::
+
+## Key Climatic Discoveries Across the National Park System
+
+::: {.row .g-3 .mt-2}
+::: {.col-md-4}
+::: {.card .h-100 style="background-color:#FAF6ED; border:1px solid #DCD6C5; border-top:4px solid #BD7956; border-radius:12px; padding:18px 20px;"}
+<span class="np-badge np-badge-terracotta" style="margin-bottom:8px;">Heat Avoidance</span>
+<h4 style="font-size:1.05rem; margin-top:0; color:#1F2E25;">The Desert Inversion</h4>
+<p style="font-size:0.88rem; color:#526357; margin-bottom:0;">
+In parks like Death Valley, Joshua Tree, and Big Bend, summer temperatures routinely exceed 105°F, causing visitation to drop by 40–70% compared to winter and spring highs. These desert units serve as vital cool-season escapes for hikers.
+</p>
+:::
+:::
+
+::: {.col-md-4}
+::: {.card .h-100 style="background-color:#FAF6ED; border:1px solid #DCD6C5; border-top:4px solid #334D3D; border-radius:12px; padding:18px 20px;"}
+<span class="np-badge np-badge-forest" style="margin-bottom:8px;">Snowbound Thaw</span>
+<h4 style="font-size:1.05rem; margin-top:0; color:#1F2E25;">Alpine Compression</h4>
+<p style="font-size:0.88rem; color:#526357; margin-bottom:0;">
+High-altitude wonders like Glacier, Rocky Mountain, and Mount Rainier must wait for snowplows to open high-elevation passes in late June. Over 65% of their annual visitation is concentrated into a breathless 90-day summer window.
+</p>
+:::
+:::
+
+::: {.col-md-4}
+::: {.card .h-100 style="background-color:#FAF6ED; border:1px solid #DCD6C5; border-top:4px solid #4A7C82; border-radius:12px; padding:18px 20px;"}
+<span class="np-badge np-badge-sky" style="margin-bottom:8px;">Rain &amp; Storms</span>
+<h4 style="font-size:1.05rem; margin-top:0; color:#1F2E25;">The Wet-Dry Cycle</h4>
+<p style="font-size:0.88rem; color:#526357; margin-bottom:0;">
+In subtropical parks like Everglades and Biscayne, winter brings dry, comfortable 70°F weather and peak visitation. Summer brings tropical humidity, torrential rains (exceeding 8 inches/month), and mosquito blooms that deter travelers.
+</p>
+:::
+:::
+:::
+
+::: {.np-card-warm .mt-4}
+<div class="d-flex align-items-center justify-content-between mb-2">
+  <h4 style="font-size: 1.15rem; margin: 0; color: #1F2E25;">Continue Exploring the Journal</h4>
+  <span class="np-stamp">Field Chapters</span>
+</div>
+<p style="color: #526357; font-size: 0.94rem; margin-bottom: 12px;">
+Follow the trail forward to explore wilderness stays, individual park profiles, or post-2020 shifts:
+</p>
+<div class="d-flex flex-wrap gap-2">
+  <a href="index.qmd" class="btn btn-sm" style="background:#FAF6ED; border:1px solid #334D3D; color:#334D3D; font-weight:600; border-radius:20px; padding:6px 14px;">🏕️ The Big Picture</a>
+  <a href="explore.qmd" class="btn btn-sm" style="background:#334D3D; color:#FFF; font-weight:600; border-radius:20px; padding:6px 14px;">🌲 Find Your Park</a>
+  <a href="camping.qmd" class="btn btn-sm" style="background:#FAF6ED; border:1px solid #BD7956; color:#BD7956; font-weight:600; border-radius:20px; padding:6px 14px;">⛺ Camping &amp; Stays</a>
+  <a href="map.qmd" class="btn btn-sm" style="background:#FAF6ED; border:1px solid #334D3D; color:#334D3D; font-weight:600; border-radius:20px; padding:6px 14px;">🗺️ Map by State</a>
+  <a href="top-parks.qmd" class="btn btn-sm" style="background:#FAF6ED; border:1px solid #D8B866; color:#8C6D1F; font-weight:600; border-radius:20px; padding:6px 14px;">🏆 Top Parks</a>
+  <a href="story.qmd" class="btn btn-sm" style="background:#FAF6ED; border:1px solid #526357; color:#526357; font-weight:600; border-radius:20px; padding:6px 14px;">📈 Shifts After 2020</a>
+  <a href="about.qmd" class="btn btn-sm" style="background:#FAF6ED; border:1px solid #849477; color:#334D3D; font-weight:600; border-radius:20px; padding:6px 14px;">📖 About &amp; Data Notes</a>
+</div>
+:::

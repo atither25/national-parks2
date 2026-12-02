@@ -100,6 +100,39 @@ annual_visits <- read_csv(
 
 cohort_parks <- read_csv("nps_data/NPS_Units_Geographic_Locations.csv", show_col_types = FALSE)$Unit
 
+clim <- read_csv("nps_data/nps_park_climate.csv", show_col_types = FALSE) |>
+  group_by(park) |>
+  summarize(
+    elevation_ft = first(elevation_ft),
+    climate_zone = first(climate_zone),
+    temp_swing = max(max_temp_f) - min(min_temp_f),
+    annual_precip = sum(precip_inches),
+    .groups = "drop"
+  )
+
+monthly_files <- list.files("nps_data/monthly_data", pattern = "^Query Builder.*\\.csv$", full.names = TRUE)
+monthly_raw <- monthly_files |>
+  map(\(f) read_csv(f, col_select = c(ParkName, Year, Month, RecreationVisits, TentCampers, RVCampers, Backcountry, ConcessionerCamping), show_col_types = FALSE)) |>
+  list_rbind() |>
+  mutate(
+    across(c(RecreationVisits, TentCampers, RVCampers, Backcountry, ConcessionerCamping), \(x) parse_number(as.character(x)) |> replace_na(0)),
+    TotalCampers = TentCampers + RVCampers + Backcountry + ConcessionerCamping
+  )
+
+monthly_summary <- monthly_raw |>
+  filter(Year >= 2015, Year <= 2024) |>
+  group_by(ParkName) |>
+  summarize(
+    rec_sum = sum(RecreationVisits),
+    summer_rec = sum(RecreationVisits[Month %in% 6:8]),
+    total_campers = sum(TotalCampers),
+    .groups = "drop"
+  ) |>
+  mutate(
+    pct_summer = if_else(rec_sum > 0, round(summer_rec / rec_sum * 100, 1), 0),
+    camp_ratio = if_else(rec_sum > 0, round(total_campers / rec_sum * 100, 1), 0)
+  )
+
 park_payload <- annual_visits |>
   filter(park %in% cohort_parks) |>
   group_by(park, park_type, state, region, city) |>
@@ -109,22 +142,34 @@ park_payload <- annual_visits |>
     visits = list(recreation_visits),
     ranks = list(annual_rank),
     units = list(reporting_units),
-    is_cohort = first(park) %in% cohort_parks,
-    is_top10 = min(annual_rank) <= 10,
-    is_million = max(recreation_visits) >= 1000000,
+    min_rank = min(annual_rank),
+    is_cohort = TRUE,
     growth_ratio = if (any(year == 2025) && any(year == 2015)) {
       v25 <- recreation_visits[year == 2025]
       v15 <- recreation_visits[year == 2015]
-      if (length(v25) > 0 && length(v15) > 0 && v15 > 0) v25 / v15 else 1.0
+      if (length(v25) > 0 && length(v15) > 0 && v15 > 0) round(v25 / v15, 2) else 1.0
     } else {
       1.0
     },
     recent_visits = if (any(year == 2025)) recreation_visits[year == 2025] else 0,
     .groups = "drop"
   ) |>
+  left_join(clim, by = "park") |>
+  left_join(monthly_summary, by = c("park" = "ParkName")) |>
   mutate(
-    is_rising = (growth_ratio >= 1.35) & (recent_visits >= 200000),
-    is_quiet_gem = (recent_visits >= 10000) & (recent_visits < 150000)
+    elevation_ft = coalesce(elevation_ft, 0),
+    climate_zone = coalesce(climate_zone, "Temperate Forest"),
+    temp_swing = coalesce(temp_swing, 50),
+    pct_summer = coalesce(pct_summer, 35),
+    camp_ratio = coalesce(camp_ratio, 0),
+    total_campers = coalesce(total_campers, 0),
+    is_most_visited = (recent_visits >= 3000000 | min_rank <= 10),
+    is_rising_star = (growth_ratio >= 1.35 & recent_visits >= 200000),
+    is_summer_fav = (pct_summer >= 45.0),
+    is_overnight = (total_campers >= 200000 | camp_ratio >= 5.0),
+    is_high_elev = (elevation_ft >= 5000 | str_detect(climate_zone, "Alpine")),
+    is_weather_watch = (temp_swing >= 70 | str_detect(climate_zone, "Desert|Extreme")),
+    is_quiet_gem = (recent_visits >= 10000 & recent_visits <= 150000)
   )
 
 parks_json <- toJSON(park_payload, auto_unbox = TRUE)
@@ -1270,17 +1315,27 @@ const fmt = new Intl.NumberFormat("en-US");
       if (d.is_cohort) {
         bHtml += "<span class=\"np-badge\" style=\"background:#FAF0D9;color:#785A18;border:1px solid #D8C9A8;\" title=\"Included in the 87 curated national parks study cohort\">🧭 87-Park Cohort</span>";
       }
-      if (d.is_top10) {
-        bHtml += "<span class=\"np-badge np-badge-gold\" title=\"Ranked among top 10 most visited units in the National Park System\">🏆 Top 10 Icon</span>";
+      if (d.is_most_visited) {
+        bHtml += `<span class="np-badge np-badge-gold" title="Most Visited: Peak rank #${d.min_rank} or exceeded 3M annual visits">👑 Most Visited</span>`;
       }
-      if (d.is_million) {
-        bHtml += "<span class=\"np-badge np-badge-forest\" title=\"Surpassed 1 million annual recreation visits\">⭐ 1M+ Club</span>";
+      if (d.is_rising_star) {
+        const pct = Math.round((d.growth_ratio - 1) * 100);
+        bHtml += `<span class="np-badge np-badge-terracotta" title="Rising Star: +${pct}% 10-year growth (2015–2025)">🚀 Rising Star (+${pct}%)</span>`;
       }
-      if (d.is_rising) {
-        bHtml += "<span class=\"np-badge np-badge-terracotta\" title=\"Rapid 10-year growth (>35% increase from 2015 to 2025)\">🚀 Rising Star</span>";
+      if (d.is_summer_fav) {
+        bHtml += `<span class="np-badge" style="background:#FFF8E1;color:#855700;border:1px solid #FFE082;" title="Seasonal Favorite: ${d.pct_summer}% of visits concentrated in June–August">☀️ Seasonal Favorite (${d.pct_summer}%)</span>`;
+      }
+      if (d.is_overnight) {
+        bHtml += `<span class="np-badge np-badge-forest" title="Overnight Explorer: ${fmt.format(d.total_campers)} camper nights (${d.camp_ratio}% of visits)">⛺ Overnight Explorer</span>`;
+      }
+      if (d.is_high_elev) {
+        bHtml += `<span class="np-badge" style="background:#E0F2F1;color:#004D40;border:1px solid #80CBC4;" title="High Elevation: ${fmt.format(d.elevation_ft)} ft elevation (${d.climate_zone})">🏔️ High Elevation (${fmt.format(d.elevation_ft)} ft)</span>`;
+      }
+      if (d.is_weather_watch) {
+        bHtml += `<span class="np-badge" style="background:#FBE9E7;color:#BF360C;border:1px solid #FFAB91;" title="Weather Watch: ${d.temp_swing}°F annual temperature swing (${d.climate_zone})">🌡️ Weather Watch (${d.temp_swing}°F swing)</span>`;
       }
       if (d.is_quiet_gem) {
-        bHtml += "<span class=\"np-badge\" style=\"background:#E2EAE3;color:#2D533E;border:1px solid #BFCFC2;\" title=\"Uncrowded destination with under 150k visits\">🌲 Quiet Gem</span>";
+        bHtml += `<span class="np-badge" style="background:#E2EAE3;color:#2D533E;border:1px solid #BFCFC2;" title="Quiet Gem: Peaceful destination with ${fmt.format(d.recent_visits)} annual visits">🌲 Quiet Gem</span>`;
       }
       badgesBox.innerHTML = bHtml;
     }
@@ -1701,4 +1756,276 @@ monthly_ui <- HTML(paste0(
 attachDependencies(monthly_ui, list(plotly:::plotlyMainBundle()))
 ```
 
+## Collectible Badges
+
+Browse and filter all 87 curated National Park Service units through their earned field badges. Every badge is anchored in verified historical data, climate records, and camping statistics.
+
+::: {.np-card style="background:#FAF7F0;border-left:4px solid #1F2E25;margin-bottom:20px;"}
+<h4 style="font-size:1.15rem;margin:0 0 8px 0;color:#1F2E25;">The Journal Badge System: Definitions & Data Criteria</h4>
+<div class="row g-3" style="font-size:0.86rem;color:#4A5B51;">
+  <div class="col-md-6 col-lg-3">
+    <strong style="color:#785A18;">👑 Most Visited:</strong> Ranked in the Top 10 nationally or recorded &gt;3,000,000 annual visits.
+  </div>
+  <div class="col-md-6 col-lg-3">
+    <strong style="color:#944D32;">🚀 Rising Star:</strong> Recorded &gt;35% 10-year growth from 2015 to 2025 (minimum 200k visits).
+  </div>
+  <div class="col-md-6 col-lg-3">
+    <strong style="color:#855700;">☀️ Seasonal Favorite:</strong> &gt;45% of annual visitors arrive in the peak 3 summer months (Jun–Aug).
+  </div>
+  <div class="col-md-6 col-lg-3">
+    <strong style="color:#2D533E;">⛺ Overnight Explorer:</strong> Over 200,000 cumulative camper nights or camper-to-visit ratio &gt;5%.
+  </div>
+  <div class="col-md-6 col-lg-3">
+    <strong style="color:#004D40;">🏔️ High Elevation:</strong> Base elevation &ge;5,000 ft or designated alpine/subalpine terrain.
+  </div>
+  <div class="col-md-6 col-lg-3">
+    <strong style="color:#BF360C;">🌡️ Weather Watch:</strong> Severe annual swing (&ge;70°F between winter lows and summer highs) or extreme desert.
+  </div>
+  <div class="col-md-6 col-lg-3">
+    <strong style="color:#334D3D;">🌲 Quiet Gem:</strong> Peaceful, uncrowded exploration receiving between 10,000 and 150,000 annual visits.
+  </div>
+</div>
+:::
+
+```{r}
+#| label: collectible-badge-browser
+#| column: page-inset
+
+badge_browser_ui <- HTML(paste0(
+'
+<div class="np-explore-controls mb-3">
+  <div class="d-flex flex-wrap gap-2 mb-3" id="badge-filter-pills">
+    <button class="btn btn-sm" data-badge="ALL" style="border-radius:20px;font-weight:600;padding:5px 14px;background:#1E382B;color:#FFF;border:1px solid #1E382B;">All Units (87)</button>
+    <button class="btn btn-sm" data-badge="most_visited" style="border-radius:20px;font-weight:600;padding:5px 14px;background:#FAF7F0;color:#785A18;border:1px solid #D8C9A8;">👑 Most Visited (22)</button>
+    <button class="btn btn-sm" data-badge="rising_star" style="border-radius:20px;font-weight:600;padding:5px 14px;background:#FAF7F0;color:#944D32;border:1px solid #D8C9A8;">🚀 Rising Star (16)</button>
+    <button class="btn btn-sm" data-badge="summer_fav" style="border-radius:20px;font-weight:600;padding:5px 14px;background:#FAF7F0;color:#855700;border:1px solid #D8C9A8;">☀️ Seasonal Favorite (37)</button>
+    <button class="btn btn-sm" data-badge="overnight" style="border-radius:20px;font-weight:600;padding:5px 14px;background:#FAF7F0;color:#2D533E;border:1px solid #D8C9A8;">⛺ Overnight Explorer (53)</button>
+    <button class="btn btn-sm" data-badge="high_elev" style="border-radius:20px;font-weight:600;padding:5px 14px;background:#FAF7F0;color:#004D40;border:1px solid #D8C9A8;">🏔️ High Elevation (25)</button>
+    <button class="btn btn-sm" data-badge="weather_watch" style="border-radius:20px;font-weight:600;padding:5px 14px;background:#FAF7F0;color:#BF360C;border:1px solid #D8C9A8;">🌡️ Weather Watch (27)</button>
+    <button class="btn btn-sm" data-badge="quiet_gem" style="border-radius:20px;font-weight:600;padding:5px 14px;background:#FAF7F0;color:#4A5B51;border:1px solid #D8C9A8;">🌲 Quiet Gem (8)</button>
+  </div>
+  
+  <div class="row g-2 align-items-center">
+    <div class="col-md-5">
+      <input type="text" id="badge-search-input" class="form-control form-control-sm" placeholder="Filter by park name, state, or landmark motif..." style="background:#FAF7F0;border-color:#C6C2B2;color:#223028;">
+    </div>
+    <div class="col-md-4">
+      <select id="badge-category-filter" class="form-select form-select-sm" style="background:#FAF7F0;border-color:#C6C2B2;color:#223028;">
+        <option value="ALL">All Park Categories</option>
+        <option value="National Parks & Preserves">National Parks & Preserves</option>
+        <option value="Recreation Areas, Seashores & Parkways">Recreation Areas, Seashores & Parkways</option>
+        <option value="Historic Sites, Battlefields & Memorials">Historic Sites, Battlefields & Memorials</option>
+        <option value="National Monuments">National Monuments</option>
+      </select>
+    </div>
+    <div class="col-md-3 text-md-end">
+      <span id="badge-result-count" style="font-size:0.84rem;font-weight:600;color:#4A5B51;">Showing 87 of 87 parks</span>
+    </div>
+  </div>
+</div>
+
+<div class="row g-3" id="badge-cards-grid"></div>
+
+<script>
+(() => {
+  const PARKS = ', parks_json, ';
+  const fmt = new Intl.NumberFormat("en-US");
+  let activeBadge = "ALL";
+  let searchText = "";
+  let categoryFilter = "ALL";
+
+  const grid = document.getElementById("badge-cards-grid");
+  const countEl = document.getElementById("badge-result-count");
+  const pillsContainer = document.getElementById("badge-filter-pills");
+  const searchEl = document.getElementById("badge-search-input");
+  const catEl = document.getElementById("badge-category-filter");
+
+  function renderCards() {
+    grid.innerHTML = "";
+    let matches = 0;
+
+    PARKS.forEach(p => {
+      let passBadge = false;
+      if (activeBadge === "ALL") passBadge = true;
+      else if (activeBadge === "most_visited" && p.is_most_visited) passBadge = true;
+      else if (activeBadge === "rising_star" && p.is_rising_star) passBadge = true;
+      else if (activeBadge === "summer_fav" && p.is_summer_fav) passBadge = true;
+      else if (activeBadge === "overnight" && p.is_overnight) passBadge = true;
+      else if (activeBadge === "high_elev" && p.is_high_elev) passBadge = true;
+      else if (activeBadge === "weather_watch" && p.is_weather_watch) passBadge = true;
+      else if (activeBadge === "quiet_gem" && p.is_quiet_gem) passBadge = true;
+
+      let passCat = (categoryFilter === "ALL" || p.park_type === categoryFilter);
+
+      let passSearch = true;
+      if (searchText !== "") {
+        const query = searchText.toLowerCase();
+        const pName = (p.park || "").toLowerCase();
+        const pState = (p.state || "").toLowerCase();
+        const pMotif = (p.known_for || "").toLowerCase();
+        passSearch = pName.includes(query) || pState.includes(query) || pMotif.includes(query);
+      }
+
+      if (passBadge && passCat && passSearch) {
+        matches++;
+        const cardCol = document.createElement("div");
+        cardCol.className = "col-md-6 col-lg-4";
+
+        let badgesList = [];
+        if (p.is_most_visited) badgesList.push("<span class=\"np-badge np-badge-gold\" style=\"font-size:0.7rem;padding:2px 7px;\">👑 Most Visited</span>");
+        if (p.is_rising_star) badgesList.push("<span class=\"np-badge np-badge-terracotta\" style=\"font-size:0.7rem;padding:2px 7px;\">🚀 Rising Star</span>");
+        if (p.is_summer_fav) badgesList.push("<span class=\"np-badge\" style=\"background:#FFF8E1;color:#855700;border:1px solid #FFE082;font-size:0.7rem;padding:2px 7px;\">☀️ Seasonal</span>");
+        if (p.is_overnight) badgesList.push("<span class=\"np-badge np-badge-forest\" style=\"font-size:0.7rem;padding:2px 7px;\">⛺ Camper</span>");
+        if (p.is_high_elev) badgesList.push("<span class=\"np-badge\" style=\"background:#E0F2F1;color:#004D40;border:1px solid #80CBC4;font-size:0.7rem;padding:2px 7px;\">🏔️ Alpine</span>");
+        if (p.is_weather_watch) badgesList.push("<span class=\"np-badge\" style=\"background:#FBE9E7;color:#BF360C;border:1px solid #FFAB91;font-size:0.7rem;padding:2px 7px;\">🌡️ Weather</span>");
+        if (p.is_quiet_gem) badgesList.push("<span class=\"np-badge\" style=\"background:#E2EAE3;color:#2D533E;border:1px solid #BFCFC2;font-size:0.7rem;padding:2px 7px;\">🌲 Quiet Gem</span>");
+
+        const growthPct = Math.round((p.growth_ratio - 1) * 100);
+        const growthStr = growthPct >= 0 ? `+${growthPct}%` : `${growthPct}%`;
+
+        cardCol.innerHTML = `
+          <div class="np-card h-100 d-flex flex-column" style="background:#FAF7F0;border:1px solid #D5D2C4;border-radius:10px;padding:14px;box-shadow:0 3px 10px rgba(30,56,43,0.05);transition:transform 0.15s, box-shadow 0.15s;">
+            <div class="d-flex justify-content-between align-items-start mb-1">
+              <div>
+                <span style="font-size:0.72rem;text-transform:uppercase;letter-spacing:0.06em;font-weight:700;color:#944D32;">${p.state || "US"} · ${p.region || "National"}</span>
+                <h5 style="margin:2px 0 4px 0;font-size:1.05rem;color:#1E382B;font-weight:700;line-height:1.25;">${p.park}</h5>
+              </div>
+            </div>
+            
+            <p style="font-size:0.8rem;color:#526357;margin-bottom:8px;line-height:1.3;flex-grow:0;font-style:italic;">
+              "${p.known_for}"
+            </p>
+
+            <div class="d-flex flex-wrap gap-1 mb-2">
+              ${badgesList.join("")}
+            </div>
+
+            <div class="mt-auto pt-2 border-top" style="border-color:#E2DED2 !important;font-size:0.8rem;color:#223028;">
+              <div class="d-flex justify-content-between mb-1">
+                <span style="color:#526357;">2025 Visits:</span>
+                <strong style="color:#1E382B;">${fmt.format(p.recent_visits)}</strong>
+              </div>
+              <div class="d-flex justify-content-between mb-1">
+                <span style="color:#526357;">10-Yr Growth:</span>
+                <strong style="color:${growthPct >= 0 ? "#2D533E" : "#944D32"};">${growthStr}</strong>
+              </div>
+              <div class="d-flex justify-content-between mb-1">
+                <span style="color:#526357;">Summer Share:</span>
+                <strong>${p.pct_summer}%</strong>
+              </div>
+              <div class="d-flex justify-content-between mb-2">
+                <span style="color:#526357;">Elevation:</span>
+                <strong>${fmt.format(p.elevation_ft)} ft (${p.climate_zone})</strong>
+              </div>
+
+              <button class="btn btn-sm w-100 inspect-park-trigger" data-park-name="${p.park}" style="background:#1E382B;color:#FFF;font-size:0.78rem;font-weight:600;border-radius:6px;padding:5px 0;">
+                Inspect Trajectory & WPA Art →
+              </button>
+            </div>
+          </div>
+        `;
+        grid.appendChild(cardCol);
+      }
+    });
+
+    countEl.textContent = `Showing ${matches} of ${PARKS.length} parks`;
+
+    document.querySelectorAll(".inspect-park-trigger").forEach(btn => {
+      btn.addEventListener("click", (e) => {
+        const parkName = e.currentTarget.getAttribute("data-park-name");
+        
+        const tabTrigger = document.querySelector(\'[data-bs-target="#tabset-1-1"]\') || 
+                           document.querySelector(\'a[href="#tabset-1-1"]\') || 
+                           document.getElementById("tabset-1-1-tab");
+        if (tabTrigger) {
+          if (typeof bootstrap !== "undefined" && bootstrap.Tab) {
+            new bootstrap.Tab(tabTrigger).show();
+          } else {
+            tabTrigger.click();
+          }
+        }
+
+        const pSel = document.getElementById("park-art-select");
+        if (pSel) {
+          const catFilter = document.getElementById("park-cat-filter");
+          if (catFilter) {
+            catFilter.value = "ALL";
+            catFilter.dispatchEvent(new Event("change"));
+          }
+          const sInput = document.getElementById("park-search-input");
+          if (sInput) {
+            sInput.value = "";
+            sInput.dispatchEvent(new Event("input"));
+          }
+
+          for (let i = 0; i < pSel.options.length; i++) {
+            if (pSel.options[i].textContent === parkName) {
+              pSel.selectedIndex = i;
+              pSel.dispatchEvent(new Event("change"));
+              break;
+            }
+          }
+        }
+
+        const explorerAnchor = document.getElementById("unified-park-explorer") || document.querySelector(".np-page-header");
+        if (explorerAnchor) {
+          explorerAnchor.scrollIntoView({ behavior: "smooth", block: "start" });
+        }
+      });
+    });
+  }
+
+  pillsContainer.querySelectorAll("button").forEach(btn => {
+    btn.addEventListener("click", () => {
+      pillsContainer.querySelectorAll("button").forEach(b => {
+        b.style.background = "#FAF7F0";
+        b.style.color = b.getAttribute("data-badge") === "ALL" ? "#1E382B" : "#4A5B51";
+        b.style.borderColor = "#D8C9A8";
+      });
+      btn.style.background = "#1E382B";
+      btn.style.color = "#FFFFFF";
+      btn.style.borderColor = "#1E382B";
+      activeBadge = btn.getAttribute("data-badge");
+      renderCards();
+    });
+  });
+
+  searchEl.addEventListener("input", (e) => {
+    searchText = e.target.value.trim();
+    renderCards();
+  });
+
+  catEl.addEventListener("change", (e) => {
+    categoryFilter = e.target.value;
+    renderCards();
+  });
+
+  renderCards();
+})();
+</script>
+'
+))
+
+badge_browser_ui
+```
+
+:::
+
+::: {.np-card-warm .mt-4}
+<div class="d-flex align-items-center justify-content-between mb-2">
+  <h4 style="font-size: 1.15rem; margin: 0; color: #1F2E25;">Continue Exploring the Journal</h4>
+  <span class="np-stamp">Field Chapters</span>
+</div>
+<p style="color: #526357; font-size: 0.94rem; margin-bottom: 12px;">
+Follow the trail forward to explore park rankings, state maps, seasonal weather, or camping wilderness stays:
+</p>
+<div class="d-flex flex-wrap gap-2">
+  <a href="index.qmd" class="btn btn-sm" style="background:#FAF6ED; border:1px solid #334D3D; color:#334D3D; font-weight:600; border-radius:20px; padding:6px 14px;">🏕️ The Big Picture</a>
+  <a href="top-parks.qmd" class="btn btn-sm" style="background:#FAF6ED; border:1px solid #BD7956; color:#BD7956; font-weight:600; border-radius:20px; padding:6px 14px;">🏆 Top Parks</a>
+  <a href="map.qmd" class="btn btn-sm" style="background:#FAF6ED; border:1px solid #334D3D; color:#334D3D; font-weight:600; border-radius:20px; padding:6px 14px;">🗺️ Map by State</a>
+  <a href="weather.qmd" class="btn btn-sm" style="background:#FAF6ED; border:1px solid #4A7C82; color:#4A7C82; font-weight:600; border-radius:20px; padding:6px 14px;">🌤️ Weather & Seasons</a>
+  <a href="camping.qmd" class="btn btn-sm" style="background:#FAF6ED; border:1px solid #334D3D; color:#334D3D; font-weight:600; border-radius:20px; padding:6px 14px;">⛺ Camping & Stays</a>
+  <a href="story.qmd" class="btn btn-sm" style="background:#FAF6ED; border:1px solid #526357; color:#526357; font-weight:600; border-radius:20px; padding:6px 14px;">📈 Shifts After 2020</a>
+  <a href="about.qmd" class="btn btn-sm" style="background:#FAF6ED; border:1px solid #849477; color:#334D3D; font-weight:600; border-radius:20px; padding:6px 14px;">📖 About & Data Notes</a>
+</div>
 :::

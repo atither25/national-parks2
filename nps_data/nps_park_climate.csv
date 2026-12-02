@@ -1,0 +1,1045 @@
+park,month,month_name,season,mean_temp_f,max_temp_f,min_temp_f,precip_inches,climate_zone,elevation_ft,latitude,longitude
+Acadia NP,1,January,Winter,22,31,13,4.1,Coastal / Marine,150,44.34,-68.27
+Acadia NP,2,February,Winter,24,34,14,3.4,Coastal / Marine,150,44.34,-68.27
+Acadia NP,3,March,Spring,32,42,23,4.3,Coastal / Marine,150,44.34,-68.27
+Acadia NP,4,April,Spring,42,53,32,4.2,Coastal / Marine,150,44.34,-68.27
+Acadia NP,5,May,Spring,53,64,42,3.9,Coastal / Marine,150,44.34,-68.27
+Acadia NP,6,June,Summer,62,73,51,3.8,Coastal / Marine,150,44.34,-68.27
+Acadia NP,7,July,Summer,68,79,57,3.3,Coastal / Marine,150,44.34,-68.27
+Acadia NP,8,August,Summer,67,78,56,3.2,Coastal / Marine,150,44.34,-68.27
+Acadia NP,9,September,Fall,60,70,49,4.1,Coastal / Marine,150,44.34,-68.27
+Acadia NP,10,October,Fall,49,58,39,5.2,Coastal / Marine,150,44.34,-68.27
+Acadia NP,11,November,Fall,39,47,31,5.5,Coastal / Marine,150,44.34,-68.27
+Acadia NP,12,December,Winter,28,36,20,4.9,Coastal / Marine,150,44.34,-68.27
+Arches NP,1,January,Winter,31,42,19,0.6,Desert / Arid,4085,38.73,-109.59
+Arches NP,2,February,Winter,38,51,25,0.5,Desert / Arid,4085,38.73,-109.59
+Arches NP,3,March,Spring,48,62,34,0.7,Desert / Arid,4085,38.73,-109.59
+Arches NP,4,April,Spring,56,70,41,0.6,Desert / Arid,4085,38.73,-109.59
+Arches NP,5,May,Spring,66,81,51,0.7,Desert / Arid,4085,38.73,-109.59
+Arches NP,6,June,Summer,77,93,60,0.4,Desert / Arid,4085,38.73,-109.59
+Arches NP,7,July,Summer,84,100,68,0.6,Desert / Arid,4085,38.73,-109.59
+Arches NP,8,August,Summer,81,97,66,0.9,Desert / Arid,4085,38.73,-109.59
+Arches NP,9,September,Fall,71,87,55,0.8,Desert / Arid,4085,38.73,-109.59
+Arches NP,10,October,Fall,57,72,42,0.9,Desert / Arid,4085,38.73,-109.59
+Arches NP,11,November,Fall,43,55,30,0.6,Desert / Arid,4085,38.73,-109.59
+Arches NP,12,December,Winter,32,43,21,0.5,Desert / Arid,4085,38.73,-109.59
+Badlands NP,1,January,Winter,24,36,11,0.4,Continental / Plains,2420,43.85,-102.34
+Badlands NP,2,February,Winter,27,40,14,0.5,Continental / Plains,2420,43.85,-102.34
+Badlands NP,3,March,Spring,37,50,24,1.0,Continental / Plains,2420,43.85,-102.34
+Badlands NP,4,April,Spring,47,61,33,1.9,Continental / Plains,2420,43.85,-102.34
+Badlands NP,5,May,Spring,58,72,44,3.1,Continental / Plains,2420,43.85,-102.34
+Badlands NP,6,June,Summer,69,83,54,3.1,Continental / Plains,2420,43.85,-102.34
+Badlands NP,7,July,Summer,77,91,62,2.1,Continental / Plains,2420,43.85,-102.34
+Badlands NP,8,August,Summer,75,90,60,1.8,Continental / Plains,2420,43.85,-102.34
+Badlands NP,9,September,Fall,64,80,48,1.4,Continental / Plains,2420,43.85,-102.34
+Badlands NP,10,October,Fall,49,64,35,1.3,Continental / Plains,2420,43.85,-102.34
+Badlands NP,11,November,Fall,36,48,23,0.6,Continental / Plains,2420,43.85,-102.34
+Badlands NP,12,December,Winter,26,37,14,0.4,Continental / Plains,2420,43.85,-102.34
+Big Bend NP,1,January,Winter,51,65,37,0.4,Desert / Arid,2660,29.13,-103.24
+Big Bend NP,2,February,Winter,56,71,41,0.4,Desert / Arid,2660,29.13,-103.24
+Big Bend NP,3,March,Spring,62,78,47,0.3,Desert / Arid,2660,29.13,-103.24
+Big Bend NP,4,April,Spring,70,86,54,0.5,Desert / Arid,2660,29.13,-103.24
+Big Bend NP,5,May,Spring,78,93,63,1.2,Desert / Arid,2660,29.13,-103.24
+Big Bend NP,6,June,Summer,84,98,70,1.8,Desert / Arid,2660,29.13,-103.24
+Big Bend NP,7,July,Summer,85,97,72,2.4,Desert / Arid,2660,29.13,-103.24
+Big Bend NP,8,August,Summer,84,96,71,2.2,Desert / Arid,2660,29.13,-103.24
+Big Bend NP,9,September,Fall,79,91,66,2.1,Desert / Arid,2660,29.13,-103.24
+Big Bend NP,10,October,Fall,71,84,57,1.3,Desert / Arid,2660,29.13,-103.24
+Big Bend NP,11,November,Fall,60,73,46,0.5,Desert / Arid,2660,29.13,-103.24
+Big Bend NP,12,December,Winter,52,65,38,0.4,Desert / Arid,2660,29.13,-103.24
+Biscayne NP,1,January,Winter,68,76,60,1.9,Subtropical / Tropical,5,25.47,-80.18
+Biscayne NP,2,February,Winter,70,78,62,2.1,Subtropical / Tropical,5,25.47,-80.18
+Biscayne NP,3,March,Spring,72,80,65,2.4,Subtropical / Tropical,5,25.47,-80.18
+Biscayne NP,4,April,Spring,76,83,68,3.1,Subtropical / Tropical,5,25.47,-80.18
+Biscayne NP,5,May,Spring,79,86,73,5.8,Subtropical / Tropical,5,25.47,-80.18
+Biscayne NP,6,June,Summer,82,89,76,8.4,Subtropical / Tropical,5,25.47,-80.18
+Biscayne NP,7,July,Summer,84,90,77,6.2,Subtropical / Tropical,5,25.47,-80.18
+Biscayne NP,8,August,Summer,84,90,77,8.1,Subtropical / Tropical,5,25.47,-80.18
+Biscayne NP,9,September,Fall,83,89,76,8.7,Subtropical / Tropical,5,25.47,-80.18
+Biscayne NP,10,October,Fall,80,86,73,6.4,Subtropical / Tropical,5,25.47,-80.18
+Biscayne NP,11,November,Fall,75,81,68,3.2,Subtropical / Tropical,5,25.47,-80.18
+Biscayne NP,12,December,Winter,70,78,63,2.0,Subtropical / Tropical,5,25.47,-80.18
+Black Canyon of the Gunnison NP,1,January,Winter,21,32,10,1.4,Alpine / Mountain,7800,38.58,-107.74
+Black Canyon of the Gunnison NP,2,February,Winter,25,36,14,1.3,Alpine / Mountain,7800,38.58,-107.74
+Black Canyon of the Gunnison NP,3,March,Spring,33,45,21,1.6,Alpine / Mountain,7800,38.58,-107.74
+Black Canyon of the Gunnison NP,4,April,Spring,41,54,28,1.7,Alpine / Mountain,7800,38.58,-107.74
+Black Canyon of the Gunnison NP,5,May,Spring,50,64,36,1.4,Alpine / Mountain,7800,38.58,-107.74
+Black Canyon of the Gunnison NP,6,June,Summer,60,76,44,0.9,Alpine / Mountain,7800,38.58,-107.74
+Black Canyon of the Gunnison NP,7,July,Summer,67,82,51,1.5,Alpine / Mountain,7800,38.58,-107.74
+Black Canyon of the Gunnison NP,8,August,Summer,65,80,50,1.8,Alpine / Mountain,7800,38.58,-107.74
+Black Canyon of the Gunnison NP,9,September,Fall,57,72,42,1.7,Alpine / Mountain,7800,38.58,-107.74
+Black Canyon of the Gunnison NP,10,October,Fall,45,59,31,1.6,Alpine / Mountain,7800,38.58,-107.74
+Black Canyon of the Gunnison NP,11,November,Fall,32,44,20,1.4,Alpine / Mountain,7800,38.58,-107.74
+Black Canyon of the Gunnison NP,12,December,Winter,22,33,11,1.4,Alpine / Mountain,7800,38.58,-107.74
+Bryce Canyon NP,1,January,Winter,25,37,12,1.7,Alpine / Mountain,8000,37.59,-112.19
+Bryce Canyon NP,2,February,Winter,27,40,14,1.5,Alpine / Mountain,8000,37.59,-112.19
+Bryce Canyon NP,3,March,Spring,34,47,20,1.4,Alpine / Mountain,8000,37.59,-112.19
+Bryce Canyon NP,4,April,Spring,40,54,26,1.0,Alpine / Mountain,8000,37.59,-112.19
+Bryce Canyon NP,5,May,Spring,49,64,33,0.9,Alpine / Mountain,8000,37.59,-112.19
+Bryce Canyon NP,6,June,Summer,58,75,41,0.6,Alpine / Mountain,8000,37.59,-112.19
+Bryce Canyon NP,7,July,Summer,65,80,49,1.5,Alpine / Mountain,8000,37.59,-112.19
+Bryce Canyon NP,8,August,Summer,63,78,48,2.0,Alpine / Mountain,8000,37.59,-112.19
+Bryce Canyon NP,9,September,Fall,55,70,40,1.6,Alpine / Mountain,8000,37.59,-112.19
+Bryce Canyon NP,10,October,Fall,44,58,30,1.5,Alpine / Mountain,8000,37.59,-112.19
+Bryce Canyon NP,11,November,Fall,33,45,20,1.2,Alpine / Mountain,8000,37.59,-112.19
+Bryce Canyon NP,12,December,Winter,24,37,12,1.4,Alpine / Mountain,8000,37.59,-112.19
+Canyonlands NP,1,January,Winter,29,40,18,0.6,Desert / Arid,5000,38.33,-109.88
+Canyonlands NP,2,February,Winter,36,48,24,0.5,Desert / Arid,5000,38.33,-109.88
+Canyonlands NP,3,March,Spring,46,59,32,0.7,Desert / Arid,5000,38.33,-109.88
+Canyonlands NP,4,April,Spring,54,68,39,0.6,Desert / Arid,5000,38.33,-109.88
+Canyonlands NP,5,May,Spring,64,78,49,0.7,Desert / Arid,5000,38.33,-109.88
+Canyonlands NP,6,June,Summer,75,90,59,0.4,Desert / Arid,5000,38.33,-109.88
+Canyonlands NP,7,July,Summer,82,97,66,0.8,Desert / Arid,5000,38.33,-109.88
+Canyonlands NP,8,August,Summer,79,94,64,1.0,Desert / Arid,5000,38.33,-109.88
+Canyonlands NP,9,September,Fall,69,84,54,0.8,Desert / Arid,5000,38.33,-109.88
+Canyonlands NP,10,October,Fall,55,70,41,1.0,Desert / Arid,5000,38.33,-109.88
+Canyonlands NP,11,November,Fall,41,53,29,0.6,Desert / Arid,5000,38.33,-109.88
+Canyonlands NP,12,December,Winter,30,41,19,0.6,Desert / Arid,5000,38.33,-109.88
+Capitol Reef NP,1,January,Winter,29,40,18,0.4,Desert / Arid,5500,38.37,-111.26
+Capitol Reef NP,2,February,Winter,36,48,23,0.4,Desert / Arid,5500,38.37,-111.26
+Capitol Reef NP,3,March,Spring,45,58,31,0.5,Desert / Arid,5500,38.37,-111.26
+Capitol Reef NP,4,April,Spring,53,67,38,0.4,Desert / Arid,5500,38.37,-111.26
+Capitol Reef NP,5,May,Spring,62,77,47,0.5,Desert / Arid,5500,38.37,-111.26
+Capitol Reef NP,6,June,Summer,73,88,57,0.4,Desert / Arid,5500,38.37,-111.26
+Capitol Reef NP,7,July,Summer,79,94,64,0.8,Desert / Arid,5500,38.37,-111.26
+Capitol Reef NP,8,August,Summer,77,91,62,1.1,Desert / Arid,5500,38.37,-111.26
+Capitol Reef NP,9,September,Fall,68,82,53,0.8,Desert / Arid,5500,38.37,-111.26
+Capitol Reef NP,10,October,Fall,55,69,41,0.8,Desert / Arid,5500,38.37,-111.26
+Capitol Reef NP,11,November,Fall,41,53,28,0.4,Desert / Arid,5500,38.37,-111.26
+Capitol Reef NP,12,December,Winter,30,41,19,0.4,Desert / Arid,5500,38.37,-111.26
+Carlsbad Caverns NP,1,January,Winter,43,56,31,0.4,Desert / Arid,4400,32.18,-104.44
+Carlsbad Caverns NP,2,February,Winter,47,61,34,0.4,Desert / Arid,4400,32.18,-104.44
+Carlsbad Caverns NP,3,March,Spring,54,68,40,0.5,Desert / Arid,4400,32.18,-104.44
+Carlsbad Caverns NP,4,April,Spring,61,76,47,0.6,Desert / Arid,4400,32.18,-104.44
+Carlsbad Caverns NP,5,May,Spring,70,84,55,1.2,Desert / Arid,4400,32.18,-104.44
+Carlsbad Caverns NP,6,June,Summer,78,92,63,1.8,Desert / Arid,4400,32.18,-104.44
+Carlsbad Caverns NP,7,July,Summer,80,92,67,2.3,Desert / Arid,4400,32.18,-104.44
+Carlsbad Caverns NP,8,August,Summer,79,90,66,2.5,Desert / Arid,4400,32.18,-104.44
+Carlsbad Caverns NP,9,September,Fall,72,84,60,2.2,Desert / Arid,4400,32.18,-104.44
+Carlsbad Caverns NP,10,October,Fall,63,76,50,1.4,Desert / Arid,4400,32.18,-104.44
+Carlsbad Caverns NP,11,November,Fall,51,64,39,0.6,Desert / Arid,4400,32.18,-104.44
+Carlsbad Caverns NP,12,December,Winter,43,55,31,0.5,Desert / Arid,4400,32.18,-104.44
+Channel Islands NP,1,January,Winter,54,62,46,3.1,Coastal / Marine,50,34.01,-119.78
+Channel Islands NP,2,February,Winter,55,63,47,3.4,Coastal / Marine,50,34.01,-119.78
+Channel Islands NP,3,March,Spring,56,64,48,2.5,Coastal / Marine,50,34.01,-119.78
+Channel Islands NP,4,April,Spring,58,66,50,0.8,Coastal / Marine,50,34.01,-119.78
+Channel Islands NP,5,May,Spring,60,68,52,0.3,Coastal / Marine,50,34.01,-119.78
+Channel Islands NP,6,June,Summer,63,71,55,0.1,Coastal / Marine,50,34.01,-119.78
+Channel Islands NP,7,July,Summer,66,74,58,0.0,Coastal / Marine,50,34.01,-119.78
+Channel Islands NP,8,August,Summer,67,75,59,0.0,Coastal / Marine,50,34.01,-119.78
+Channel Islands NP,9,September,Fall,66,75,58,0.2,Coastal / Marine,50,34.01,-119.78
+Channel Islands NP,10,October,Fall,63,73,54,0.7,Coastal / Marine,50,34.01,-119.78
+Channel Islands NP,11,November,Fall,58,67,49,1.4,Coastal / Marine,50,34.01,-119.78
+Channel Islands NP,12,December,Winter,54,62,46,2.6,Coastal / Marine,50,34.01,-119.78
+Chiricahua NP,1,January,Winter,42,55,29,1.1,Alpine / Mountain,5400,32.01,-109.34
+Chiricahua NP,2,February,Winter,45,59,31,1.0,Alpine / Mountain,5400,32.01,-109.34
+Chiricahua NP,3,March,Spring,50,65,35,0.8,Alpine / Mountain,5400,32.01,-109.34
+Chiricahua NP,4,April,Spring,56,72,41,0.4,Alpine / Mountain,5400,32.01,-109.34
+Chiricahua NP,5,May,Spring,65,81,48,0.4,Alpine / Mountain,5400,32.01,-109.34
+Chiricahua NP,6,June,Summer,74,90,58,0.9,Alpine / Mountain,5400,32.01,-109.34
+Chiricahua NP,7,July,Summer,76,89,62,4.1,Alpine / Mountain,5400,32.01,-109.34
+Chiricahua NP,8,August,Summer,74,86,61,4.3,Alpine / Mountain,5400,32.01,-109.34
+Chiricahua NP,9,September,Fall,70,83,56,2.4,Alpine / Mountain,5400,32.01,-109.34
+Chiricahua NP,10,October,Fall,61,75,46,1.2,Alpine / Mountain,5400,32.01,-109.34
+Chiricahua NP,11,November,Fall,50,64,35,0.8,Alpine / Mountain,5400,32.01,-109.34
+Chiricahua NP,12,December,Winter,42,55,29,1.2,Alpine / Mountain,5400,32.01,-109.34
+Congaree NP,1,January,Winter,45,56,33,3.6,Temperate Forest,120,33.79,-80.78
+Congaree NP,2,February,Winter,48,60,36,3.4,Temperate Forest,120,33.79,-80.78
+Congaree NP,3,March,Spring,55,68,42,3.7,Temperate Forest,120,33.79,-80.78
+Congaree NP,4,April,Spring,63,76,49,2.9,Temperate Forest,120,33.79,-80.78
+Congaree NP,5,May,Spring,71,84,58,3.3,Temperate Forest,120,33.79,-80.78
+Congaree NP,6,June,Summer,78,90,66,4.6,Temperate Forest,120,33.79,-80.78
+Congaree NP,7,July,Summer,81,93,70,5.2,Temperate Forest,120,33.79,-80.78
+Congaree NP,8,August,Summer,80,91,69,5.0,Temperate Forest,120,33.79,-80.78
+Congaree NP,9,September,Fall,75,86,63,3.8,Temperate Forest,120,33.79,-80.78
+Congaree NP,10,October,Fall,64,77,51,3.1,Temperate Forest,120,33.79,-80.78
+Congaree NP,11,November,Fall,54,67,40,2.8,Temperate Forest,120,33.79,-80.78
+Congaree NP,12,December,Winter,46,58,34,3.4,Temperate Forest,120,33.79,-80.78
+Crater Lake NP,1,January,Winter,26,34,18,9.8,Alpine / Mountain,6500,42.87,-122.17
+Crater Lake NP,2,February,Winter,27,36,18,7.8,Alpine / Mountain,6500,42.87,-122.17
+Crater Lake NP,3,March,Spring,30,40,20,7.2,Alpine / Mountain,6500,42.87,-122.17
+Crater Lake NP,4,April,Spring,34,45,24,4.8,Alpine / Mountain,6500,42.87,-122.17
+Crater Lake NP,5,May,Spring,42,54,30,3.2,Alpine / Mountain,6500,42.87,-122.17
+Crater Lake NP,6,June,Summer,49,62,36,2.0,Alpine / Mountain,6500,42.87,-122.17
+Crater Lake NP,7,July,Summer,57,71,42,0.8,Alpine / Mountain,6500,42.87,-122.17
+Crater Lake NP,8,August,Summer,57,71,42,0.9,Alpine / Mountain,6500,42.87,-122.17
+Crater Lake NP,9,September,Fall,51,64,37,1.8,Alpine / Mountain,6500,42.87,-122.17
+Crater Lake NP,10,October,Fall,42,52,31,4.4,Alpine / Mountain,6500,42.87,-122.17
+Crater Lake NP,11,November,Fall,31,39,23,8.8,Alpine / Mountain,6500,42.87,-122.17
+Crater Lake NP,12,December,Winter,25,33,18,10.1,Alpine / Mountain,6500,42.87,-122.17
+Cuyahoga Valley NP,1,January,Winter,27,35,19,2.6,Temperate Forest,750,41.28,-81.57
+Cuyahoga Valley NP,2,February,Winter,29,38,21,2.4,Temperate Forest,750,41.28,-81.57
+Cuyahoga Valley NP,3,March,Spring,38,48,28,3.1,Temperate Forest,750,41.28,-81.57
+Cuyahoga Valley NP,4,April,Spring,49,60,38,3.6,Temperate Forest,750,41.28,-81.57
+Cuyahoga Valley NP,5,May,Spring,60,71,48,3.8,Temperate Forest,750,41.28,-81.57
+Cuyahoga Valley NP,6,June,Summer,69,80,58,4.0,Temperate Forest,750,41.28,-81.57
+Cuyahoga Valley NP,7,July,Summer,73,84,62,3.8,Temperate Forest,750,41.28,-81.57
+Cuyahoga Valley NP,8,August,Summer,71,82,60,3.5,Temperate Forest,750,41.28,-81.57
+Cuyahoga Valley NP,9,September,Fall,64,75,53,3.4,Temperate Forest,750,41.28,-81.57
+Cuyahoga Valley NP,10,October,Fall,53,63,42,3.2,Temperate Forest,750,41.28,-81.57
+Cuyahoga Valley NP,11,November,Fall,42,50,34,3.0,Temperate Forest,750,41.28,-81.57
+Cuyahoga Valley NP,12,December,Winter,32,39,25,2.9,Temperate Forest,750,41.28,-81.57
+Death Valley NP,1,January,Winter,54,67,40,0.4,Desert / Arid,-190,36.51,-117.08
+Death Valley NP,2,February,Winter,61,74,47,0.5,Desert / Arid,-190,36.51,-117.08
+Death Valley NP,3,March,Spring,70,82,56,0.3,Desert / Arid,-190,36.51,-117.08
+Death Valley NP,4,April,Spring,78,91,64,0.1,Desert / Arid,-190,36.51,-117.08
+Death Valley NP,5,May,Spring,88,101,74,0.1,Desert / Arid,-190,36.51,-117.08
+Death Valley NP,6,June,Summer,98,111,84,0.0,Desert / Arid,-190,36.51,-117.08
+Death Valley NP,7,July,Summer,104,117,90,0.1,Desert / Arid,-190,36.51,-117.08
+Death Valley NP,8,August,Summer,102,115,88,0.1,Desert / Arid,-190,36.51,-117.08
+Death Valley NP,9,September,Fall,93,107,78,0.2,Desert / Arid,-190,36.51,-117.08
+Death Valley NP,10,October,Fall,80,93,64,0.1,Desert / Arid,-190,36.51,-117.08
+Death Valley NP,11,November,Fall,64,77,49,0.2,Desert / Arid,-190,36.51,-117.08
+Death Valley NP,12,December,Winter,53,65,39,0.3,Desert / Arid,-190,36.51,-117.08
+Dry Tortugas NP,1,January,Winter,70,76,64,1.8,Subtropical / Tropical,5,24.63,-82.87
+Dry Tortugas NP,2,February,Winter,71,77,65,1.6,Subtropical / Tropical,5,24.63,-82.87
+Dry Tortugas NP,3,March,Spring,74,80,68,1.5,Subtropical / Tropical,5,24.63,-82.87
+Dry Tortugas NP,4,April,Spring,77,83,72,1.8,Subtropical / Tropical,5,24.63,-82.87
+Dry Tortugas NP,5,May,Spring,81,87,75,2.8,Subtropical / Tropical,5,24.63,-82.87
+Dry Tortugas NP,6,June,Summer,84,89,78,4.4,Subtropical / Tropical,5,24.63,-82.87
+Dry Tortugas NP,7,July,Summer,85,90,79,3.6,Subtropical / Tropical,5,24.63,-82.87
+Dry Tortugas NP,8,August,Summer,85,91,79,5.2,Subtropical / Tropical,5,24.63,-82.87
+Dry Tortugas NP,9,September,Fall,84,89,78,6.1,Subtropical / Tropical,5,24.63,-82.87
+Dry Tortugas NP,10,October,Fall,81,86,76,4.9,Subtropical / Tropical,5,24.63,-82.87
+Dry Tortugas NP,11,November,Fall,76,81,71,2.1,Subtropical / Tropical,5,24.63,-82.87
+Dry Tortugas NP,12,December,Winter,72,77,66,1.7,Subtropical / Tropical,5,24.63,-82.87
+Everglades NP,1,January,Winter,66,77,54,1.6,Subtropical / Tropical,5,25.29,-80.9
+Everglades NP,2,February,Winter,68,80,56,1.8,Subtropical / Tropical,5,25.29,-80.9
+Everglades NP,3,March,Spring,71,83,59,2.0,Subtropical / Tropical,5,25.29,-80.9
+Everglades NP,4,April,Spring,75,86,63,2.4,Subtropical / Tropical,5,25.29,-80.9
+Everglades NP,5,May,Spring,79,89,68,5.2,Subtropical / Tropical,5,25.29,-80.9
+Everglades NP,6,June,Summer,82,91,73,8.8,Subtropical / Tropical,5,25.29,-80.9
+Everglades NP,7,July,Summer,83,92,74,6.8,Subtropical / Tropical,5,25.29,-80.9
+Everglades NP,8,August,Summer,83,92,74,8.2,Subtropical / Tropical,5,25.29,-80.9
+Everglades NP,9,September,Fall,82,91,74,8.6,Subtropical / Tropical,5,25.29,-80.9
+Everglades NP,10,October,Fall,78,87,70,5.2,Subtropical / Tropical,5,25.29,-80.9
+Everglades NP,11,November,Fall,72,82,63,2.3,Subtropical / Tropical,5,25.29,-80.9
+Everglades NP,12,December,Winter,67,78,57,1.6,Subtropical / Tropical,5,25.29,-80.9
+Gateway Arch NP,1,January,Winter,32,40,24,2.3,Continental / Plains,460,38.62,-90.18
+Gateway Arch NP,2,February,Winter,36,45,28,2.4,Continental / Plains,460,38.62,-90.18
+Gateway Arch NP,3,March,Spring,47,57,37,3.4,Continental / Plains,460,38.62,-90.18
+Gateway Arch NP,4,April,Spring,58,68,47,4.4,Continental / Plains,460,38.62,-90.18
+Gateway Arch NP,5,May,Spring,67,77,57,4.8,Continental / Plains,460,38.62,-90.18
+Gateway Arch NP,6,June,Summer,77,86,67,4.2,Continental / Plains,460,38.62,-90.18
+Gateway Arch NP,7,July,Summer,81,90,71,3.9,Continental / Plains,460,38.62,-90.18
+Gateway Arch NP,8,August,Summer,79,88,69,3.4,Continental / Plains,460,38.62,-90.18
+Gateway Arch NP,9,September,Fall,71,81,61,3.1,Continental / Plains,460,38.62,-90.18
+Gateway Arch NP,10,October,Fall,59,69,49,3.2,Continental / Plains,460,38.62,-90.18
+Gateway Arch NP,11,November,Fall,47,56,38,3.4,Continental / Plains,460,38.62,-90.18
+Gateway Arch NP,12,December,Winter,36,44,28,2.8,Continental / Plains,460,38.62,-90.18
+Glacier NP,1,January,Winter,22,30,14,2.6,Alpine / Mountain,3200,48.76,-113.79
+Glacier NP,2,February,Winter,24,34,14,1.8,Alpine / Mountain,3200,48.76,-113.79
+Glacier NP,3,March,Spring,32,43,21,1.7,Alpine / Mountain,3200,48.76,-113.79
+Glacier NP,4,April,Spring,41,53,29,1.5,Alpine / Mountain,3200,48.76,-113.79
+Glacier NP,5,May,Spring,50,64,36,2.2,Alpine / Mountain,3200,48.76,-113.79
+Glacier NP,6,June,Summer,57,71,43,2.8,Alpine / Mountain,3200,48.76,-113.79
+Glacier NP,7,July,Summer,64,80,48,1.4,Alpine / Mountain,3200,48.76,-113.79
+Glacier NP,8,August,Summer,63,79,46,1.3,Alpine / Mountain,3200,48.76,-113.79
+Glacier NP,9,September,Fall,53,68,38,1.7,Alpine / Mountain,3200,48.76,-113.79
+Glacier NP,10,October,Fall,41,52,30,2.1,Alpine / Mountain,3200,48.76,-113.79
+Glacier NP,11,November,Fall,30,38,22,2.8,Alpine / Mountain,3200,48.76,-113.79
+Glacier NP,12,December,Winter,22,29,14,2.8,Alpine / Mountain,3200,48.76,-113.79
+Grand Canyon NP,1,January,Winter,31,44,18,1.5,Alpine / Mountain,6800,36.11,-112.11
+Grand Canyon NP,2,February,Winter,34,47,20,1.6,Alpine / Mountain,6800,36.11,-112.11
+Grand Canyon NP,3,March,Spring,40,54,25,1.4,Alpine / Mountain,6800,36.11,-112.11
+Grand Canyon NP,4,April,Spring,46,62,30,0.8,Alpine / Mountain,6800,36.11,-112.11
+Grand Canyon NP,5,May,Spring,55,72,38,0.5,Alpine / Mountain,6800,36.11,-112.11
+Grand Canyon NP,6,June,Summer,65,83,46,0.3,Alpine / Mountain,6800,36.11,-112.11
+Grand Canyon NP,7,July,Summer,71,87,54,1.8,Alpine / Mountain,6800,36.11,-112.11
+Grand Canyon NP,8,August,Summer,69,84,53,2.2,Alpine / Mountain,6800,36.11,-112.11
+Grand Canyon NP,9,September,Fall,62,77,46,1.4,Alpine / Mountain,6800,36.11,-112.11
+Grand Canyon NP,10,October,Fall,51,66,35,1.2,Alpine / Mountain,6800,36.11,-112.11
+Grand Canyon NP,11,November,Fall,39,53,25,1.1,Alpine / Mountain,6800,36.11,-112.11
+Grand Canyon NP,12,December,Winter,31,44,18,1.4,Alpine / Mountain,6800,36.11,-112.11
+Grand Teton NP,1,January,Winter,15,26,3,2.4,Alpine / Mountain,6450,43.79,-110.68
+Grand Teton NP,2,February,Winter,18,31,5,1.8,Alpine / Mountain,6450,43.79,-110.68
+Grand Teton NP,3,March,Spring,28,41,14,1.7,Alpine / Mountain,6450,43.79,-110.68
+Grand Teton NP,4,April,Spring,37,51,22,1.6,Alpine / Mountain,6450,43.79,-110.68
+Grand Teton NP,5,May,Spring,46,62,30,2.0,Alpine / Mountain,6450,43.79,-110.68
+Grand Teton NP,6,June,Summer,54,71,36,1.8,Alpine / Mountain,6450,43.79,-110.68
+Grand Teton NP,7,July,Summer,61,81,41,1.2,Alpine / Mountain,6450,43.79,-110.68
+Grand Teton NP,8,August,Summer,60,80,40,1.3,Alpine / Mountain,6450,43.79,-110.68
+Grand Teton NP,9,September,Fall,51,70,32,1.4,Alpine / Mountain,6450,43.79,-110.68
+Grand Teton NP,10,October,Fall,39,56,23,1.6,Alpine / Mountain,6450,43.79,-110.68
+Grand Teton NP,11,November,Fall,26,39,13,2.1,Alpine / Mountain,6450,43.79,-110.68
+Grand Teton NP,12,December,Winter,15,26,3,2.5,Alpine / Mountain,6450,43.79,-110.68
+Great Basin NP,1,January,Winter,28,40,16,1.1,Alpine / Mountain,6825,38.98,-114.3
+Great Basin NP,2,February,Winter,30,42,18,1.1,Alpine / Mountain,6825,38.98,-114.3
+Great Basin NP,3,March,Spring,37,50,24,1.4,Alpine / Mountain,6825,38.98,-114.3
+Great Basin NP,4,April,Spring,44,57,30,1.3,Alpine / Mountain,6825,38.98,-114.3
+Great Basin NP,5,May,Spring,53,67,38,1.3,Alpine / Mountain,6825,38.98,-114.3
+Great Basin NP,6,June,Summer,63,78,47,0.9,Alpine / Mountain,6825,38.98,-114.3
+Great Basin NP,7,July,Summer,71,86,56,1.1,Alpine / Mountain,6825,38.98,-114.3
+Great Basin NP,8,August,Summer,69,84,54,1.2,Alpine / Mountain,6825,38.98,-114.3
+Great Basin NP,9,September,Fall,61,76,45,1.1,Alpine / Mountain,6825,38.98,-114.3
+Great Basin NP,10,October,Fall,49,63,35,1.2,Alpine / Mountain,6825,38.98,-114.3
+Great Basin NP,11,November,Fall,36,48,23,1.0,Alpine / Mountain,6825,38.98,-114.3
+Great Basin NP,12,December,Winter,27,39,15,1.1,Alpine / Mountain,6825,38.98,-114.3
+Great Sand Dunes NP & PRES,1,January,Winter,22,35,8,0.4,Alpine / Mountain,8200,37.79,-105.59
+Great Sand Dunes NP & PRES,2,February,Winter,26,40,12,0.4,Alpine / Mountain,8200,37.79,-105.59
+Great Sand Dunes NP & PRES,3,March,Spring,34,48,19,0.7,Alpine / Mountain,8200,37.79,-105.59
+Great Sand Dunes NP & PRES,4,April,Spring,41,56,26,1.0,Alpine / Mountain,8200,37.79,-105.59
+Great Sand Dunes NP & PRES,5,May,Spring,50,66,34,1.3,Alpine / Mountain,8200,37.79,-105.59
+Great Sand Dunes NP & PRES,6,June,Summer,60,76,43,1.0,Alpine / Mountain,8200,37.79,-105.59
+Great Sand Dunes NP & PRES,7,July,Summer,65,81,49,1.8,Alpine / Mountain,8200,37.79,-105.59
+Great Sand Dunes NP & PRES,8,August,Summer,63,79,48,1.9,Alpine / Mountain,8200,37.79,-105.59
+Great Sand Dunes NP & PRES,9,September,Fall,56,72,40,1.4,Alpine / Mountain,8200,37.79,-105.59
+Great Sand Dunes NP & PRES,10,October,Fall,44,60,29,1.0,Alpine / Mountain,8200,37.79,-105.59
+Great Sand Dunes NP & PRES,11,November,Fall,32,46,18,0.6,Alpine / Mountain,8200,37.79,-105.59
+Great Sand Dunes NP & PRES,12,December,Winter,22,35,8,0.4,Alpine / Mountain,8200,37.79,-105.59
+Great Smoky Mountains NP,1,January,Winter,37,48,25,4.6,Temperate Forest,2000,35.61,-83.49
+Great Smoky Mountains NP,2,February,Winter,40,52,28,4.4,Temperate Forest,2000,35.61,-83.49
+Great Smoky Mountains NP,3,March,Spring,48,61,34,5.2,Temperate Forest,2000,35.61,-83.49
+Great Smoky Mountains NP,4,April,Spring,56,70,42,4.3,Temperate Forest,2000,35.61,-83.49
+Great Smoky Mountains NP,5,May,Spring,64,78,50,4.5,Temperate Forest,2000,35.61,-83.49
+Great Smoky Mountains NP,6,June,Summer,71,84,58,5.1,Temperate Forest,2000,35.61,-83.49
+Great Smoky Mountains NP,7,July,Summer,74,87,62,5.6,Temperate Forest,2000,35.61,-83.49
+Great Smoky Mountains NP,8,August,Summer,73,86,61,4.9,Temperate Forest,2000,35.61,-83.49
+Great Smoky Mountains NP,9,September,Fall,67,81,54,4.2,Temperate Forest,2000,35.61,-83.49
+Great Smoky Mountains NP,10,October,Fall,57,71,42,3.4,Temperate Forest,2000,35.61,-83.49
+Great Smoky Mountains NP,11,November,Fall,46,60,33,4.1,Temperate Forest,2000,35.61,-83.49
+Great Smoky Mountains NP,12,December,Winter,39,50,27,4.8,Temperate Forest,2000,35.61,-83.49
+Guadalupe Mountains NP,1,January,Winter,41,52,30,0.6,Desert / Arid,5700,31.92,-104.87
+Guadalupe Mountains NP,2,February,Winter,44,56,32,0.6,Desert / Arid,5700,31.92,-104.87
+Guadalupe Mountains NP,3,March,Spring,50,62,37,0.5,Desert / Arid,5700,31.92,-104.87
+Guadalupe Mountains NP,4,April,Spring,57,70,44,0.6,Desert / Arid,5700,31.92,-104.87
+Guadalupe Mountains NP,5,May,Spring,66,78,53,1.3,Desert / Arid,5700,31.92,-104.87
+Guadalupe Mountains NP,6,June,Summer,74,86,62,2.2,Desert / Arid,5700,31.92,-104.87
+Guadalupe Mountains NP,7,July,Summer,75,86,64,3.1,Desert / Arid,5700,31.92,-104.87
+Guadalupe Mountains NP,8,August,Summer,74,84,63,3.2,Desert / Arid,5700,31.92,-104.87
+Guadalupe Mountains NP,9,September,Fall,68,79,57,2.8,Desert / Arid,5700,31.92,-104.87
+Guadalupe Mountains NP,10,October,Fall,59,71,47,1.6,Desert / Arid,5700,31.92,-104.87
+Guadalupe Mountains NP,11,November,Fall,48,60,37,0.8,Desert / Arid,5700,31.92,-104.87
+Guadalupe Mountains NP,12,December,Winter,41,52,30,0.7,Desert / Arid,5700,31.92,-104.87
+Haleakala NP,1,January,Winter,51,59,43,5.1,Alpine / Mountain,7000,20.7,-156.17
+Haleakala NP,2,February,Winter,50,58,42,4.2,Alpine / Mountain,7000,20.7,-156.17
+Haleakala NP,3,March,Spring,51,59,43,4.8,Alpine / Mountain,7000,20.7,-156.17
+Haleakala NP,4,April,Spring,52,60,44,3.2,Alpine / Mountain,7000,20.7,-156.17
+Haleakala NP,5,May,Spring,54,63,45,2.1,Alpine / Mountain,7000,20.7,-156.17
+Haleakala NP,6,June,Summer,57,66,47,1.4,Alpine / Mountain,7000,20.7,-156.17
+Haleakala NP,7,July,Summer,58,67,49,1.8,Alpine / Mountain,7000,20.7,-156.17
+Haleakala NP,8,August,Summer,59,68,49,1.9,Alpine / Mountain,7000,20.7,-156.17
+Haleakala NP,9,September,Fall,58,67,48,1.8,Alpine / Mountain,7000,20.7,-156.17
+Haleakala NP,10,October,Fall,57,66,48,2.4,Alpine / Mountain,7000,20.7,-156.17
+Haleakala NP,11,November,Fall,55,63,46,3.8,Alpine / Mountain,7000,20.7,-156.17
+Haleakala NP,12,December,Winter,52,60,44,5.2,Alpine / Mountain,7000,20.7,-156.17
+Hawaii Volcanoes NP,1,January,Winter,58,66,50,8.2,Subtropical / Tropical,4000,19.42,-155.29
+Hawaii Volcanoes NP,2,February,Winter,58,66,50,7.4,Subtropical / Tropical,4000,19.42,-155.29
+Hawaii Volcanoes NP,3,March,Spring,59,67,51,9.6,Subtropical / Tropical,4000,19.42,-155.29
+Hawaii Volcanoes NP,4,April,Spring,60,68,52,8.8,Subtropical / Tropical,4000,19.42,-155.29
+Hawaii Volcanoes NP,5,May,Spring,62,70,54,6.2,Subtropical / Tropical,4000,19.42,-155.29
+Hawaii Volcanoes NP,6,June,Summer,64,72,55,5.4,Subtropical / Tropical,4000,19.42,-155.29
+Hawaii Volcanoes NP,7,July,Summer,65,73,57,6.8,Subtropical / Tropical,4000,19.42,-155.29
+Hawaii Volcanoes NP,8,August,Summer,66,74,58,7.2,Subtropical / Tropical,4000,19.42,-155.29
+Hawaii Volcanoes NP,9,September,Fall,65,74,57,6.4,Subtropical / Tropical,4000,19.42,-155.29
+Hawaii Volcanoes NP,10,October,Fall,64,73,56,7.8,Subtropical / Tropical,4000,19.42,-155.29
+Hawaii Volcanoes NP,11,November,Fall,62,70,54,9.4,Subtropical / Tropical,4000,19.42,-155.29
+Hawaii Volcanoes NP,12,December,Winter,59,67,51,8.6,Subtropical / Tropical,4000,19.42,-155.29
+Hot Springs NP,1,January,Winter,41,51,31,4.1,Temperate Forest,600,34.52,-93.04
+Hot Springs NP,2,February,Winter,45,56,34,4.4,Temperate Forest,600,34.52,-93.04
+Hot Springs NP,3,March,Spring,54,65,42,5.2,Temperate Forest,600,34.52,-93.04
+Hot Springs NP,4,April,Spring,62,74,50,4.9,Temperate Forest,600,34.52,-93.04
+Hot Springs NP,5,May,Spring,70,81,59,5.6,Temperate Forest,600,34.52,-93.04
+Hot Springs NP,6,June,Summer,78,89,67,4.2,Temperate Forest,600,34.52,-93.04
+Hot Springs NP,7,July,Summer,82,93,71,4.4,Temperate Forest,600,34.52,-93.04
+Hot Springs NP,8,August,Summer,81,93,70,3.8,Temperate Forest,600,34.52,-93.04
+Hot Springs NP,9,September,Fall,74,86,62,4.1,Temperate Forest,600,34.52,-93.04
+Hot Springs NP,10,October,Fall,63,75,51,4.8,Temperate Forest,600,34.52,-93.04
+Hot Springs NP,11,November,Fall,52,63,41,5.1,Temperate Forest,600,34.52,-93.04
+Hot Springs NP,12,December,Winter,43,53,33,5.3,Temperate Forest,600,34.52,-93.04
+Indiana Dunes NP,1,January,Winter,25,32,18,2.2,Temperate Forest,610,41.65,-87.05
+Indiana Dunes NP,2,February,Winter,28,36,20,2.0,Temperate Forest,610,41.65,-87.05
+Indiana Dunes NP,3,March,Spring,38,47,29,2.7,Temperate Forest,610,41.65,-87.05
+Indiana Dunes NP,4,April,Spring,49,59,38,3.7,Temperate Forest,610,41.65,-87.05
+Indiana Dunes NP,5,May,Spring,59,70,48,4.1,Temperate Forest,610,41.65,-87.05
+Indiana Dunes NP,6,June,Summer,69,80,58,4.2,Temperate Forest,610,41.65,-87.05
+Indiana Dunes NP,7,July,Summer,74,84,63,4.0,Temperate Forest,610,41.65,-87.05
+Indiana Dunes NP,8,August,Summer,72,82,62,4.1,Temperate Forest,610,41.65,-87.05
+Indiana Dunes NP,9,September,Fall,65,76,54,3.6,Temperate Forest,610,41.65,-87.05
+Indiana Dunes NP,10,October,Fall,53,64,43,3.5,Temperate Forest,610,41.65,-87.05
+Indiana Dunes NP,11,November,Fall,41,49,33,3.2,Temperate Forest,610,41.65,-87.05
+Indiana Dunes NP,12,December,Winter,30,37,23,2.6,Temperate Forest,610,41.65,-87.05
+Isle Royale NP,1,January,Winter,15,23,6,1.6,Continental / Plains,600,48.0,-88.91
+Isle Royale NP,2,February,Winter,17,26,7,1.2,Continental / Plains,600,48.0,-88.91
+Isle Royale NP,3,March,Spring,26,35,16,1.5,Continental / Plains,600,48.0,-88.91
+Isle Royale NP,4,April,Spring,36,46,26,1.8,Continental / Plains,600,48.0,-88.91
+Isle Royale NP,5,May,Spring,46,57,35,2.5,Continental / Plains,600,48.0,-88.91
+Isle Royale NP,6,June,Summer,54,66,43,2.9,Continental / Plains,600,48.0,-88.91
+Isle Royale NP,7,July,Summer,62,74,50,2.7,Continental / Plains,600,48.0,-88.91
+Isle Royale NP,8,August,Summer,63,73,52,2.8,Continental / Plains,600,48.0,-88.91
+Isle Royale NP,9,September,Fall,55,64,46,3.2,Continental / Plains,600,48.0,-88.91
+Isle Royale NP,10,October,Fall,44,51,36,2.8,Continental / Plains,600,48.0,-88.91
+Isle Royale NP,11,November,Fall,32,38,26,2.3,Continental / Plains,600,48.0,-88.91
+Isle Royale NP,12,December,Winter,21,28,14,1.8,Continental / Plains,600,48.0,-88.91
+Joshua Tree NP,1,January,Winter,50,62,37,0.6,Desert / Arid,2700,33.87,-115.9
+Joshua Tree NP,2,February,Winter,53,66,40,0.7,Desert / Arid,2700,33.87,-115.9
+Joshua Tree NP,3,March,Spring,59,73,45,0.4,Desert / Arid,2700,33.87,-115.9
+Joshua Tree NP,4,April,Spring,66,81,51,0.1,Desert / Arid,2700,33.87,-115.9
+Joshua Tree NP,5,May,Spring,75,90,59,0.1,Desert / Arid,2700,33.87,-115.9
+Joshua Tree NP,6,June,Summer,84,100,68,0.0,Desert / Arid,2700,33.87,-115.9
+Joshua Tree NP,7,July,Summer,91,105,76,0.4,Desert / Arid,2700,33.87,-115.9
+Joshua Tree NP,8,August,Summer,89,103,74,0.7,Desert / Arid,2700,33.87,-115.9
+Joshua Tree NP,9,September,Fall,82,96,67,0.3,Desert / Arid,2700,33.87,-115.9
+Joshua Tree NP,10,October,Fall,70,84,55,0.3,Desert / Arid,2700,33.87,-115.9
+Joshua Tree NP,11,November,Fall,58,71,44,0.3,Desert / Arid,2700,33.87,-115.9
+Joshua Tree NP,12,December,Winter,49,61,36,0.6,Desert / Arid,2700,33.87,-115.9
+Kenai Fjords NP,1,January,Winter,26,31,20,6.1,Coastal / Marine,100,59.92,-149.65
+Kenai Fjords NP,2,February,Winter,28,34,22,5.2,Coastal / Marine,100,59.92,-149.65
+Kenai Fjords NP,3,March,Spring,32,39,25,4.4,Coastal / Marine,100,59.92,-149.65
+Kenai Fjords NP,4,April,Spring,39,47,31,3.8,Coastal / Marine,100,59.92,-149.65
+Kenai Fjords NP,5,May,Spring,46,54,38,3.4,Coastal / Marine,100,59.92,-149.65
+Kenai Fjords NP,6,June,Summer,52,61,44,2.8,Coastal / Marine,100,59.92,-149.65
+Kenai Fjords NP,7,July,Summer,56,64,48,3.2,Coastal / Marine,100,59.92,-149.65
+Kenai Fjords NP,8,August,Summer,55,63,47,5.4,Coastal / Marine,100,59.92,-149.65
+Kenai Fjords NP,9,September,Fall,49,56,42,9.8,Coastal / Marine,100,59.92,-149.65
+Kenai Fjords NP,10,October,Fall,39,45,33,8.9,Coastal / Marine,100,59.92,-149.65
+Kenai Fjords NP,11,November,Fall,30,36,25,6.8,Coastal / Marine,100,59.92,-149.65
+Kenai Fjords NP,12,December,Winter,27,32,22,7.2,Coastal / Marine,100,59.92,-149.65
+Kings Canyon NP,1,January,Winter,35,46,24,6.8,Alpine / Mountain,6500,36.89,-118.56
+Kings Canyon NP,2,February,Winter,36,48,24,6.4,Alpine / Mountain,6500,36.89,-118.56
+Kings Canyon NP,3,March,Spring,40,52,27,5.6,Alpine / Mountain,6500,36.89,-118.56
+Kings Canyon NP,4,April,Spring,44,58,30,2.8,Alpine / Mountain,6500,36.89,-118.56
+Kings Canyon NP,5,May,Spring,52,67,36,1.4,Alpine / Mountain,6500,36.89,-118.56
+Kings Canyon NP,6,June,Summer,60,76,44,0.6,Alpine / Mountain,6500,36.89,-118.56
+Kings Canyon NP,7,July,Summer,68,84,51,0.2,Alpine / Mountain,6500,36.89,-118.56
+Kings Canyon NP,8,August,Summer,67,83,50,0.2,Alpine / Mountain,6500,36.89,-118.56
+Kings Canyon NP,9,September,Fall,61,77,45,0.6,Alpine / Mountain,6500,36.89,-118.56
+Kings Canyon NP,10,October,Fall,51,66,36,1.8,Alpine / Mountain,6500,36.89,-118.56
+Kings Canyon NP,11,November,Fall,41,53,28,3.8,Alpine / Mountain,6500,36.89,-118.56
+Kings Canyon NP,12,December,Winter,35,45,24,6.1,Alpine / Mountain,6500,36.89,-118.56
+Kobuk Valley NP,1,January,Winter,-8,0,-16,0.8,Arctic / Subarctic,250,67.55,-159.28
+Kobuk Valley NP,2,February,Winter,-4,5,-13,0.6,Arctic / Subarctic,250,67.55,-159.28
+Kobuk Valley NP,3,March,Spring,5,17,-7,0.5,Arctic / Subarctic,250,67.55,-159.28
+Kobuk Valley NP,4,April,Spring,20,32,8,0.5,Arctic / Subarctic,250,67.55,-159.28
+Kobuk Valley NP,5,May,Spring,38,49,27,0.7,Arctic / Subarctic,250,67.55,-159.28
+Kobuk Valley NP,6,June,Summer,52,64,40,1.3,Arctic / Subarctic,250,67.55,-159.28
+Kobuk Valley NP,7,July,Summer,57,68,46,2.1,Arctic / Subarctic,250,67.55,-159.28
+Kobuk Valley NP,8,August,Summer,50,60,41,2.8,Arctic / Subarctic,250,67.55,-159.28
+Kobuk Valley NP,9,September,Fall,38,47,29,1.9,Arctic / Subarctic,250,67.55,-159.28
+Kobuk Valley NP,10,October,Fall,18,26,11,1.2,Arctic / Subarctic,250,67.55,-159.28
+Kobuk Valley NP,11,November,Fall,1,9,-6,0.9,Arctic / Subarctic,250,67.55,-159.28
+Kobuk Valley NP,12,December,Winter,-6,2,-14,0.8,Arctic / Subarctic,250,67.55,-159.28
+Lassen Volcanic NP,1,January,Winter,29,40,18,6.2,Alpine / Mountain,5800,40.5,-121.42
+Lassen Volcanic NP,2,February,Winter,31,42,19,5.8,Alpine / Mountain,5800,40.5,-121.42
+Lassen Volcanic NP,3,March,Spring,35,47,22,5.1,Alpine / Mountain,5800,40.5,-121.42
+Lassen Volcanic NP,4,April,Spring,40,53,26,2.9,Alpine / Mountain,5800,40.5,-121.42
+Lassen Volcanic NP,5,May,Spring,48,63,33,1.8,Alpine / Mountain,5800,40.5,-121.42
+Lassen Volcanic NP,6,June,Summer,56,72,40,0.9,Alpine / Mountain,5800,40.5,-121.42
+Lassen Volcanic NP,7,July,Summer,65,82,47,0.3,Alpine / Mountain,5800,40.5,-121.42
+Lassen Volcanic NP,8,August,Summer,64,81,46,0.4,Alpine / Mountain,5800,40.5,-121.42
+Lassen Volcanic NP,9,September,Fall,57,74,40,0.8,Alpine / Mountain,5800,40.5,-121.42
+Lassen Volcanic NP,10,October,Fall,47,62,32,2.4,Alpine / Mountain,5800,40.5,-121.42
+Lassen Volcanic NP,11,November,Fall,36,47,24,4.8,Alpine / Mountain,5800,40.5,-121.42
+Lassen Volcanic NP,12,December,Winter,29,39,18,6.4,Alpine / Mountain,5800,40.5,-121.42
+Mammoth Cave NP,1,January,Winter,35,45,25,3.9,Temperate Forest,720,37.19,-86.1
+Mammoth Cave NP,2,February,Winter,39,50,28,4.1,Temperate Forest,720,37.19,-86.1
+Mammoth Cave NP,3,March,Spring,48,60,36,4.8,Temperate Forest,720,37.19,-86.1
+Mammoth Cave NP,4,April,Spring,58,71,44,4.4,Temperate Forest,720,37.19,-86.1
+Mammoth Cave NP,5,May,Spring,66,79,53,5.1,Temperate Forest,720,37.19,-86.1
+Mammoth Cave NP,6,June,Summer,74,86,62,4.4,Temperate Forest,720,37.19,-86.1
+Mammoth Cave NP,7,July,Summer,78,89,66,4.3,Temperate Forest,720,37.19,-86.1
+Mammoth Cave NP,8,August,Summer,77,88,65,3.8,Temperate Forest,720,37.19,-86.1
+Mammoth Cave NP,9,September,Fall,70,82,58,3.6,Temperate Forest,720,37.19,-86.1
+Mammoth Cave NP,10,October,Fall,59,72,46,3.4,Temperate Forest,720,37.19,-86.1
+Mammoth Cave NP,11,November,Fall,48,59,36,4.0,Temperate Forest,720,37.19,-86.1
+Mammoth Cave NP,12,December,Winter,39,49,29,4.6,Temperate Forest,720,37.19,-86.1
+Mesa Verde NP,1,January,Winter,29,41,17,1.6,Alpine / Mountain,6900,37.23,-108.46
+Mesa Verde NP,2,February,Winter,33,45,21,1.5,Alpine / Mountain,6900,37.23,-108.46
+Mesa Verde NP,3,March,Spring,40,53,27,1.4,Alpine / Mountain,6900,37.23,-108.46
+Mesa Verde NP,4,April,Spring,47,61,33,1.0,Alpine / Mountain,6900,37.23,-108.46
+Mesa Verde NP,5,May,Spring,56,71,41,1.0,Alpine / Mountain,6900,37.23,-108.46
+Mesa Verde NP,6,June,Summer,66,82,50,0.6,Alpine / Mountain,6900,37.23,-108.46
+Mesa Verde NP,7,July,Summer,72,87,57,1.5,Alpine / Mountain,6900,37.23,-108.46
+Mesa Verde NP,8,August,Summer,70,84,56,2.1,Alpine / Mountain,6900,37.23,-108.46
+Mesa Verde NP,9,September,Fall,62,76,48,1.7,Alpine / Mountain,6900,37.23,-108.46
+Mesa Verde NP,10,October,Fall,50,64,37,1.6,Alpine / Mountain,6900,37.23,-108.46
+Mesa Verde NP,11,November,Fall,38,50,26,1.2,Alpine / Mountain,6900,37.23,-108.46
+Mesa Verde NP,12,December,Winter,29,41,18,1.4,Alpine / Mountain,6900,37.23,-108.46
+Mount Rainier NP,1,January,Winter,28,34,21,13.2,Alpine / Mountain,5400,46.85,-121.76
+Mount Rainier NP,2,February,Winter,29,36,21,10.1,Alpine / Mountain,5400,46.85,-121.76
+Mount Rainier NP,3,March,Spring,32,39,24,9.8,Alpine / Mountain,5400,46.85,-121.76
+Mount Rainier NP,4,April,Spring,36,44,28,6.4,Alpine / Mountain,5400,46.85,-121.76
+Mount Rainier NP,5,May,Spring,43,52,34,4.6,Alpine / Mountain,5400,46.85,-121.76
+Mount Rainier NP,6,June,Summer,48,58,39,3.4,Alpine / Mountain,5400,46.85,-121.76
+Mount Rainier NP,7,July,Summer,55,66,45,1.4,Alpine / Mountain,5400,46.85,-121.76
+Mount Rainier NP,8,August,Summer,56,67,45,1.6,Alpine / Mountain,5400,46.85,-121.76
+Mount Rainier NP,9,September,Fall,50,60,41,3.2,Alpine / Mountain,5400,46.85,-121.76
+Mount Rainier NP,10,October,Fall,42,49,34,7.8,Alpine / Mountain,5400,46.85,-121.76
+Mount Rainier NP,11,November,Fall,32,38,26,14.1,Alpine / Mountain,5400,46.85,-121.76
+Mount Rainier NP,12,December,Winter,27,33,21,14.8,Alpine / Mountain,5400,46.85,-121.76
+North Cascades NP,1,January,Winter,32,38,26,10.4,Alpine / Mountain,1200,48.77,-121.3
+North Cascades NP,2,February,Winter,36,43,28,7.6,Alpine / Mountain,1200,48.77,-121.3
+North Cascades NP,3,March,Spring,42,51,32,6.8,Alpine / Mountain,1200,48.77,-121.3
+North Cascades NP,4,April,Spring,48,59,37,4.4,Alpine / Mountain,1200,48.77,-121.3
+North Cascades NP,5,May,Spring,55,68,43,3.1,Alpine / Mountain,1200,48.77,-121.3
+North Cascades NP,6,June,Summer,61,74,48,2.4,Alpine / Mountain,1200,48.77,-121.3
+North Cascades NP,7,July,Summer,67,82,52,1.1,Alpine / Mountain,1200,48.77,-121.3
+North Cascades NP,8,August,Summer,67,82,52,1.2,Alpine / Mountain,1200,48.77,-121.3
+North Cascades NP,9,September,Fall,60,73,47,2.8,Alpine / Mountain,1200,48.77,-121.3
+North Cascades NP,10,October,Fall,49,59,40,6.8,Alpine / Mountain,1200,48.77,-121.3
+North Cascades NP,11,November,Fall,38,44,32,11.6,Alpine / Mountain,1200,48.77,-121.3
+North Cascades NP,12,December,Winter,32,37,26,11.8,Alpine / Mountain,1200,48.77,-121.3
+Olympic NP,1,January,Winter,39,45,32,14.2,Coastal / Marine,600,47.8,-123.6
+Olympic NP,2,February,Winter,41,48,33,10.6,Coastal / Marine,600,47.8,-123.6
+Olympic NP,3,March,Spring,44,53,35,9.8,Coastal / Marine,600,47.8,-123.6
+Olympic NP,4,April,Spring,48,58,38,5.8,Coastal / Marine,600,47.8,-123.6
+Olympic NP,5,May,Spring,54,65,43,4.1,Coastal / Marine,600,47.8,-123.6
+Olympic NP,6,June,Summer,58,70,47,2.8,Coastal / Marine,600,47.8,-123.6
+Olympic NP,7,July,Summer,63,75,50,1.4,Coastal / Marine,600,47.8,-123.6
+Olympic NP,8,August,Summer,63,76,50,1.6,Coastal / Marine,600,47.8,-123.6
+Olympic NP,9,September,Fall,58,70,46,3.4,Coastal / Marine,600,47.8,-123.6
+Olympic NP,10,October,Fall,50,59,41,8.6,Coastal / Marine,600,47.8,-123.6
+Olympic NP,11,November,Fall,43,49,36,15.2,Coastal / Marine,600,47.8,-123.6
+Olympic NP,12,December,Winter,38,44,32,15.6,Coastal / Marine,600,47.8,-123.6
+Petrified Forest NP,1,January,Winter,34,48,20,0.6,Desert / Arid,5400,34.91,-109.81
+Petrified Forest NP,2,February,Winter,39,54,24,0.6,Desert / Arid,5400,34.91,-109.81
+Petrified Forest NP,3,March,Spring,46,62,30,0.6,Desert / Arid,5400,34.91,-109.81
+Petrified Forest NP,4,April,Spring,53,70,36,0.4,Desert / Arid,5400,34.91,-109.81
+Petrified Forest NP,5,May,Spring,62,79,45,0.4,Desert / Arid,5400,34.91,-109.81
+Petrified Forest NP,6,June,Summer,72,90,54,0.3,Desert / Arid,5400,34.91,-109.81
+Petrified Forest NP,7,July,Summer,77,93,62,1.5,Desert / Arid,5400,34.91,-109.81
+Petrified Forest NP,8,August,Summer,75,90,60,1.8,Desert / Arid,5400,34.91,-109.81
+Petrified Forest NP,9,September,Fall,68,84,52,1.2,Desert / Arid,5400,34.91,-109.81
+Petrified Forest NP,10,October,Fall,56,72,39,1.0,Desert / Arid,5400,34.91,-109.81
+Petrified Forest NP,11,November,Fall,43,59,28,0.5,Desert / Arid,5400,34.91,-109.81
+Petrified Forest NP,12,December,Winter,34,48,20,0.6,Desert / Arid,5400,34.91,-109.81
+Pinnacles NP,1,January,Winter,47,61,32,3.4,Temperate Forest,1300,36.49,-121.18
+Pinnacles NP,2,February,Winter,49,64,34,3.2,Temperate Forest,1300,36.49,-121.18
+Pinnacles NP,3,March,Spring,52,68,36,2.8,Temperate Forest,1300,36.49,-121.18
+Pinnacles NP,4,April,Spring,55,73,38,1.1,Temperate Forest,1300,36.49,-121.18
+Pinnacles NP,5,May,Spring,61,81,42,0.4,Temperate Forest,1300,36.49,-121.18
+Pinnacles NP,6,June,Summer,67,89,46,0.1,Temperate Forest,1300,36.49,-121.18
+Pinnacles NP,7,July,Summer,73,96,50,0.0,Temperate Forest,1300,36.49,-121.18
+Pinnacles NP,8,August,Summer,73,95,50,0.1,Temperate Forest,1300,36.49,-121.18
+Pinnacles NP,9,September,Fall,70,90,48,0.2,Temperate Forest,1300,36.49,-121.18
+Pinnacles NP,10,October,Fall,62,81,42,0.8,Temperate Forest,1300,36.49,-121.18
+Pinnacles NP,11,November,Fall,53,69,36,1.6,Temperate Forest,1300,36.49,-121.18
+Pinnacles NP,12,December,Winter,46,61,32,3.1,Temperate Forest,1300,36.49,-121.18
+Redwood NP,1,January,Winter,47,54,39,10.2,Coastal / Marine,100,41.21,-124.0
+Redwood NP,2,February,Winter,48,56,40,8.8,Coastal / Marine,100,41.21,-124.0
+Redwood NP,3,March,Spring,49,57,41,8.1,Coastal / Marine,100,41.21,-124.0
+Redwood NP,4,April,Spring,51,59,42,4.6,Coastal / Marine,100,41.21,-124.0
+Redwood NP,5,May,Spring,54,63,45,2.8,Coastal / Marine,100,41.21,-124.0
+Redwood NP,6,June,Summer,57,66,48,1.2,Coastal / Marine,100,41.21,-124.0
+Redwood NP,7,July,Summer,59,68,51,0.3,Coastal / Marine,100,41.21,-124.0
+Redwood NP,8,August,Summer,60,69,51,0.4,Coastal / Marine,100,41.21,-124.0
+Redwood NP,9,September,Fall,59,68,49,1.2,Coastal / Marine,100,41.21,-124.0
+Redwood NP,10,October,Fall,55,64,46,4.4,Coastal / Marine,100,41.21,-124.0
+Redwood NP,11,November,Fall,50,58,42,9.6,Coastal / Marine,100,41.21,-124.0
+Redwood NP,12,December,Winter,46,54,39,11.2,Coastal / Marine,100,41.21,-124.0
+Rocky Mountain NP,1,January,Winter,26,38,14,0.6,Alpine / Mountain,7800,40.34,-105.68
+Rocky Mountain NP,2,February,Winter,28,41,15,0.7,Alpine / Mountain,7800,40.34,-105.68
+Rocky Mountain NP,3,March,Spring,35,48,22,1.4,Alpine / Mountain,7800,40.34,-105.68
+Rocky Mountain NP,4,April,Spring,41,55,28,2.0,Alpine / Mountain,7800,40.34,-105.68
+Rocky Mountain NP,5,May,Spring,50,64,36,2.4,Alpine / Mountain,7800,40.34,-105.68
+Rocky Mountain NP,6,June,Summer,59,75,43,1.8,Alpine / Mountain,7800,40.34,-105.68
+Rocky Mountain NP,7,July,Summer,65,81,49,2.2,Alpine / Mountain,7800,40.34,-105.68
+Rocky Mountain NP,8,August,Summer,63,78,48,2.0,Alpine / Mountain,7800,40.34,-105.68
+Rocky Mountain NP,9,September,Fall,56,71,41,1.5,Alpine / Mountain,7800,40.34,-105.68
+Rocky Mountain NP,10,October,Fall,45,59,31,1.1,Alpine / Mountain,7800,40.34,-105.68
+Rocky Mountain NP,11,November,Fall,34,46,22,0.8,Alpine / Mountain,7800,40.34,-105.68
+Rocky Mountain NP,12,December,Winter,26,37,14,0.6,Alpine / Mountain,7800,40.34,-105.68
+Saguaro NP,1,January,Winter,52,66,38,1.1,Desert / Arid,2700,32.18,-110.74
+Saguaro NP,2,February,Winter,55,70,41,1.0,Desert / Arid,2700,32.18,-110.74
+Saguaro NP,3,March,Spring,60,76,45,0.9,Desert / Arid,2700,32.18,-110.74
+Saguaro NP,4,April,Spring,67,84,50,0.4,Desert / Arid,2700,32.18,-110.74
+Saguaro NP,5,May,Spring,76,92,59,0.3,Desert / Arid,2700,32.18,-110.74
+Saguaro NP,6,June,Summer,86,102,69,0.4,Desert / Arid,2700,32.18,-110.74
+Saguaro NP,7,July,Summer,88,102,74,2.4,Desert / Arid,2700,32.18,-110.74
+Saguaro NP,8,August,Summer,86,99,73,2.6,Desert / Arid,2700,32.18,-110.74
+Saguaro NP,9,September,Fall,82,95,68,1.4,Desert / Arid,2700,32.18,-110.74
+Saguaro NP,10,October,Fall,71,86,56,0.9,Desert / Arid,2700,32.18,-110.74
+Saguaro NP,11,November,Fall,60,74,45,0.6,Desert / Arid,2700,32.18,-110.74
+Saguaro NP,12,December,Winter,51,65,38,1.1,Desert / Arid,2700,32.18,-110.74
+Sequoia NP,1,January,Winter,34,45,23,7.1,Alpine / Mountain,6700,36.49,-118.57
+Sequoia NP,2,February,Winter,35,47,23,6.8,Alpine / Mountain,6700,36.49,-118.57
+Sequoia NP,3,March,Spring,39,51,26,5.9,Alpine / Mountain,6700,36.49,-118.57
+Sequoia NP,4,April,Spring,43,57,29,3.1,Alpine / Mountain,6700,36.49,-118.57
+Sequoia NP,5,May,Spring,51,66,35,1.6,Alpine / Mountain,6700,36.49,-118.57
+Sequoia NP,6,June,Summer,59,75,43,0.7,Alpine / Mountain,6700,36.49,-118.57
+Sequoia NP,7,July,Summer,67,83,50,0.2,Alpine / Mountain,6700,36.49,-118.57
+Sequoia NP,8,August,Summer,66,82,49,0.2,Alpine / Mountain,6700,36.49,-118.57
+Sequoia NP,9,September,Fall,60,76,44,0.7,Alpine / Mountain,6700,36.49,-118.57
+Sequoia NP,10,October,Fall,50,65,35,2.1,Alpine / Mountain,6700,36.49,-118.57
+Sequoia NP,11,November,Fall,40,52,27,4.2,Alpine / Mountain,6700,36.49,-118.57
+Sequoia NP,12,December,Winter,34,44,23,6.5,Alpine / Mountain,6700,36.49,-118.57
+Shenandoah NP,1,January,Winter,28,37,19,3.4,Temperate Forest,3500,38.29,-78.68
+Shenandoah NP,2,February,Winter,31,41,21,3.1,Temperate Forest,3500,38.29,-78.68
+Shenandoah NP,3,March,Spring,39,50,28,3.9,Temperate Forest,3500,38.29,-78.68
+Shenandoah NP,4,April,Spring,49,61,37,3.8,Temperate Forest,3500,38.29,-78.68
+Shenandoah NP,5,May,Spring,58,70,46,4.6,Temperate Forest,3500,38.29,-78.68
+Shenandoah NP,6,June,Summer,65,77,54,4.4,Temperate Forest,3500,38.29,-78.68
+Shenandoah NP,7,July,Summer,69,81,58,4.8,Temperate Forest,3500,38.29,-78.68
+Shenandoah NP,8,August,Summer,68,79,57,4.3,Temperate Forest,3500,38.29,-78.68
+Shenandoah NP,9,September,Fall,61,72,50,4.2,Temperate Forest,3500,38.29,-78.68
+Shenandoah NP,10,October,Fall,51,62,40,3.6,Temperate Forest,3500,38.29,-78.68
+Shenandoah NP,11,November,Fall,41,51,31,3.5,Temperate Forest,3500,38.29,-78.68
+Shenandoah NP,12,December,Winter,32,41,23,3.6,Temperate Forest,3500,38.29,-78.68
+Theodore Roosevelt NP,1,January,Winter,16,28,4,0.4,Continental / Plains,2200,46.98,-103.54
+Theodore Roosevelt NP,2,February,Winter,20,33,8,0.4,Continental / Plains,2200,46.98,-103.54
+Theodore Roosevelt NP,3,March,Spring,31,44,18,0.8,Continental / Plains,2200,46.98,-103.54
+Theodore Roosevelt NP,4,April,Spring,43,57,29,1.4,Continental / Plains,2200,46.98,-103.54
+Theodore Roosevelt NP,5,May,Spring,54,68,40,2.6,Continental / Plains,2200,46.98,-103.54
+Theodore Roosevelt NP,6,June,Summer,64,78,50,3.2,Continental / Plains,2200,46.98,-103.54
+Theodore Roosevelt NP,7,July,Summer,71,86,56,2.1,Continental / Plains,2200,46.98,-103.54
+Theodore Roosevelt NP,8,August,Summer,70,85,54,1.6,Continental / Plains,2200,46.98,-103.54
+Theodore Roosevelt NP,9,September,Fall,59,74,43,1.4,Continental / Plains,2200,46.98,-103.54
+Theodore Roosevelt NP,10,October,Fall,45,59,31,1.2,Continental / Plains,2200,46.98,-103.54
+Theodore Roosevelt NP,11,November,Fall,30,42,18,0.6,Continental / Plains,2200,46.98,-103.54
+Theodore Roosevelt NP,12,December,Winter,20,31,8,0.4,Continental / Plains,2200,46.98,-103.54
+Virgin Islands NP,1,January,Winter,78,84,72,2.4,Subtropical / Tropical,100,18.34,-64.73
+Virgin Islands NP,2,February,Winter,78,84,72,1.8,Subtropical / Tropical,100,18.34,-64.73
+Virgin Islands NP,3,March,Spring,78,85,72,1.6,Subtropical / Tropical,100,18.34,-64.73
+Virgin Islands NP,4,April,Spring,80,86,74,2.2,Subtropical / Tropical,100,18.34,-64.73
+Virgin Islands NP,5,May,Spring,81,88,75,3.4,Subtropical / Tropical,100,18.34,-64.73
+Virgin Islands NP,6,June,Summer,83,89,77,2.8,Subtropical / Tropical,100,18.34,-64.73
+Virgin Islands NP,7,July,Summer,84,90,78,3.1,Subtropical / Tropical,100,18.34,-64.73
+Virgin Islands NP,8,August,Summer,84,90,78,4.2,Subtropical / Tropical,100,18.34,-64.73
+Virgin Islands NP,9,September,Fall,84,90,77,5.6,Subtropical / Tropical,100,18.34,-64.73
+Virgin Islands NP,10,October,Fall,83,89,76,5.8,Subtropical / Tropical,100,18.34,-64.73
+Virgin Islands NP,11,November,Fall,81,87,75,5.1,Subtropical / Tropical,100,18.34,-64.73
+Virgin Islands NP,12,December,Winter,79,85,73,3.2,Subtropical / Tropical,100,18.34,-64.73
+Voyageurs NP,1,January,Winter,7,18,-4,0.8,Continental / Plains,1150,48.48,-92.84
+Voyageurs NP,2,February,Winter,12,24,0,0.6,Continental / Plains,1150,48.48,-92.84
+Voyageurs NP,3,March,Spring,24,36,12,1.1,Continental / Plains,1150,48.48,-92.84
+Voyageurs NP,4,April,Spring,39,51,27,1.8,Continental / Plains,1150,48.48,-92.84
+Voyageurs NP,5,May,Spring,52,65,39,2.8,Continental / Plains,1150,48.48,-92.84
+Voyageurs NP,6,June,Summer,62,74,49,4.2,Continental / Plains,1150,48.48,-92.84
+Voyageurs NP,7,July,Summer,67,79,54,3.8,Continental / Plains,1150,48.48,-92.84
+Voyageurs NP,8,August,Summer,65,77,52,3.4,Continental / Plains,1150,48.48,-92.84
+Voyageurs NP,9,September,Fall,55,67,43,3.1,Continental / Plains,1150,48.48,-92.84
+Voyageurs NP,10,October,Fall,42,52,32,2.2,Continental / Plains,1150,48.48,-92.84
+Voyageurs NP,11,November,Fall,27,35,19,1.4,Continental / Plains,1150,48.48,-92.84
+Voyageurs NP,12,December,Winter,14,23,5,0.9,Continental / Plains,1150,48.48,-92.84
+White Sands NP,1,January,Winter,42,58,26,0.5,Desert / Arid,4000,32.79,-106.33
+White Sands NP,2,February,Winter,47,64,30,0.4,Desert / Arid,4000,32.79,-106.33
+White Sands NP,3,March,Spring,54,72,36,0.3,Desert / Arid,4000,32.79,-106.33
+White Sands NP,4,April,Spring,62,80,43,0.3,Desert / Arid,4000,32.79,-106.33
+White Sands NP,5,May,Spring,71,89,52,0.5,Desert / Arid,4000,32.79,-106.33
+White Sands NP,6,June,Summer,81,98,63,0.9,Desert / Arid,4000,32.79,-106.33
+White Sands NP,7,July,Summer,83,97,68,1.8,Desert / Arid,4000,32.79,-106.33
+White Sands NP,8,August,Summer,81,94,67,2.2,Desert / Arid,4000,32.79,-106.33
+White Sands NP,9,September,Fall,74,88,59,1.4,Desert / Arid,4000,32.79,-106.33
+White Sands NP,10,October,Fall,63,79,46,0.9,Desert / Arid,4000,32.79,-106.33
+White Sands NP,11,November,Fall,50,67,33,0.4,Desert / Arid,4000,32.79,-106.33
+White Sands NP,12,December,Winter,42,57,26,0.5,Desert / Arid,4000,32.79,-106.33
+Wind Cave NP,1,January,Winter,27,39,15,0.4,Continental / Plains,4100,43.56,-103.48
+Wind Cave NP,2,February,Winter,29,42,17,0.5,Continental / Plains,4100,43.56,-103.48
+Wind Cave NP,3,March,Spring,37,50,24,1.1,Continental / Plains,4100,43.56,-103.48
+Wind Cave NP,4,April,Spring,45,58,32,2.1,Continental / Plains,4100,43.56,-103.48
+Wind Cave NP,5,May,Spring,55,68,41,3.2,Continental / Plains,4100,43.56,-103.48
+Wind Cave NP,6,June,Summer,65,79,51,3.2,Continental / Plains,4100,43.56,-103.48
+Wind Cave NP,7,July,Summer,73,87,58,2.3,Continental / Plains,4100,43.56,-103.48
+Wind Cave NP,8,August,Summer,71,85,56,1.8,Continental / Plains,4100,43.56,-103.48
+Wind Cave NP,9,September,Fall,61,76,46,1.5,Continental / Plains,4100,43.56,-103.48
+Wind Cave NP,10,October,Fall,48,62,34,1.4,Continental / Plains,4100,43.56,-103.48
+Wind Cave NP,11,November,Fall,36,48,23,0.7,Continental / Plains,4100,43.56,-103.48
+Wind Cave NP,12,December,Winter,28,39,16,0.4,Continental / Plains,4100,43.56,-103.48
+Yellowstone NP,1,January,Winter,12,24,0,1.9,Alpine / Mountain,7800,44.43,-110.59
+Yellowstone NP,2,February,Winter,15,29,2,1.4,Alpine / Mountain,7800,44.43,-110.59
+Yellowstone NP,3,March,Spring,24,38,10,1.5,Alpine / Mountain,7800,44.43,-110.59
+Yellowstone NP,4,April,Spring,33,47,19,1.5,Alpine / Mountain,7800,44.43,-110.59
+Yellowstone NP,5,May,Spring,42,57,27,2.1,Alpine / Mountain,7800,44.43,-110.59
+Yellowstone NP,6,June,Summer,50,67,34,2.1,Alpine / Mountain,7800,44.43,-110.59
+Yellowstone NP,7,July,Summer,58,77,40,1.5,Alpine / Mountain,7800,44.43,-110.59
+Yellowstone NP,8,August,Summer,57,76,38,1.4,Alpine / Mountain,7800,44.43,-110.59
+Yellowstone NP,9,September,Fall,48,66,30,1.4,Alpine / Mountain,7800,44.43,-110.59
+Yellowstone NP,10,October,Fall,37,51,22,1.4,Alpine / Mountain,7800,44.43,-110.59
+Yellowstone NP,11,November,Fall,23,35,11,1.8,Alpine / Mountain,7800,44.43,-110.59
+Yellowstone NP,12,December,Winter,13,24,1,1.9,Alpine / Mountain,7800,44.43,-110.59
+Yosemite NP,1,January,Winter,38,49,27,6.2,Alpine / Mountain,4000,37.87,-119.54
+Yosemite NP,2,February,Winter,42,54,29,5.8,Alpine / Mountain,4000,37.87,-119.54
+Yosemite NP,3,March,Spring,47,61,33,4.9,Alpine / Mountain,4000,37.87,-119.54
+Yosemite NP,4,April,Spring,53,68,38,2.4,Alpine / Mountain,4000,37.87,-119.54
+Yosemite NP,5,May,Spring,61,77,44,1.2,Alpine / Mountain,4000,37.87,-119.54
+Yosemite NP,6,June,Summer,69,86,51,0.5,Alpine / Mountain,4000,37.87,-119.54
+Yosemite NP,7,July,Summer,76,92,59,0.2,Alpine / Mountain,4000,37.87,-119.54
+Yosemite NP,8,August,Summer,75,91,58,0.1,Alpine / Mountain,4000,37.87,-119.54
+Yosemite NP,9,September,Fall,69,85,52,0.5,Alpine / Mountain,4000,37.87,-119.54
+Yosemite NP,10,October,Fall,58,74,42,1.8,Alpine / Mountain,4000,37.87,-119.54
+Yosemite NP,11,November,Fall,46,59,33,3.6,Alpine / Mountain,4000,37.87,-119.54
+Yosemite NP,12,December,Winter,38,49,27,5.4,Alpine / Mountain,4000,37.87,-119.54
+Zion NP,1,January,Winter,41,54,29,1.8,Desert / Arid,4000,37.3,-113.03
+Zion NP,2,February,Winter,46,59,32,1.9,Desert / Arid,4000,37.3,-113.03
+Zion NP,3,March,Spring,52,67,38,1.8,Desert / Arid,4000,37.3,-113.03
+Zion NP,4,April,Spring,60,75,44,1.2,Desert / Arid,4000,37.3,-113.03
+Zion NP,5,May,Spring,69,85,52,0.8,Desert / Arid,4000,37.3,-113.03
+Zion NP,6,June,Summer,80,96,63,0.3,Desert / Arid,4000,37.3,-113.03
+Zion NP,7,July,Summer,87,101,72,1.2,Desert / Arid,4000,37.3,-113.03
+Zion NP,8,August,Summer,84,98,70,1.4,Desert / Arid,4000,37.3,-113.03
+Zion NP,9,September,Fall,76,91,61,1.0,Desert / Arid,4000,37.3,-113.03
+Zion NP,10,October,Fall,64,79,49,1.1,Desert / Arid,4000,37.3,-113.03
+Zion NP,11,November,Fall,50,64,36,1.0,Desert / Arid,4000,37.3,-113.03
+Zion NP,12,December,Winter,41,53,29,1.6,Desert / Arid,4000,37.3,-113.03
+Denali NP & PRES,1,January,Winter,3,12,-6,0.6,Arctic / Subarctic,2100,63.11,-151.19
+Denali NP & PRES,2,February,Winter,8,19,-3,0.5,Arctic / Subarctic,2100,63.11,-151.19
+Denali NP & PRES,3,March,Spring,18,31,5,0.4,Arctic / Subarctic,2100,63.11,-151.19
+Denali NP & PRES,4,April,Spring,31,43,18,0.4,Arctic / Subarctic,2100,63.11,-151.19
+Denali NP & PRES,5,May,Spring,45,57,32,0.8,Arctic / Subarctic,2100,63.11,-151.19
+Denali NP & PRES,6,June,Summer,55,67,42,2.1,Arctic / Subarctic,2100,63.11,-151.19
+Denali NP & PRES,7,July,Summer,58,69,47,2.9,Arctic / Subarctic,2100,63.11,-151.19
+Denali NP & PRES,8,August,Summer,53,64,43,2.8,Arctic / Subarctic,2100,63.11,-151.19
+Denali NP & PRES,9,September,Fall,42,53,32,1.6,Arctic / Subarctic,2100,63.11,-151.19
+Denali NP & PRES,10,October,Fall,23,32,14,0.8,Arctic / Subarctic,2100,63.11,-151.19
+Denali NP & PRES,11,November,Fall,8,17,-1,0.7,Arctic / Subarctic,2100,63.11,-151.19
+Denali NP & PRES,12,December,Winter,3,12,-6,0.7,Arctic / Subarctic,2100,63.11,-151.19
+Gates of the Arctic NP & PRES,1,January,Winter,-12,-4,-20,0.6,Arctic / Subarctic,1500,67.92,-153.29
+Gates of the Arctic NP & PRES,2,February,Winter,-7,2,-16,0.5,Arctic / Subarctic,1500,67.92,-153.29
+Gates of the Arctic NP & PRES,3,March,Spring,2,14,-10,0.4,Arctic / Subarctic,1500,67.92,-153.29
+Gates of the Arctic NP & PRES,4,April,Spring,17,28,5,0.4,Arctic / Subarctic,1500,67.92,-153.29
+Gates of the Arctic NP & PRES,5,May,Spring,36,46,25,0.6,Arctic / Subarctic,1500,67.92,-153.29
+Gates of the Arctic NP & PRES,6,June,Summer,51,63,39,1.4,Arctic / Subarctic,1500,67.92,-153.29
+Gates of the Arctic NP & PRES,7,July,Summer,56,67,44,2.2,Arctic / Subarctic,1500,67.92,-153.29
+Gates of the Arctic NP & PRES,8,August,Summer,49,59,38,2.6,Arctic / Subarctic,1500,67.92,-153.29
+Gates of the Arctic NP & PRES,9,September,Fall,36,45,27,1.6,Arctic / Subarctic,1500,67.92,-153.29
+Gates of the Arctic NP & PRES,10,October,Fall,15,23,7,0.9,Arctic / Subarctic,1500,67.92,-153.29
+Gates of the Arctic NP & PRES,11,November,Fall,-4,4,-12,0.7,Arctic / Subarctic,1500,67.92,-153.29
+Gates of the Arctic NP & PRES,12,December,Winter,-10,-2,-18,0.6,Arctic / Subarctic,1500,67.92,-153.29
+Glacier Bay NP & PRES,1,January,Winter,29,34,24,6.8,Coastal / Marine,50,58.67,-136.9
+Glacier Bay NP & PRES,2,February,Winter,31,37,25,4.9,Coastal / Marine,50,58.67,-136.9
+Glacier Bay NP & PRES,3,March,Spring,34,41,27,4.2,Coastal / Marine,50,58.67,-136.9
+Glacier Bay NP & PRES,4,April,Spring,40,48,32,3.4,Coastal / Marine,50,58.67,-136.9
+Glacier Bay NP & PRES,5,May,Spring,47,55,38,3.2,Coastal / Marine,50,58.67,-136.9
+Glacier Bay NP & PRES,6,June,Summer,53,61,44,2.8,Coastal / Marine,50,58.67,-136.9
+Glacier Bay NP & PRES,7,July,Summer,56,64,48,3.6,Coastal / Marine,50,58.67,-136.9
+Glacier Bay NP & PRES,8,August,Summer,56,63,48,5.8,Coastal / Marine,50,58.67,-136.9
+Glacier Bay NP & PRES,9,September,Fall,51,57,44,9.8,Coastal / Marine,50,58.67,-136.9
+Glacier Bay NP & PRES,10,October,Fall,42,47,37,11.2,Coastal / Marine,50,58.67,-136.9
+Glacier Bay NP & PRES,11,November,Fall,34,39,29,7.8,Coastal / Marine,50,58.67,-136.9
+Glacier Bay NP & PRES,12,December,Winter,31,35,26,8.1,Coastal / Marine,50,58.67,-136.9
+Katmai NP & PRES,1,January,Winter,22,29,15,3.4,Coastal / Marine,150,58.6,-154.69
+Katmai NP & PRES,2,February,Winter,24,31,17,2.8,Coastal / Marine,150,58.6,-154.69
+Katmai NP & PRES,3,March,Spring,28,36,20,2.2,Coastal / Marine,150,58.6,-154.69
+Katmai NP & PRES,4,April,Spring,36,44,27,2.1,Coastal / Marine,150,58.6,-154.69
+Katmai NP & PRES,5,May,Spring,44,52,35,2.4,Coastal / Marine,150,58.6,-154.69
+Katmai NP & PRES,6,June,Summer,51,60,42,2.6,Coastal / Marine,150,58.6,-154.69
+Katmai NP & PRES,7,July,Summer,55,64,47,3.2,Coastal / Marine,150,58.6,-154.69
+Katmai NP & PRES,8,August,Summer,55,63,47,4.8,Coastal / Marine,150,58.6,-154.69
+Katmai NP & PRES,9,September,Fall,49,56,41,5.6,Coastal / Marine,150,58.6,-154.69
+Katmai NP & PRES,10,October,Fall,37,44,30,4.8,Coastal / Marine,150,58.6,-154.69
+Katmai NP & PRES,11,November,Fall,28,34,21,3.8,Coastal / Marine,150,58.6,-154.69
+Katmai NP & PRES,12,December,Winter,24,30,17,4.1,Coastal / Marine,150,58.6,-154.69
+Lake Clark NP & PRES,1,January,Winter,18,26,10,1.8,Coastal / Marine,250,60.41,-154.32
+Lake Clark NP & PRES,2,February,Winter,22,30,13,1.4,Coastal / Marine,250,60.41,-154.32
+Lake Clark NP & PRES,3,March,Spring,27,37,17,1.2,Coastal / Marine,250,60.41,-154.32
+Lake Clark NP & PRES,4,April,Spring,36,46,26,1.1,Coastal / Marine,250,60.41,-154.32
+Lake Clark NP & PRES,5,May,Spring,45,56,34,1.4,Coastal / Marine,250,60.41,-154.32
+Lake Clark NP & PRES,6,June,Summer,53,64,42,1.8,Coastal / Marine,250,60.41,-154.32
+Lake Clark NP & PRES,7,July,Summer,57,67,47,2.6,Coastal / Marine,250,60.41,-154.32
+Lake Clark NP & PRES,8,August,Summer,56,65,46,3.8,Coastal / Marine,250,60.41,-154.32
+Lake Clark NP & PRES,9,September,Fall,48,57,39,4.4,Coastal / Marine,250,60.41,-154.32
+Lake Clark NP & PRES,10,October,Fall,35,42,27,3.4,Coastal / Marine,250,60.41,-154.32
+Lake Clark NP & PRES,11,November,Fall,24,31,17,2.4,Coastal / Marine,250,60.41,-154.32
+Lake Clark NP & PRES,12,December,Winter,20,27,12,2.2,Coastal / Marine,250,60.41,-154.32
+New River Gorge NP & PRES,1,January,Winter,32,41,22,3.4,Temperate Forest,1800,37.94,-81.08
+New River Gorge NP & PRES,2,February,Winter,35,45,24,3.2,Temperate Forest,1800,37.94,-81.08
+New River Gorge NP & PRES,3,March,Spring,43,54,32,3.9,Temperate Forest,1800,37.94,-81.08
+New River Gorge NP & PRES,4,April,Spring,53,65,41,3.8,Temperate Forest,1800,37.94,-81.08
+New River Gorge NP & PRES,5,May,Spring,61,73,49,4.4,Temperate Forest,1800,37.94,-81.08
+New River Gorge NP & PRES,6,June,Summer,68,80,57,4.2,Temperate Forest,1800,37.94,-81.08
+New River Gorge NP & PRES,7,July,Summer,72,83,61,4.6,Temperate Forest,1800,37.94,-81.08
+New River Gorge NP & PRES,8,August,Summer,71,82,60,3.8,Temperate Forest,1800,37.94,-81.08
+New River Gorge NP & PRES,9,September,Fall,64,76,53,3.4,Temperate Forest,1800,37.94,-81.08
+New River Gorge NP & PRES,10,October,Fall,53,65,42,2.9,Temperate Forest,1800,37.94,-81.08
+New River Gorge NP & PRES,11,November,Fall,44,54,33,3.1,Temperate Forest,1800,37.94,-81.08
+New River Gorge NP & PRES,12,December,Winter,35,44,25,3.4,Temperate Forest,1800,37.94,-81.08
+Wrangell-St. Elias NP & PRES,1,January,Winter,-2,8,-12,0.8,Arctic / Subarctic,1900,61.27,-143.06
+Wrangell-St. Elias NP & PRES,2,February,Winter,6,18,-6,0.6,Arctic / Subarctic,1900,61.27,-143.06
+Wrangell-St. Elias NP & PRES,3,March,Spring,17,31,3,0.5,Arctic / Subarctic,1900,61.27,-143.06
+Wrangell-St. Elias NP & PRES,4,April,Spring,31,44,18,0.4,Arctic / Subarctic,1900,61.27,-143.06
+Wrangell-St. Elias NP & PRES,5,May,Spring,44,57,31,0.8,Arctic / Subarctic,1900,61.27,-143.06
+Wrangell-St. Elias NP & PRES,6,June,Summer,53,66,40,1.6,Arctic / Subarctic,1900,61.27,-143.06
+Wrangell-St. Elias NP & PRES,7,July,Summer,56,69,44,2.2,Arctic / Subarctic,1900,61.27,-143.06
+Wrangell-St. Elias NP & PRES,8,August,Summer,52,64,39,2.1,Arctic / Subarctic,1900,61.27,-143.06
+Wrangell-St. Elias NP & PRES,9,September,Fall,42,53,30,1.8,Arctic / Subarctic,1900,61.27,-143.06
+Wrangell-St. Elias NP & PRES,10,October,Fall,24,34,14,1.2,Arctic / Subarctic,1900,61.27,-143.06
+Wrangell-St. Elias NP & PRES,11,November,Fall,6,16,-4,1.0,Arctic / Subarctic,1900,61.27,-143.06
+Wrangell-St. Elias NP & PRES,12,December,Winter,0,9,-10,0.9,Arctic / Subarctic,1900,61.27,-143.06
+Blue Ridge PKWY,1,January,Winter,33,43,23,4.2,Temperate Forest,3000,35.5,-82.5
+Blue Ridge PKWY,2,February,Winter,36,47,26,4.0,Temperate Forest,3000,35.5,-82.5
+Blue Ridge PKWY,3,March,Spring,44,56,32,4.8,Temperate Forest,3000,35.5,-82.5
+Blue Ridge PKWY,4,April,Spring,53,65,41,4.1,Temperate Forest,3000,35.5,-82.5
+Blue Ridge PKWY,5,May,Spring,61,73,49,4.4,Temperate Forest,3000,35.5,-82.5
+Blue Ridge PKWY,6,June,Summer,68,79,57,4.8,Temperate Forest,3000,35.5,-82.5
+Blue Ridge PKWY,7,July,Summer,72,83,61,5.1,Temperate Forest,3000,35.5,-82.5
+Blue Ridge PKWY,8,August,Summer,71,82,60,4.6,Temperate Forest,3000,35.5,-82.5
+Blue Ridge PKWY,9,September,Fall,64,76,53,4.1,Temperate Forest,3000,35.5,-82.5
+Blue Ridge PKWY,10,October,Fall,54,66,42,3.6,Temperate Forest,3000,35.5,-82.5
+Blue Ridge PKWY,11,November,Fall,44,55,33,3.8,Temperate Forest,3000,35.5,-82.5
+Blue Ridge PKWY,12,December,Winter,36,46,26,4.2,Temperate Forest,3000,35.5,-82.5
+Natchez Trace PKWY,1,January,Winter,42,52,31,4.8,Temperate Forest,450,34.3,-88.8
+Natchez Trace PKWY,2,February,Winter,46,57,35,4.6,Temperate Forest,450,34.3,-88.8
+Natchez Trace PKWY,3,March,Spring,54,66,42,5.2,Temperate Forest,450,34.3,-88.8
+Natchez Trace PKWY,4,April,Spring,62,74,50,4.8,Temperate Forest,450,34.3,-88.8
+Natchez Trace PKWY,5,May,Spring,70,82,59,5.1,Temperate Forest,450,34.3,-88.8
+Natchez Trace PKWY,6,June,Summer,78,89,67,4.2,Temperate Forest,450,34.3,-88.8
+Natchez Trace PKWY,7,July,Summer,81,92,71,4.1,Temperate Forest,450,34.3,-88.8
+Natchez Trace PKWY,8,August,Summer,80,92,69,3.8,Temperate Forest,450,34.3,-88.8
+Natchez Trace PKWY,9,September,Fall,74,86,62,3.6,Temperate Forest,450,34.3,-88.8
+Natchez Trace PKWY,10,October,Fall,63,76,50,3.9,Temperate Forest,450,34.3,-88.8
+Natchez Trace PKWY,11,November,Fall,52,64,40,4.6,Temperate Forest,450,34.3,-88.8
+Natchez Trace PKWY,12,December,Winter,44,54,33,5.4,Temperate Forest,450,34.3,-88.8
+George Washington MEM PKWY,1,January,Winter,36,44,28,2.9,Temperate Forest,80,38.9,-77.05
+George Washington MEM PKWY,2,February,Winter,39,48,30,2.6,Temperate Forest,80,38.9,-77.05
+George Washington MEM PKWY,3,March,Spring,47,57,37,3.5,Temperate Forest,80,38.9,-77.05
+George Washington MEM PKWY,4,April,Spring,57,68,46,3.2,Temperate Forest,80,38.9,-77.05
+George Washington MEM PKWY,5,May,Spring,66,77,56,4.0,Temperate Forest,80,38.9,-77.05
+George Washington MEM PKWY,6,June,Summer,75,85,65,4.1,Temperate Forest,80,38.9,-77.05
+George Washington MEM PKWY,7,July,Summer,80,89,70,4.3,Temperate Forest,80,38.9,-77.05
+George Washington MEM PKWY,8,August,Summer,78,87,69,3.8,Temperate Forest,80,38.9,-77.05
+George Washington MEM PKWY,9,September,Fall,71,80,61,3.9,Temperate Forest,80,38.9,-77.05
+George Washington MEM PKWY,10,October,Fall,59,69,49,3.6,Temperate Forest,80,38.9,-77.05
+George Washington MEM PKWY,11,November,Fall,49,58,40,3.2,Temperate Forest,80,38.9,-77.05
+George Washington MEM PKWY,12,December,Winter,40,48,32,3.4,Temperate Forest,80,38.9,-77.05
+"John D. Rockefeller, Jr. MEM PKWY",1,January,Winter,14,25,2,2.2,Alpine / Mountain,6800,44.1,-110.7
+"John D. Rockefeller, Jr. MEM PKWY",2,February,Winter,17,30,4,1.6,Alpine / Mountain,6800,44.1,-110.7
+"John D. Rockefeller, Jr. MEM PKWY",3,March,Spring,26,40,12,1.6,Alpine / Mountain,6800,44.1,-110.7
+"John D. Rockefeller, Jr. MEM PKWY",4,April,Spring,35,49,20,1.5,Alpine / Mountain,6800,44.1,-110.7
+"John D. Rockefeller, Jr. MEM PKWY",5,May,Spring,44,59,28,2.0,Alpine / Mountain,6800,44.1,-110.7
+"John D. Rockefeller, Jr. MEM PKWY",6,June,Summer,52,69,35,1.9,Alpine / Mountain,6800,44.1,-110.7
+"John D. Rockefeller, Jr. MEM PKWY",7,July,Summer,60,79,40,1.3,Alpine / Mountain,6800,44.1,-110.7
+"John D. Rockefeller, Jr. MEM PKWY",8,August,Summer,59,78,39,1.3,Alpine / Mountain,6800,44.1,-110.7
+"John D. Rockefeller, Jr. MEM PKWY",9,September,Fall,50,68,31,1.4,Alpine / Mountain,6800,44.1,-110.7
+"John D. Rockefeller, Jr. MEM PKWY",10,October,Fall,38,54,22,1.5,Alpine / Mountain,6800,44.1,-110.7
+"John D. Rockefeller, Jr. MEM PKWY",11,November,Fall,25,37,12,1.9,Alpine / Mountain,6800,44.1,-110.7
+"John D. Rockefeller, Jr. MEM PKWY",12,December,Winter,14,25,2,2.2,Alpine / Mountain,6800,44.1,-110.7
+Mount Rushmore NMEM,1,January,Winter,27,37,17,0.5,Continental / Plains,5200,43.88,-103.46
+Mount Rushmore NMEM,2,February,Winter,29,39,18,0.6,Continental / Plains,5200,43.88,-103.46
+Mount Rushmore NMEM,3,March,Spring,36,47,25,1.2,Continental / Plains,5200,43.88,-103.46
+Mount Rushmore NMEM,4,April,Spring,44,55,32,2.2,Continental / Plains,5200,43.88,-103.46
+Mount Rushmore NMEM,5,May,Spring,53,64,41,3.6,Continental / Plains,5200,43.88,-103.46
+Mount Rushmore NMEM,6,June,Summer,63,75,51,3.4,Continental / Plains,5200,43.88,-103.46
+Mount Rushmore NMEM,7,July,Summer,71,83,58,2.6,Continental / Plains,5200,43.88,-103.46
+Mount Rushmore NMEM,8,August,Summer,70,82,57,2.1,Continental / Plains,5200,43.88,-103.46
+Mount Rushmore NMEM,9,September,Fall,60,73,48,1.6,Continental / Plains,5200,43.88,-103.46
+Mount Rushmore NMEM,10,October,Fall,48,59,36,1.5,Continental / Plains,5200,43.88,-103.46
+Mount Rushmore NMEM,11,November,Fall,36,46,25,0.8,Continental / Plains,5200,43.88,-103.46
+Mount Rushmore NMEM,12,December,Winter,28,37,18,0.5,Continental / Plains,5200,43.88,-103.46
+Statue of Liberty NM,1,January,Winter,34,41,27,3.4,Coastal / Marine,20,40.69,-74.04
+Statue of Liberty NM,2,February,Winter,36,44,29,3.0,Coastal / Marine,20,40.69,-74.04
+Statue of Liberty NM,3,March,Spring,43,52,35,4.1,Coastal / Marine,20,40.69,-74.04
+Statue of Liberty NM,4,April,Spring,53,63,44,3.8,Coastal / Marine,20,40.69,-74.04
+Statue of Liberty NM,5,May,Spring,63,72,54,3.9,Coastal / Marine,20,40.69,-74.04
+Statue of Liberty NM,6,June,Summer,72,81,63,4.2,Coastal / Marine,20,40.69,-74.04
+Statue of Liberty NM,7,July,Summer,77,86,69,4.4,Coastal / Marine,20,40.69,-74.04
+Statue of Liberty NM,8,August,Summer,76,84,68,4.2,Coastal / Marine,20,40.69,-74.04
+Statue of Liberty NM,9,September,Fall,69,77,61,4.1,Coastal / Marine,20,40.69,-74.04
+Statue of Liberty NM,10,October,Fall,58,66,50,4.0,Coastal / Marine,20,40.69,-74.04
+Statue of Liberty NM,11,November,Fall,48,55,41,3.5,Coastal / Marine,20,40.69,-74.04
+Statue of Liberty NM,12,December,Winter,39,46,33,4.0,Coastal / Marine,20,40.69,-74.04
+Pearl Harbor NMEM,1,January,Winter,73,80,66,2.4,Subtropical / Tropical,15,21.36,-157.94
+Pearl Harbor NMEM,2,February,Winter,73,80,66,2.1,Subtropical / Tropical,15,21.36,-157.94
+Pearl Harbor NMEM,3,March,Spring,74,81,68,2.0,Subtropical / Tropical,15,21.36,-157.94
+Pearl Harbor NMEM,4,April,Spring,76,83,70,1.2,Subtropical / Tropical,15,21.36,-157.94
+Pearl Harbor NMEM,5,May,Spring,78,85,71,0.8,Subtropical / Tropical,15,21.36,-157.94
+Pearl Harbor NMEM,6,June,Summer,80,87,73,0.5,Subtropical / Tropical,15,21.36,-157.94
+Pearl Harbor NMEM,7,July,Summer,81,88,74,0.6,Subtropical / Tropical,15,21.36,-157.94
+Pearl Harbor NMEM,8,August,Summer,82,89,75,0.7,Subtropical / Tropical,15,21.36,-157.94
+Pearl Harbor NMEM,9,September,Fall,82,89,74,0.8,Subtropical / Tropical,15,21.36,-157.94
+Pearl Harbor NMEM,10,October,Fall,80,87,73,1.6,Subtropical / Tropical,15,21.36,-157.94
+Pearl Harbor NMEM,11,November,Fall,77,84,71,2.2,Subtropical / Tropical,15,21.36,-157.94
+Pearl Harbor NMEM,12,December,Winter,74,81,68,2.8,Subtropical / Tropical,15,21.36,-157.94
+Lincoln MEM,1,January,Winter,36,44,28,2.9,Temperate Forest,40,38.89,-77.05
+Lincoln MEM,2,February,Winter,39,48,30,2.6,Temperate Forest,40,38.89,-77.05
+Lincoln MEM,3,March,Spring,47,57,37,3.5,Temperate Forest,40,38.89,-77.05
+Lincoln MEM,4,April,Spring,57,68,46,3.2,Temperate Forest,40,38.89,-77.05
+Lincoln MEM,5,May,Spring,66,77,56,4.0,Temperate Forest,40,38.89,-77.05
+Lincoln MEM,6,June,Summer,75,85,65,4.1,Temperate Forest,40,38.89,-77.05
+Lincoln MEM,7,July,Summer,80,89,70,4.3,Temperate Forest,40,38.89,-77.05
+Lincoln MEM,8,August,Summer,78,87,69,3.8,Temperate Forest,40,38.89,-77.05
+Lincoln MEM,9,September,Fall,71,80,61,3.9,Temperate Forest,40,38.89,-77.05
+Lincoln MEM,10,October,Fall,59,69,49,3.6,Temperate Forest,40,38.89,-77.05
+Lincoln MEM,11,November,Fall,49,58,40,3.2,Temperate Forest,40,38.89,-77.05
+Lincoln MEM,12,December,Winter,40,48,32,3.4,Temperate Forest,40,38.89,-77.05
+Vietnam Veterans MEM,1,January,Winter,36,44,28,2.9,Temperate Forest,40,38.89,-77.05
+Vietnam Veterans MEM,2,February,Winter,39,48,30,2.6,Temperate Forest,40,38.89,-77.05
+Vietnam Veterans MEM,3,March,Spring,47,57,37,3.5,Temperate Forest,40,38.89,-77.05
+Vietnam Veterans MEM,4,April,Spring,57,68,46,3.2,Temperate Forest,40,38.89,-77.05
+Vietnam Veterans MEM,5,May,Spring,66,77,56,4.0,Temperate Forest,40,38.89,-77.05
+Vietnam Veterans MEM,6,June,Summer,75,85,65,4.1,Temperate Forest,40,38.89,-77.05
+Vietnam Veterans MEM,7,July,Summer,80,89,70,4.3,Temperate Forest,40,38.89,-77.05
+Vietnam Veterans MEM,8,August,Summer,78,87,69,3.8,Temperate Forest,40,38.89,-77.05
+Vietnam Veterans MEM,9,September,Fall,71,80,61,3.9,Temperate Forest,40,38.89,-77.05
+Vietnam Veterans MEM,10,October,Fall,59,69,49,3.6,Temperate Forest,40,38.89,-77.05
+Vietnam Veterans MEM,11,November,Fall,49,58,40,3.2,Temperate Forest,40,38.89,-77.05
+Vietnam Veterans MEM,12,December,Winter,40,48,32,3.4,Temperate Forest,40,38.89,-77.05
+World War II MEM,1,January,Winter,36,44,28,2.9,Temperate Forest,40,38.89,-77.04
+World War II MEM,2,February,Winter,39,48,30,2.6,Temperate Forest,40,38.89,-77.04
+World War II MEM,3,March,Spring,47,57,37,3.5,Temperate Forest,40,38.89,-77.04
+World War II MEM,4,April,Spring,57,68,46,3.2,Temperate Forest,40,38.89,-77.04
+World War II MEM,5,May,Spring,66,77,56,4.0,Temperate Forest,40,38.89,-77.04
+World War II MEM,6,June,Summer,75,85,65,4.1,Temperate Forest,40,38.89,-77.04
+World War II MEM,7,July,Summer,80,89,70,4.3,Temperate Forest,40,38.89,-77.04
+World War II MEM,8,August,Summer,78,87,69,3.8,Temperate Forest,40,38.89,-77.04
+World War II MEM,9,September,Fall,71,80,61,3.9,Temperate Forest,40,38.89,-77.04
+World War II MEM,10,October,Fall,59,69,49,3.6,Temperate Forest,40,38.89,-77.04
+World War II MEM,11,November,Fall,49,58,40,3.2,Temperate Forest,40,38.89,-77.04
+World War II MEM,12,December,Winter,40,48,32,3.4,Temperate Forest,40,38.89,-77.04
+Gettysburg NMP,1,January,Winter,30,39,21,3.1,Temperate Forest,550,39.81,-77.23
+Gettysburg NMP,2,February,Winter,33,43,23,2.8,Temperate Forest,550,39.81,-77.23
+Gettysburg NMP,3,March,Spring,42,52,31,3.6,Temperate Forest,550,39.81,-77.23
+Gettysburg NMP,4,April,Spring,52,64,40,3.5,Temperate Forest,550,39.81,-77.23
+Gettysburg NMP,5,May,Spring,62,74,50,4.2,Temperate Forest,550,39.81,-77.23
+Gettysburg NMP,6,June,Summer,70,82,59,4.1,Temperate Forest,550,39.81,-77.23
+Gettysburg NMP,7,July,Summer,75,86,64,4.4,Temperate Forest,550,39.81,-77.23
+Gettysburg NMP,8,August,Summer,73,84,62,3.9,Temperate Forest,550,39.81,-77.23
+Gettysburg NMP,9,September,Fall,66,77,54,4.2,Temperate Forest,550,39.81,-77.23
+Gettysburg NMP,10,October,Fall,54,66,42,3.6,Temperate Forest,550,39.81,-77.23
+Gettysburg NMP,11,November,Fall,44,54,33,3.3,Temperate Forest,550,39.81,-77.23
+Gettysburg NMP,12,December,Winter,34,43,25,3.5,Temperate Forest,550,39.81,-77.23
+Valley Forge NHP,1,January,Winter,31,40,22,3.4,Temperate Forest,200,40.1,-75.43
+Valley Forge NHP,2,February,Winter,34,43,24,2.9,Temperate Forest,200,40.1,-75.43
+Valley Forge NHP,3,March,Spring,42,53,32,3.9,Temperate Forest,200,40.1,-75.43
+Valley Forge NHP,4,April,Spring,53,65,41,3.6,Temperate Forest,200,40.1,-75.43
+Valley Forge NHP,5,May,Spring,62,75,50,4.1,Temperate Forest,200,40.1,-75.43
+Valley Forge NHP,6,June,Summer,71,83,59,4.2,Temperate Forest,200,40.1,-75.43
+Valley Forge NHP,7,July,Summer,76,87,64,4.6,Temperate Forest,200,40.1,-75.43
+Valley Forge NHP,8,August,Summer,74,85,62,4.1,Temperate Forest,200,40.1,-75.43
+Valley Forge NHP,9,September,Fall,67,78,55,4.3,Temperate Forest,200,40.1,-75.43
+Valley Forge NHP,10,October,Fall,55,67,43,3.8,Temperate Forest,200,40.1,-75.43
+Valley Forge NHP,11,November,Fall,45,55,34,3.4,Temperate Forest,200,40.1,-75.43
+Valley Forge NHP,12,December,Winter,35,44,26,3.8,Temperate Forest,200,40.1,-75.43
+Independence NHP,1,January,Winter,34,42,26,3.2,Temperate Forest,40,39.95,-75.15
+Independence NHP,2,February,Winter,37,45,28,2.8,Temperate Forest,40,39.95,-75.15
+Independence NHP,3,March,Spring,45,55,35,3.8,Temperate Forest,40,39.95,-75.15
+Independence NHP,4,April,Spring,55,66,44,3.5,Temperate Forest,40,39.95,-75.15
+Independence NHP,5,May,Spring,65,76,54,3.8,Temperate Forest,40,39.95,-75.15
+Independence NHP,6,June,Summer,74,85,64,4.0,Temperate Forest,40,39.95,-75.15
+Independence NHP,7,July,Summer,79,89,69,4.4,Temperate Forest,40,39.95,-75.15
+Independence NHP,8,August,Summer,77,87,68,3.9,Temperate Forest,40,39.95,-75.15
+Independence NHP,9,September,Fall,70,80,60,4.1,Temperate Forest,40,39.95,-75.15
+Independence NHP,10,October,Fall,58,69,48,3.5,Temperate Forest,40,39.95,-75.15
+Independence NHP,11,November,Fall,48,57,38,3.2,Temperate Forest,40,39.95,-75.15
+Independence NHP,12,December,Winter,38,46,30,3.6,Temperate Forest,40,39.95,-75.15
+Harpers Ferry NHP,1,January,Winter,32,41,23,2.8,Temperate Forest,300,39.32,-77.74
+Harpers Ferry NHP,2,February,Winter,35,45,25,2.6,Temperate Forest,300,39.32,-77.74
+Harpers Ferry NHP,3,March,Spring,44,55,33,3.4,Temperate Forest,300,39.32,-77.74
+Harpers Ferry NHP,4,April,Spring,54,66,42,3.4,Temperate Forest,300,39.32,-77.74
+Harpers Ferry NHP,5,May,Spring,63,75,52,4.1,Temperate Forest,300,39.32,-77.74
+Harpers Ferry NHP,6,June,Summer,72,84,61,3.8,Temperate Forest,300,39.32,-77.74
+Harpers Ferry NHP,7,July,Summer,76,88,65,4.1,Temperate Forest,300,39.32,-77.74
+Harpers Ferry NHP,8,August,Summer,74,86,63,3.6,Temperate Forest,300,39.32,-77.74
+Harpers Ferry NHP,9,September,Fall,67,79,56,3.8,Temperate Forest,300,39.32,-77.74
+Harpers Ferry NHP,10,October,Fall,56,68,44,3.2,Temperate Forest,300,39.32,-77.74
+Harpers Ferry NHP,11,November,Fall,45,56,34,3.1,Temperate Forest,300,39.32,-77.74
+Harpers Ferry NHP,12,December,Winter,36,45,27,3.2,Temperate Forest,300,39.32,-77.74
+Chesapeake & Ohio Canal NHP,1,January,Winter,33,42,24,3.0,Temperate Forest,250,39.1,-77.4
+Chesapeake & Ohio Canal NHP,2,February,Winter,36,46,26,2.7,Temperate Forest,250,39.1,-77.4
+Chesapeake & Ohio Canal NHP,3,March,Spring,45,56,34,3.5,Temperate Forest,250,39.1,-77.4
+Chesapeake & Ohio Canal NHP,4,April,Spring,55,67,43,3.3,Temperate Forest,250,39.1,-77.4
+Chesapeake & Ohio Canal NHP,5,May,Spring,64,76,53,4.1,Temperate Forest,250,39.1,-77.4
+Chesapeake & Ohio Canal NHP,6,June,Summer,73,85,62,3.9,Temperate Forest,250,39.1,-77.4
+Chesapeake & Ohio Canal NHP,7,July,Summer,77,89,66,4.2,Temperate Forest,250,39.1,-77.4
+Chesapeake & Ohio Canal NHP,8,August,Summer,75,87,64,3.7,Temperate Forest,250,39.1,-77.4
+Chesapeake & Ohio Canal NHP,9,September,Fall,68,80,57,3.9,Temperate Forest,250,39.1,-77.4
+Chesapeake & Ohio Canal NHP,10,October,Fall,57,69,45,3.4,Temperate Forest,250,39.1,-77.4
+Chesapeake & Ohio Canal NHP,11,November,Fall,46,57,35,3.2,Temperate Forest,250,39.1,-77.4
+Chesapeake & Ohio Canal NHP,12,December,Winter,37,46,28,3.3,Temperate Forest,250,39.1,-77.4
+San Antonio Missions NHP,1,January,Winter,52,63,41,1.8,Subtropical / Tropical,650,29.36,-98.48
+San Antonio Missions NHP,2,February,Winter,56,68,45,1.8,Subtropical / Tropical,650,29.36,-98.48
+San Antonio Missions NHP,3,March,Spring,63,75,52,2.3,Subtropical / Tropical,650,29.36,-98.48
+San Antonio Missions NHP,4,April,Spring,70,81,59,2.4,Subtropical / Tropical,650,29.36,-98.48
+San Antonio Missions NHP,5,May,Spring,77,88,67,4.2,Subtropical / Tropical,650,29.36,-98.48
+San Antonio Missions NHP,6,June,Summer,83,93,73,4.1,Subtropical / Tropical,650,29.36,-98.48
+San Antonio Missions NHP,7,July,Summer,85,95,75,2.6,Subtropical / Tropical,650,29.36,-98.48
+San Antonio Missions NHP,8,August,Summer,86,96,75,2.7,Subtropical / Tropical,650,29.36,-98.48
+San Antonio Missions NHP,9,September,Fall,81,91,70,3.8,Subtropical / Tropical,650,29.36,-98.48
+San Antonio Missions NHP,10,October,Fall,72,83,60,3.8,Subtropical / Tropical,650,29.36,-98.48
+San Antonio Missions NHP,11,November,Fall,61,72,50,2.3,Subtropical / Tropical,650,29.36,-98.48
+San Antonio Missions NHP,12,December,Winter,53,64,42,1.9,Subtropical / Tropical,650,29.36,-98.48
+Cape Cod NS,1,January,Winter,32,39,25,4.2,Coastal / Marine,40,41.9,-70.0
+Cape Cod NS,2,February,Winter,33,40,26,3.6,Coastal / Marine,40,41.9,-70.0
+Cape Cod NS,3,March,Spring,38,46,31,4.4,Coastal / Marine,40,41.9,-70.0
+Cape Cod NS,4,April,Spring,46,54,38,4.0,Coastal / Marine,40,41.9,-70.0
+Cape Cod NS,5,May,Spring,54,63,46,3.5,Coastal / Marine,40,41.9,-70.0
+Cape Cod NS,6,June,Summer,63,72,55,3.4,Coastal / Marine,40,41.9,-70.0
+Cape Cod NS,7,July,Summer,69,78,61,3.1,Coastal / Marine,40,41.9,-70.0
+Cape Cod NS,8,August,Summer,69,78,61,3.4,Coastal / Marine,40,41.9,-70.0
+Cape Cod NS,9,September,Fall,63,72,55,3.9,Coastal / Marine,40,41.9,-70.0
+Cape Cod NS,10,October,Fall,54,62,46,4.4,Coastal / Marine,40,41.9,-70.0
+Cape Cod NS,11,November,Fall,45,52,37,4.3,Coastal / Marine,40,41.9,-70.0
+Cape Cod NS,12,December,Winter,37,44,30,4.6,Coastal / Marine,40,41.9,-70.0
+Cape Hatteras NS,1,January,Winter,46,53,38,4.8,Coastal / Marine,10,35.3,-75.5
+Cape Hatteras NS,2,February,Winter,47,55,39,4.1,Coastal / Marine,10,35.3,-75.5
+Cape Hatteras NS,3,March,Spring,52,60,44,4.4,Coastal / Marine,10,35.3,-75.5
+Cape Hatteras NS,4,April,Spring,60,68,52,3.6,Coastal / Marine,10,35.3,-75.5
+Cape Hatteras NS,5,May,Spring,68,75,61,4.1,Coastal / Marine,10,35.3,-75.5
+Cape Hatteras NS,6,June,Summer,76,83,69,4.2,Coastal / Marine,10,35.3,-75.5
+Cape Hatteras NS,7,July,Summer,80,86,74,5.4,Coastal / Marine,10,35.3,-75.5
+Cape Hatteras NS,8,August,Summer,80,86,74,6.8,Coastal / Marine,10,35.3,-75.5
+Cape Hatteras NS,9,September,Fall,75,82,69,6.4,Coastal / Marine,10,35.3,-75.5
+Cape Hatteras NS,10,October,Fall,66,74,59,5.1,Coastal / Marine,10,35.3,-75.5
+Cape Hatteras NS,11,November,Fall,57,65,49,4.2,Coastal / Marine,10,35.3,-75.5
+Cape Hatteras NS,12,December,Winter,49,57,41,4.4,Coastal / Marine,10,35.3,-75.5
+Assateague Island NS,1,January,Winter,37,45,29,3.6,Coastal / Marine,10,38.1,-75.2
+Assateague Island NS,2,February,Winter,39,47,31,3.1,Coastal / Marine,10,38.1,-75.2
+Assateague Island NS,3,March,Spring,46,54,38,4.1,Coastal / Marine,10,38.1,-75.2
+Assateague Island NS,4,April,Spring,55,64,46,3.4,Coastal / Marine,10,38.1,-75.2
+Assateague Island NS,5,May,Spring,64,73,55,3.6,Coastal / Marine,10,38.1,-75.2
+Assateague Island NS,6,June,Summer,73,82,64,3.5,Coastal / Marine,10,38.1,-75.2
+Assateague Island NS,7,July,Summer,78,86,70,4.2,Coastal / Marine,10,38.1,-75.2
+Assateague Island NS,8,August,Summer,76,84,69,4.4,Coastal / Marine,10,38.1,-75.2
+Assateague Island NS,9,September,Fall,71,78,63,3.8,Coastal / Marine,10,38.1,-75.2
+Assateague Island NS,10,October,Fall,60,68,51,3.8,Coastal / Marine,10,38.1,-75.2
+Assateague Island NS,11,November,Fall,49,58,41,3.2,Coastal / Marine,10,38.1,-75.2
+Assateague Island NS,12,December,Winter,41,49,33,3.8,Coastal / Marine,10,38.1,-75.2
+Point Reyes NS,1,January,Winter,50,58,42,6.8,Coastal / Marine,80,38.05,-122.8
+Point Reyes NS,2,February,Winter,52,60,44,6.2,Coastal / Marine,80,38.05,-122.8
+Point Reyes NS,3,March,Spring,53,62,45,4.6,Coastal / Marine,80,38.05,-122.8
+Point Reyes NS,4,April,Spring,54,64,45,2.1,Coastal / Marine,80,38.05,-122.8
+Point Reyes NS,5,May,Spring,56,66,47,0.9,Coastal / Marine,80,38.05,-122.8
+Point Reyes NS,6,June,Summer,58,69,49,0.3,Coastal / Marine,80,38.05,-122.8
+Point Reyes NS,7,July,Summer,60,71,50,0.1,Coastal / Marine,80,38.05,-122.8
+Point Reyes NS,8,August,Summer,61,72,51,0.1,Coastal / Marine,80,38.05,-122.8
+Point Reyes NS,9,September,Fall,62,74,51,0.4,Coastal / Marine,80,38.05,-122.8
+Point Reyes NS,10,October,Fall,59,71,48,1.8,Coastal / Marine,80,38.05,-122.8
+Point Reyes NS,11,November,Fall,54,64,45,4.2,Coastal / Marine,80,38.05,-122.8
+Point Reyes NS,12,December,Winter,50,58,41,6.4,Coastal / Marine,80,38.05,-122.8
+Pictured Rocks NL,1,January,Winter,18,26,10,2.6,Continental / Plains,650,46.55,-86.35
+Pictured Rocks NL,2,February,Winter,19,28,11,1.8,Continental / Plains,650,46.55,-86.35
+Pictured Rocks NL,3,March,Spring,27,37,18,1.9,Continental / Plains,650,46.55,-86.35
+Pictured Rocks NL,4,April,Spring,38,48,28,2.2,Continental / Plains,650,46.55,-86.35
+Pictured Rocks NL,5,May,Spring,49,61,38,2.8,Continental / Plains,650,46.55,-86.35
+Pictured Rocks NL,6,June,Summer,58,70,46,3.1,Continental / Plains,650,46.55,-86.35
+Pictured Rocks NL,7,July,Summer,64,75,53,3.2,Continental / Plains,650,46.55,-86.35
+Pictured Rocks NL,8,August,Summer,64,74,53,3.4,Continental / Plains,650,46.55,-86.35
+Pictured Rocks NL,9,September,Fall,56,66,46,3.8,Continental / Plains,650,46.55,-86.35
+Pictured Rocks NL,10,October,Fall,45,53,37,3.8,Continental / Plains,650,46.55,-86.35
+Pictured Rocks NL,11,November,Fall,34,40,27,3.1,Continental / Plains,650,46.55,-86.35
+Pictured Rocks NL,12,December,Winter,24,30,18,2.8,Continental / Plains,650,46.55,-86.35
+Sleeping Bear Dunes NL,1,January,Winter,24,31,17,2.4,Continental / Plains,600,44.88,-86.05
+Sleeping Bear Dunes NL,2,February,Winter,25,33,18,1.8,Continental / Plains,600,44.88,-86.05
+Sleeping Bear Dunes NL,3,March,Spring,33,41,24,2.1,Continental / Plains,600,44.88,-86.05
+Sleeping Bear Dunes NL,4,April,Spring,44,53,34,2.8,Continental / Plains,600,44.88,-86.05
+Sleeping Bear Dunes NL,5,May,Spring,54,65,44,3.1,Continental / Plains,600,44.88,-86.05
+Sleeping Bear Dunes NL,6,June,Summer,64,75,53,3.2,Continental / Plains,600,44.88,-86.05
+Sleeping Bear Dunes NL,7,July,Summer,70,79,60,3.0,Continental / Plains,600,44.88,-86.05
+Sleeping Bear Dunes NL,8,August,Summer,69,78,60,3.2,Continental / Plains,600,44.88,-86.05
+Sleeping Bear Dunes NL,9,September,Fall,62,71,53,3.6,Continental / Plains,600,44.88,-86.05
+Sleeping Bear Dunes NL,10,October,Fall,51,59,42,3.8,Continental / Plains,600,44.88,-86.05
+Sleeping Bear Dunes NL,11,November,Fall,40,47,33,3.1,Continental / Plains,600,44.88,-86.05
+Sleeping Bear Dunes NL,12,December,Winter,30,36,24,2.6,Continental / Plains,600,44.88,-86.05
+Golden Gate NRA,1,January,Winter,51,58,44,4.8,Coastal / Marine,150,37.83,-122.5
+Golden Gate NRA,2,February,Winter,53,61,46,4.4,Coastal / Marine,150,37.83,-122.5
+Golden Gate NRA,3,March,Spring,55,63,47,3.4,Coastal / Marine,150,37.83,-122.5
+Golden Gate NRA,4,April,Spring,56,65,48,1.4,Coastal / Marine,150,37.83,-122.5
+Golden Gate NRA,5,May,Spring,57,66,49,0.6,Coastal / Marine,150,37.83,-122.5
+Golden Gate NRA,6,June,Summer,59,68,51,0.2,Coastal / Marine,150,37.83,-122.5
+Golden Gate NRA,7,July,Summer,60,69,52,0.0,Coastal / Marine,150,37.83,-122.5
+Golden Gate NRA,8,August,Summer,61,70,53,0.1,Coastal / Marine,150,37.83,-122.5
+Golden Gate NRA,9,September,Fall,62,72,53,0.3,Coastal / Marine,150,37.83,-122.5
+Golden Gate NRA,10,October,Fall,61,71,51,1.2,Coastal / Marine,150,37.83,-122.5
+Golden Gate NRA,11,November,Fall,56,64,48,2.8,Coastal / Marine,150,37.83,-122.5
+Golden Gate NRA,12,December,Winter,51,58,44,4.6,Coastal / Marine,150,37.83,-122.5
+Delaware Water Gap NRA,1,January,Winter,27,36,17,3.6,Temperate Forest,450,41.08,-75.02
+Delaware Water Gap NRA,2,February,Winter,29,40,19,3.1,Temperate Forest,450,41.08,-75.02
+Delaware Water Gap NRA,3,March,Spring,38,49,27,3.9,Temperate Forest,450,41.08,-75.02
+Delaware Water Gap NRA,4,April,Spring,49,61,36,3.8,Temperate Forest,450,41.08,-75.02
+Delaware Water Gap NRA,5,May,Spring,59,71,46,4.2,Temperate Forest,450,41.08,-75.02
+Delaware Water Gap NRA,6,June,Summer,68,79,56,4.4,Temperate Forest,450,41.08,-75.02
+Delaware Water Gap NRA,7,July,Summer,73,84,61,4.8,Temperate Forest,450,41.08,-75.02
+Delaware Water Gap NRA,8,August,Summer,71,82,59,4.2,Temperate Forest,450,41.08,-75.02
+Delaware Water Gap NRA,9,September,Fall,64,75,52,4.3,Temperate Forest,450,41.08,-75.02
+Delaware Water Gap NRA,10,October,Fall,52,63,41,4.1,Temperate Forest,450,41.08,-75.02
+Delaware Water Gap NRA,11,November,Fall,42,51,32,3.6,Temperate Forest,450,41.08,-75.02
+Delaware Water Gap NRA,12,December,Winter,32,40,23,3.8,Temperate Forest,450,41.08,-75.02

@@ -54,6 +54,8 @@ As of 2025, the National Park System encompasses <strong>429 official units</str
 #| label: setup-home
 library(tidyverse)
 library(plotly)
+library(jsonlite)
+library(htmltools)
 
 set.seed(2026)
 
@@ -79,6 +81,12 @@ annual_visits <- read_csv(
         "National Monuments"
       )
     ),
+    tier = case_when(
+      recreation_visits >= 3000000 ~ "Tier 1: Mega-Parks (>3M)",
+      recreation_visits >= 1000000 ~ "Tier 2: Major Units (1M-3M)",
+      recreation_visits >= 100000  ~ "Tier 3: Regional Units (100K-1M)",
+      TRUE                         ~ "Tier 4: Hidden Gems (<100K)"
+    ),
     year_jittered = year + runif(n(), min = -0.18, max = 0.18),
     y_log = log10(recreation_visits + 1),
     hover_label = paste0(
@@ -94,6 +102,38 @@ palette_cols <- c(
   "Historic Sites, Battlefields & Memorials" = "#BD7956",
   "National Monuments" = "#D8B866"
 )
+
+# Tier annual statistics for interactive tier explorer
+tier_annual <- annual_visits |>
+  group_by(year, tier) |>
+  summarize(
+    n_units = n(),
+    total_visits = sum(recreation_visits),
+    .groups = "drop"
+  ) |>
+  group_by(year) |>
+  mutate(
+    pct_visits = round(total_visits / sum(total_visits) * 100, 1),
+    pct_units = round(n_units / sum(n_units) * 100, 1)
+  ) |>
+  ungroup()
+
+tier_json <- toJSON(tier_annual, auto_unbox = TRUE)
+
+# Concentration statistics: Top 25 vs Remaining
+concentration_annual <- annual_visits |>
+  group_by(year) |>
+  arrange(desc(recreation_visits)) |>
+  mutate(rank = row_number()) |>
+  summarize(
+    top25_visits = sum(recreation_visits[rank <= 25]),
+    remaining_visits = sum(recreation_visits[rank > 25]),
+    total_visits = sum(recreation_visits),
+    top25_share = round(sum(recreation_visits[rank <= 25]) / sum(recreation_visits) * 100, 1),
+    .groups = "drop"
+  )
+
+concentration_json <- toJSON(concentration_annual, auto_unbox = TRUE)
 ```
 
 ::: {.np-card}
@@ -251,53 +291,260 @@ plot_ly(
   config(displayModeBar = FALSE)
 ```
 
-### High- vs. Low-Volume Tiers
+### High- vs. Low-Volume Tiers (Interactive)
 
 <p style="color: #526357; font-size: 0.95rem; margin-bottom: 12px;">
-Attendance across the National Park System is heavily concentrated. In an average year, fewer than <strong>8% of parks</strong> account for over <strong>60% of all visits</strong>, while over half of all units operate as localized historic and scientific treasures receiving under 200,000 visitors annually.
+Attendance across the National Park System is heavily concentrated. Select any calendar year below to explore how reporting units and total visitor volume split across four distinct attendance tiers.
 </p>
 
-<div class="row g-3">
+```{r}
+#| label: interactive-tier-explorer
+
+tier_ui <- HTML(paste0(
+'
+<div class="row g-3 align-items-end mb-3">
+  <div class="col-sm-6 col-md-4">
+    <label for="tier-year-select" style="font-size:0.78rem;text-transform:uppercase;letter-spacing:0.05em;font-weight:700;color:#1E382B;display:block;margin-bottom:4px;">
+      Select Reporting Year
+    </label>
+    <select id="tier-year-select" class="form-select" style="background-color:#FAF7F0;border-color:#C6C2B2;color:#1E382B;font-weight:600;" aria-label="Select year for tier breakdown"></select>
+  </div>
+  <div class="col-sm-6 col-md-4">
+    <label for="tier-metric-select" style="font-size:0.78rem;text-transform:uppercase;letter-spacing:0.05em;font-weight:700;color:#4A5B51;display:block;margin-bottom:4px;">
+      Display Metric
+    </label>
+    <select id="tier-metric-select" class="form-select" style="background-color:#FAF7F0;border-color:#C6C2B2;color:#223028;" aria-label="Select metric">
+      <option value="visits">Total Recreation Visits by Tier</option>
+      <option value="units">Number of Reporting Units by Tier</option>
+    </select>
+  </div>
+  <div class="col-md-4 text-md-end">
+    <span id="tier-year-summary-badge" class="np-badge np-badge-forest" style="font-size:0.85rem;padding:6px 12px;"></span>
+  </div>
+</div>
+
+<div class="row g-3 mb-3">
   <div class="col-sm-6 col-lg-3">
-    <div class="card" style="background:#FAF6ED; border:1px solid #DCD6C5; border-top:4px solid #334D3D; border-radius:10px; padding:16px;">
-      <span class="np-badge np-badge-forest" style="margin-bottom:6px;">Tier 1 · Mega-Parks</span>
-      <h5 style="margin:4px 0; color:#1F2E25;">&gt; 3 Million Visits</h5>
-      <p style="font-size:0.85rem; color:#526357; margin-bottom:0;">
-        <strong>~15 units/year</strong> (e.g. Great Smoky Mtns, Zion, Yellowstone, Grand Canyon). Accounts for 35% of all national recreation visits.
-      </p>
+    <div class="card h-100" style="background:#FAF6ED; border:1px solid #DCD6C5; border-top:4px solid #334D3D; border-radius:10px; padding:14px;">
+      <span class="np-badge np-badge-forest" style="margin-bottom:4px;">Tier 1 · Mega-Parks</span>
+      <h6 style="margin:2px 0; color:#1F2E25; font-size:0.95rem;">&gt; 3 Million Visits</h6>
+      <div id="stat-tier1-val" style="font-size:1.25rem; font-weight:700; color:#334D3D; margin:2px 0;">-</div>
+      <p id="stat-tier1-sub" style="font-size:0.82rem; color:#526357; margin-bottom:0;">-</p>
     </div>
   </div>
 
   <div class="col-sm-6 col-lg-3">
-    <div class="card" style="background:#FAF6ED; border:1px solid #DCD6C5; border-top:4px solid #4A7C82; border-radius:10px; padding:16px;">
-      <span class="np-badge np-badge-sky" style="margin-bottom:6px;">Tier 2 · Major Parks</span>
-      <h5 style="margin:4px 0; color:#1F2E25;">1M – 3M Visits</h5>
-      <p style="font-size:0.85rem; color:#526357; margin-bottom:0;">
-        <strong>~65 units/year</strong> (e.g. Acadia, Olympic, Shenandoah, Joshua Tree). High seasonal crowds and regional travelers.
-      </p>
+    <div class="card h-100" style="background:#FAF6ED; border:1px solid #DCD6C5; border-top:4px solid #4A7C82; border-radius:10px; padding:14px;">
+      <span class="np-badge np-badge-sky" style="margin-bottom:4px;">Tier 2 · Major Units</span>
+      <h6 style="margin:2px 0; color:#1F2E25; font-size:0.95rem;">1M – 3M Visits</h6>
+      <div id="stat-tier2-val" style="font-size:1.25rem; font-weight:700; color:#4A7C82; margin:2px 0;">-</div>
+      <p id="stat-tier2-sub" style="font-size:0.82rem; color:#526357; margin-bottom:0;">-</p>
     </div>
   </div>
 
   <div class="col-sm-6 col-lg-3">
-    <div class="card" style="background:#FAF6ED; border:1px solid #DCD6C5; border-top:4px solid #BD7956; border-radius:10px; padding:16px;">
-      <span class="np-badge np-badge-terracotta" style="margin-bottom:6px;">Tier 3 · Regional Parks</span>
-      <h5 style="margin:4px 0; color:#1F2E25;">100K – 1M Visits</h5>
-      <p style="font-size:0.85rem; color:#526357; margin-bottom:0;">
-        <strong>~160 units/year</strong> (e.g. Badlands, Everglades, Big Bend). Core natural and historical destinations with manageable visitation.
-      </p>
+    <div class="card h-100" style="background:#FAF6ED; border:1px solid #DCD6C5; border-top:4px solid #BD7956; border-radius:10px; padding:14px;">
+      <span class="np-badge np-badge-terracotta" style="margin-bottom:4px;">Tier 3 · Regional Parks</span>
+      <h6 style="margin:2px 0; color:#1F2E25; font-size:0.95rem;">100K – 1M Visits</h6>
+      <div id="stat-tier3-val" style="font-size:1.25rem; font-weight:700; color:#BD7956; margin:2px 0;">-</div>
+      <p id="stat-tier3-sub" style="font-size:0.82rem; color:#526357; margin-bottom:0;">-</p>
     </div>
   </div>
 
   <div class="col-sm-6 col-lg-3">
-    <div class="card" style="background:#FAF6ED; border:1px solid #DCD6C5; border-top:4px solid #D8B866; border-radius:10px; padding:16px;">
-      <span class="np-badge np-badge-gold" style="margin-bottom:6px;">Tier 4 · Hidden Gems</span>
-      <h5 style="margin:4px 0; color:#1F2E25;">&lt; 100K Visits</h5>
-      <p style="font-size:0.85rem; color:#526357; margin-bottom:0;">
-        <strong>~160 units/year</strong> (e.g. Isle Royale, Dry Tortugas, historic homes). Pristine wilderness and focused educational monuments.
-      </p>
+    <div class="card h-100" style="background:#FAF6ED; border:1px solid #DCD6C5; border-top:4px solid #D8B866; border-radius:10px; padding:14px;">
+      <span class="np-badge np-badge-gold" style="margin-bottom:4px;">Tier 4 · Hidden Gems</span>
+      <h6 style="margin:2px 0; color:#1F2E25; font-size:0.95rem;">&lt; 100K Visits</h6>
+      <div id="stat-tier4-val" style="font-size:1.25rem; font-weight:700; color:#B58A2A; margin:2px 0;">-</div>
+      <p id="stat-tier4-sub" style="font-size:0.82rem; color:#526357; margin-bottom:0;">-</p>
     </div>
   </div>
 </div>
+
+<div style="background:#FAF7F0;border:1px solid #D5D2C4;border-radius:12px;padding:16px 18px 8px 18px;">
+  <div id="tier-plot-container" style="width:100%;height:380px;"></div>
+</div>
+
+<script>
+(() => {
+  const TIERS = ', tier_json, ';
+  const fmt = new Intl.NumberFormat("en-US");
+  const ySelect = document.getElementById("tier-year-select");
+  const mSelect = document.getElementById("tier-metric-select");
+
+  const years = [...new Set(TIERS.map(d => d.year))].sort((a,b) => b - a);
+  years.forEach(yr => {
+    const opt = document.createElement("option");
+    opt.value = yr;
+    opt.textContent = `${yr} Reporting Year`;
+    if (yr === 2025) opt.selected = true;
+    ySelect.appendChild(opt);
+  });
+
+  const tierColors = {
+    "Tier 1: Mega-Parks (>3M)": "#334D3D",
+    "Tier 2: Major Units (1M-3M)": "#4A7C82",
+    "Tier 3: Regional Units (100K-1M)": "#BD7956",
+    "Tier 4: Hidden Gems (<100K)": "#D8B866"
+  };
+
+  const tierOrder = [
+    "Tier 1: Mega-Parks (>3M)",
+    "Tier 2: Major Units (1M-3M)",
+    "Tier 3: Regional Units (100K-1M)",
+    "Tier 4: Hidden Gems (<100K)"
+  ];
+
+  function renderTierChart() {
+    const yr = Number(ySelect.value);
+    const metric = mSelect.value;
+    const yearRows = TIERS.filter(d => d.year === yr);
+
+    const totalSystemVisits = yearRows.reduce((sum, r) => sum + r.total_visits, 0);
+    const totalSystemUnits = yearRows.reduce((sum, r) => sum + r.n_units, 0);
+
+    document.getElementById("tier-year-summary-badge").textContent =
+      `${yr}: ${fmt.format(totalSystemVisits)} Visits Across ${totalSystemUnits} Units`;
+
+    // Update cards
+    const t1 = yearRows.find(r => r.tier.startsWith("Tier 1")) || { total_visits: 0, n_units: 0, pct_visits: 0, pct_units: 0 };
+    const t2 = yearRows.find(r => r.tier.startsWith("Tier 2")) || { total_visits: 0, n_units: 0, pct_visits: 0, pct_units: 0 };
+    const t3 = yearRows.find(r => r.tier.startsWith("Tier 3")) || { total_visits: 0, n_units: 0, pct_visits: 0, pct_units: 0 };
+    const t4 = yearRows.find(r => r.tier.startsWith("Tier 4")) || { total_visits: 0, n_units: 0, pct_visits: 0, pct_units: 0 };
+
+    document.getElementById("stat-tier1-val").textContent = `${t1.pct_visits}% visits`;
+    document.getElementById("stat-tier1-sub").textContent = `${t1.n_units} units (${fmt.format(t1.total_visits)} visits)`;
+
+    document.getElementById("stat-tier2-val").textContent = `${t2.pct_visits}% visits`;
+    document.getElementById("stat-tier2-sub").textContent = `${t2.n_units} units (${fmt.format(t2.total_visits)} visits)`;
+
+    document.getElementById("stat-tier3-val").textContent = `${t3.pct_visits}% visits`;
+    document.getElementById("stat-tier3-sub").textContent = `${t3.n_units} units (${fmt.format(t3.total_visits)} visits)`;
+
+    document.getElementById("stat-tier4-val").textContent = `${t4.pct_visits}% visits`;
+    document.getElementById("stat-tier4-sub").textContent = `${t4.n_units} units (${fmt.format(t4.total_visits)} visits)`;
+
+    const xVals = tierOrder;
+    const yVals = tierOrder.map(tName => {
+      const r = yearRows.find(d => d.tier === tName);
+      return r ? (metric === "visits" ? r.total_visits : r.n_units) : 0;
+    });
+
+    const hoverVals = tierOrder.map(tName => {
+      const r = yearRows.find(d => d.tier === tName);
+      if (!r) return "";
+      return `<b>${tName} (${yr})</b><br>` +
+             `Visits: <b>${fmt.format(r.total_visits)}</b> (${r.pct_visits}% of system)<br>` +
+             `Units: <b>${r.n_units}</b> (${r.pct_units}% of system)`;
+    });
+
+    const traces = [{
+      x: xVals,
+      y: yVals,
+      type: "bar",
+      marker: {
+        color: ["#334D3D", "#4A7C82", "#BD7956", "#D8B866"],
+        line: { color: "#FAF6ED", width: 1 }
+      },
+      text: hoverVals,
+      hovertemplate: "%{text}<extra></extra>"
+    }];
+
+    const layout = {
+      title: {
+        text: `<b>System Distribution by Attendance Tier (${yr})</b>`,
+        x: 0,
+        font: { family: "Georgia, Palatino, serif", size: 15, color: "#1E382B" }
+      },
+      paper_bgcolor: "#FAF7F0",
+      plot_bgcolor: "#FAF7F0",
+      margin: { t: 50, r: 25, b: 45, l: 85 },
+      xaxis: {
+        title: "",
+        gridcolor: "#E6E1D2",
+        tickfont: { color: "#1E382B", size: 11, family: "system-ui, sans-serif" }
+      },
+      yaxis: {
+        title: metric === "visits" ? "Total Recreation Visits" : "Number of Units",
+        gridcolor: "#E6E1D2",
+        tickfont: { color: "#4A5B51", size: 11.5 }
+      }
+    };
+
+    if (window.Plotly) {
+      window.Plotly.react("tier-plot-container", traces, layout, { responsive: true, displaylogo: false });
+    }
+  }
+
+  ySelect.addEventListener("change", renderTierChart);
+  mSelect.addEventListener("change", renderTierChart);
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", renderTierChart);
+  } else {
+    renderTierChart();
+  }
+})();
+</script>
+'
+))
+
+attachDependencies(tier_ui, list(plotly:::plotlyMainBundle()))
+```
+
+### Concentration: Top 25 Heavyweights vs. Remaining 375 Units
+
+<p style="color: #526357; font-size: 0.95rem; margin-bottom: 12px;">
+In every year since 2000, exactly <strong>25 National Park System units (fewer than 7% of reporting sites)</strong> have accounted for approximately <strong>50% of all recreation visits nationwide</strong>. Hover over the timeline below to examine how persistent this concentration of public use has remained.
+</p>
+
+```{r}
+#| label: fig-concentration-timeline
+
+plot_ly(data = concentration_annual, height = 380) |>
+  add_trace(
+    x = ~year,
+    y = ~top25_visits,
+    name = "Top 25 Busiest Units",
+    type = "scatter",
+    mode = "lines+markers",
+    line = list(color = "#334D3D", width = 3),
+    marker = list(color = "#334D3D", size = 6),
+    hovertemplate = "%{x} Top 25 Units: <b>%{y:,.0f} visits</b> (%{customdata:.1f}% of all visits)<extra></extra>",
+    customdata = ~top25_share
+  ) |>
+  add_trace(
+    x = ~year,
+    y = ~remaining_visits,
+    name = "Remaining ~375 Reporting Units",
+    type = "scatter",
+    mode = "lines+markers",
+    line = list(color = "#4A7C82", width = 3, dash = "dash"),
+    marker = list(color = "#4A7C82", size = 6),
+    hovertemplate = "%{x} Remaining ~375 Units: <b>%{y:,.0f} visits</b><extra></extra>"
+  ) |>
+  layout(
+    paper_bgcolor = "#FFFFFF",
+    plot_bgcolor = "#FAF6ED",
+    hovermode = "x unified",
+    margin = list(t = 35, r = 25, b = 45, l = 85),
+    legend = list(
+      orientation = "h", x = 0, y = 1.12, yanchor = "bottom",
+      bgcolor = "rgba(255, 255, 255, 0.9)", bordercolor = "#DCD6C5", borderwidth = 1,
+      font = list(family = "'DM Sans', sans-serif", size = 11.5, color = "#1F2E25")
+    ),
+    xaxis = list(
+      title = "", dtick = 4, gridcolor = "#EDE8DB",
+      tickfont = list(color = "#526357", size = 11.5, family = "'DM Sans', sans-serif")
+    ),
+    yaxis = list(
+      title = list(text = "Annual Recreation Visits", font = list(color = "#526357", size = 12, family = "'DM Sans', sans-serif")),
+      gridcolor = "#EDE8DB", zeroline = FALSE,
+      tickfont = list(color = "#526357", size = 11.5, family = "'DM Sans', sans-serif")
+    )
+  ) |>
+  config(displayModeBar = FALSE)
+```
 
 :::
 :::
@@ -365,6 +612,7 @@ Dive deeper into individual park histories, geographic concentrations, and overn
   <a href="map.qmd" class="btn btn-sm" style="background:#FAF6ED; border:1px solid #334D3D; color:#334D3D; font-weight:600; border-radius:20px; padding:6px 14px;">🗺️ Map by State</a>
   <a href="top-parks.qmd" class="btn btn-sm" style="background:#FAF6ED; border:1px solid #BD7956; color:#BD7956; font-weight:600; border-radius:20px; padding:6px 14px;">🏆 Top Parks</a>
   <a href="camping.qmd" class="btn btn-sm" style="background:#FAF6ED; border:1px solid #D8B866; color:#8C6D1F; font-weight:600; border-radius:20px; padding:6px 14px;">⛺ Camping & Stays</a>
+  <a href="weather.qmd" class="btn btn-sm" style="background:#FAF6ED; border:1px solid #4A7C82; color:#4A7C82; font-weight:600; border-radius:20px; padding:6px 14px;">🌤️ Weather & Seasons</a>
   <a href="story.qmd" class="btn btn-sm" style="background:#FAF6ED; border:1px solid #526357; color:#526357; font-weight:600; border-radius:20px; padding:6px 14px;">📈 Shifts After 2020</a>
 </div>
 :::
