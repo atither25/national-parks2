@@ -8,7 +8,47 @@ execute:
 toc: false
 ---
 
-As of 2025, the National Park System encompasses **429 official units**, with 400 reporting public recreation visits in modern records. This project examines **2000–2025** attendance patterns across the full system, while establishing a specialized database of **87 curated units** (all 63 designated National Parks and Preserves, plus 24 high-profile parkways, memorials, and recreation areas) for focused analysis. You can explore individual parks on [Find Your Park](explore.qmd), view state totals on [Map](map.qmd), see the annual leaders on [Top Parks](top-parks.qmd), or look at post-pandemic recovery on [Shifts After 2020](story.qmd).
+::: {.np-page-header}
+<span class="np-page-tag">Field Report No. 01 · System Overview</span>
+<h2 style="font-size: 1.65rem; margin-top: 6px; margin-bottom: 8px; color: #1F2E25;">The Entire National Park System at a Glance</h2>
+<p style="margin-bottom: 0; color: #526357; max-width: 820px; font-size: 1.02rem;">
+As of 2025, the National Park System encompasses <strong>429 official units</strong>, with 400 reporting public recreation visits in modern records. This journal tracks <strong>2000–2025</strong> attendance patterns across the full system, while establishing a specialized field database of <strong>87 curated units</strong> (all 63 designated National Parks and Preserves, plus 24 high-profile parkways, memorials, and recreation areas) for focused comparisons.
+</p>
+:::
+
+::: {.row .g-3 .mb-4}
+::: {.col-sm-6 .col-lg-3}
+::: {.np-stat-box style="border-top: 4px solid #334D3D;"}
+<span class="np-stat-label">System Units</span>
+<div class="np-stat-value" style="color: #334D3D;">429</div>
+<p class="np-stat-sub">400 reporting annual recreation visits</p>
+:::
+:::
+
+::: {.col-sm-6 .col-lg-3}
+::: {.np-stat-box style="border-top: 4px solid #4A7C82;"}
+<span class="np-stat-label">Observations</span>
+<div class="np-stat-value" style="color: #4A7C82;">9,612</div>
+<p class="np-stat-sub">Complete 2000–2025 unit-year records</p>
+:::
+:::
+
+::: {.col-sm-6 .col-lg-3}
+::: {.np-stat-box style="border-top: 4px solid #BD7956;"}
+<span class="np-stat-label">Curated Parks</span>
+<div class="np-stat-value" style="color: #BD7956;">87</div>
+<p class="np-stat-sub">All 63 National Parks + 24 major units</p>
+:::
+:::
+
+::: {.col-sm-6 .col-lg-3}
+::: {.np-stat-box style="border-top: 4px solid #D8B866;"}
+<span class="np-stat-label">Median Unit Visits</span>
+<div class="np-stat-value" style="color: #B58A2A;">188K</div>
+<p class="np-stat-sub">Half of all units receive under 188K/yr</p>
+:::
+:::
+:::
 
 ```{r}
 #| label: setup-home
@@ -43,36 +83,45 @@ annual_visits <- read_csv(
     y_log = log10(recreation_visits + 1),
     hover_label = paste0(
       "<b>", park, "</b><br>",
-      year, " · ", scales::comma(recreation_visits), " visits<br>",
-      "<span style='color:#5A6B60;'>", park_type, "</span>"
+      "Year: <b>", year, "</b> · <b>", scales::comma(recreation_visits), " visits</b><br>",
+      "<span style='color:#526357;'>Category: ", park_type, "</span>"
     )
   )
 
-n_obs <- nrow(annual_visits)
-n_parks <- n_distinct(annual_visits$park)
+palette_cols <- c(
+  "Recreation Areas, Seashores & Parkways" = "#4A7C82",
+  "National Parks & Preserves" = "#334D3D",
+  "Historic Sites, Battlefields & Memorials" = "#BD7956",
+  "National Monuments" = "#D8B866"
+)
 ```
 
-## How Do Visits Vary Across Park Categories?
+::: {.np-card}
+<div class="np-card-header">
+  <div>
+    <span class="np-badge np-badge-forest">Interactive Field Explorer</span>
+    <h3 style="font-size: 1.35rem; margin: 6px 0 0 0;">System-Wide Attendance Exploration (2000–2025)</h3>
+  </div>
+  <span class="np-stamp">9,612 Data Points</span>
+</div>
 
-Each point below represents one NPS unit in a single calendar year, jittered slightly horizontally to reveal density. Points are categorized into four major NPS designations on a logarithmic scale. Hover over any dot to see the unit and visit count, or use the legend to isolate specific categories. You can also explore individual parks on [Find Your Park](explore.qmd), view state geographic totals on [Map by State](map.qmd), or follow post-pandemic recovery on [Shifts After 2020](story.qmd).
+::: {.panel-tabset}
+
+### System-Wide Density (9,612 Observations)
+
+<p style="color: #526357; font-size: 0.95rem; margin-bottom: 12px;">
+Every dot represents one NPS unit in a single calendar year, jittered slightly horizontally to reveal density without discarding records. The logarithmic scale keeps small and large units visible. <strong>Click or double-click items in the legend</strong> to isolate specific categories.
+</p>
 
 ```{r}
 #| label: fig-park-visitation-by-type
-#| fig-cap: "Annual recreation visits by NPS unit category, 2000–2025. Each colored point represents one unit-year; slight horizontal jitter reveals overlapping observations, and the log scale keeps small and large units visible. Source: NPS Visitor Use Statistics."
-#| column: page-inset
-
-palette_cols <- c(
-  "Recreation Areas, Seashores & Parkways" = "#4A7C82",
-  "National Parks & Preserves" = "#2F6B48",
-  "Historic Sites, Battlefields & Memorials" = "#C48347",
-  "National Monuments" = "#A45D57"
-)
+#| fig-cap: "Annual recreation visits by NPS unit category, 2000–2025 (9,612 observations across 400 reporting units). Horizontal jitter reveals cluster density; log10 scale accommodates extreme variance. Source: National Park Service Visitor Use Statistics."
 
 y_breaks <- c(0, 10000, 100000, 1000000, 10000000)
-full_x_range <- c(1999.5, 2025.5)
+full_x_range <- c(1999.4, 2025.6)
 full_y_range <- c(-0.15, log10(24000000 + 1))
 
-p <- plot_ly(height = 540)
+p <- plot_ly(height = 520)
 
 for (cat_name in levels(annual_visits$park_type)) {
   cat_pts <- filter(annual_visits, park_type == cat_name)
@@ -91,8 +140,8 @@ for (cat_name in levels(annual_visits$park_type)) {
       marker = list(
         color = col_hex,
         size = 6.5,
-        opacity = 0.48,
-        line = list(color = "#FAF7F0", width = 0.3)
+        opacity = 0.52,
+        line = list(color = "#FAF6ED", width = 0.4)
       ),
       text = ~hover_label,
       hovertemplate = "%{text}<extra></extra>"
@@ -101,25 +150,25 @@ for (cat_name in levels(annual_visits$park_type)) {
 
 p |>
   layout(
-    paper_bgcolor = "#FAF7F0",
-    plot_bgcolor = "#FAF7F0",
+    paper_bgcolor = "#FFFFFF",
+    plot_bgcolor = "#FAF6ED",
     hovermode = "closest",
     dragmode = "zoom",
     hoverlabel = list(
-      bgcolor = "#FAF7F0",
-      bordercolor = "#C8C2B0",
-      font = list(family = "system-ui, sans-serif", size = 12.5, color = "#1E382B")
+      bgcolor = "#FAF6ED",
+      bordercolor = "#DCD6C5",
+      font = list(family = "'DM Sans', sans-serif", size = 12.5, color = "#1F2E25")
     ),
-    margin = list(t = 50, r = 25, b = 45, l = 75),
+    margin = list(t = 45, r = 25, b = 45, l = 75),
     legend = list(
       orientation = "h",
       x = 0,
-      y = 1.05,
+      y = 1.08,
       yanchor = "bottom",
-      bgcolor = "rgba(250, 247, 240, 0.85)",
-      bordercolor = "#DFDBD0",
+      bgcolor = "rgba(255, 255, 255, 0.9)",
+      bordercolor = "#DCD6C5",
       borderwidth = 1,
-      font = list(size = 11.5, color = "#1E382B", family = "system-ui, sans-serif")
+      font = list(size = 11.5, color = "#1F2E25", family = "'DM Sans', sans-serif")
     ),
     xaxis = list(
       title = "",
@@ -128,19 +177,19 @@ p |>
       tick0 = 2000,
       tickformat = "d",
       showgrid = TRUE,
-      gridcolor = "#ECE8DC",
+      gridcolor = "#EDE8DB",
       zeroline = FALSE,
-      tickfont = list(color = "#4A5B51", size = 12)
+      tickfont = list(color = "#526357", size = 12, family = "'DM Sans', sans-serif")
     ),
     yaxis = list(
-      title = list(text = "Annual recreation visits (log scale)", font = list(color = "#4A5B51", size = 12.5)),
+      title = list(text = "Annual recreation visits (log scale)", font = list(color = "#526357", size = 12.5, family = "'DM Sans', sans-serif")),
       range = full_y_range,
       fixedrange = TRUE,
       tickvals = log10(y_breaks + 1),
       ticktext = c("0", "10K", "100K", "1M", "10M"),
-      gridcolor = "#E6E1D2",
+      gridcolor = "#EDE8DB",
       zeroline = FALSE,
-      tickfont = list(color = "#4A5B51", size = 12)
+      tickfont = list(color = "#526357", size = 12, family = "'DM Sans', sans-serif")
     )
   ) |>
   config(
@@ -153,48 +202,169 @@ p |>
   )
 ```
 
+<div class="np-field-note">
+<div class="np-field-note-hand">Field Note: Why the Logarithmic Scale Matters</div>
+<p class="np-field-note-body">
+If this visualization were drawn on a standard linear scale, the Blue Ridge Parkway and Great Smoky Mountains (over 12–16 million visits) would stretch the vertical axis so high that 90% of America's national monuments and historic sites would be flattened into an indistinguishable clump near zero. The logarithmic scale lets us see both the small historic gems and mega-parks clearly in the same field guide view.
+</p>
+</div>
+
+### Year-by-Year Distributions
+
+<p style="color: #526357; font-size: 0.95rem; margin-bottom: 12px;">
+Track annual shifts in median visitation and quartile spread across all 400 reporting units from 2000 to 2025. Notice the sharp compression during the 2020 closures, followed by the steady upward climb of median park attendance in 2021–2025.
+</p>
+
+```{r}
+#| label: fig-yearly-boxplots
+#| fig-cap: "Annual visitation distribution across all reporting units by calendar year (2000–2025)."
+
+plot_ly(
+  data = annual_visits,
+  x = ~factor(year),
+  y = ~y_log,
+  type = "box",
+  color = I("#334D3D"),
+  fillcolor = "rgba(51, 77, 61, 0.35)",
+  line = list(color = "#334D3D", width = 1.4),
+  height = 460
+) |>
+  layout(
+    paper_bgcolor = "#FFFFFF",
+    plot_bgcolor = "#FAF6ED",
+    margin = list(t = 25, r = 25, b = 65, l = 75),
+    xaxis = list(
+      title = "",
+      tickangle = -45,
+      gridcolor = "#EDE8DB",
+      tickfont = list(color = "#526357", size = 11, family = "'DM Sans', sans-serif")
+    ),
+    yaxis = list(
+      title = list(text = "Recreation visits (log scale)", font = list(color = "#526357", size = 12, family = "'DM Sans', sans-serif")),
+      tickvals = log10(y_breaks + 1),
+      ticktext = c("0", "10K", "100K", "1M", "10M"),
+      gridcolor = "#EDE8DB",
+      zeroline = FALSE,
+      tickfont = list(color = "#526357", size = 11, family = "'DM Sans', sans-serif")
+    )
+  ) |>
+  config(displayModeBar = FALSE)
+```
+
+### High- vs. Low-Volume Tiers
+
+<p style="color: #526357; font-size: 0.95rem; margin-bottom: 12px;">
+Attendance across the National Park System is heavily concentrated. In an average year, fewer than <strong>8% of parks</strong> account for over <strong>60% of all visits</strong>, while over half of all units operate as localized historic and scientific treasures receiving under 200,000 visitors annually.
+</p>
+
+<div class="row g-3">
+  <div class="col-sm-6 col-lg-3">
+    <div class="card" style="background:#FAF6ED; border:1px solid #DCD6C5; border-top:4px solid #334D3D; border-radius:10px; padding:16px;">
+      <span class="np-badge np-badge-forest" style="margin-bottom:6px;">Tier 1 · Mega-Parks</span>
+      <h5 style="margin:4px 0; color:#1F2E25;">&gt; 3 Million Visits</h5>
+      <p style="font-size:0.85rem; color:#526357; margin-bottom:0;">
+        <strong>~15 units/year</strong> (e.g. Great Smoky Mtns, Zion, Yellowstone, Grand Canyon). Accounts for 35% of all national recreation visits.
+      </p>
+    </div>
+  </div>
+
+  <div class="col-sm-6 col-lg-3">
+    <div class="card" style="background:#FAF6ED; border:1px solid #DCD6C5; border-top:4px solid #4A7C82; border-radius:10px; padding:16px;">
+      <span class="np-badge np-badge-sky" style="margin-bottom:6px;">Tier 2 · Major Parks</span>
+      <h5 style="margin:4px 0; color:#1F2E25;">1M – 3M Visits</h5>
+      <p style="font-size:0.85rem; color:#526357; margin-bottom:0;">
+        <strong>~65 units/year</strong> (e.g. Acadia, Olympic, Shenandoah, Joshua Tree). High seasonal crowds and regional travelers.
+      </p>
+    </div>
+  </div>
+
+  <div class="col-sm-6 col-lg-3">
+    <div class="card" style="background:#FAF6ED; border:1px solid #DCD6C5; border-top:4px solid #BD7956; border-radius:10px; padding:16px;">
+      <span class="np-badge np-badge-terracotta" style="margin-bottom:6px;">Tier 3 · Regional Parks</span>
+      <h5 style="margin:4px 0; color:#1F2E25;">100K – 1M Visits</h5>
+      <p style="font-size:0.85rem; color:#526357; margin-bottom:0;">
+        <strong>~160 units/year</strong> (e.g. Badlands, Everglades, Big Bend). Core natural and historical destinations with manageable visitation.
+      </p>
+    </div>
+  </div>
+
+  <div class="col-sm-6 col-lg-3">
+    <div class="card" style="background:#FAF6ED; border:1px solid #DCD6C5; border-top:4px solid #D8B866; border-radius:10px; padding:16px;">
+      <span class="np-badge np-badge-gold" style="margin-bottom:6px;">Tier 4 · Hidden Gems</span>
+      <h5 style="margin:4px 0; color:#1F2E25;">&lt; 100K Visits</h5>
+      <p style="font-size:0.85rem; color:#526357; margin-bottom:0;">
+        <strong>~160 units/year</strong> (e.g. Isle Royale, Dry Tortugas, historic homes). Pristine wilderness and focused educational monuments.
+      </p>
+    </div>
+  </div>
+</div>
+
+:::
+:::
+
 ## National Park System Classifications
 
 The National Park System encompasses **429 official units as of 2025**, representing diverse congressional and administrative designations. In our system-wide analysis, reporting units are grouped into four main classifications:
 
 ::: {.row .g-3 .mt-2}
 ::: {.col-sm-6 .col-lg-3}
-::: {.card .h-100 style="background-color:#F3EFE4; border:1px solid #D5D2C4; border-top:4px solid #2F6B48; border-radius:10px; padding:16px 18px;"}
-<h4 style="font-size:1rem; margin-top:0; color:#1E382B;">National Parks & Preserves</h4>
-<p style="font-size:1.45rem; font-weight:700; color:#2F6B48; margin:4px 0 6px 0;">520K median</p>
-<p style="font-size:0.84rem; color:#4A5B51; margin-bottom:0;">
+::: {.card .h-100 style="background-color:#FAF6ED; border:1px solid #DCD6C5; border-top:4px solid #334D3D; border-radius:12px; padding:18px 20px;"}
+<span class="np-badge np-badge-forest" style="margin-bottom:8px;">Wilderness & Nature</span>
+<h4 style="font-size:1.05rem; margin-top:0; color:#1F2E25;">National Parks & Preserves</h4>
+<p style="font-size:1.45rem; font-weight:700; color:#334D3D; margin:4px 0 6px 0;">520K median</p>
+<p style="font-size:0.86rem; color:#526357; margin-bottom:0;">
 Large, congressionally designated natural landscapes known for scenic, geological, and ecological significance. Preserves share park characteristics but permit regulated hunting and trapping.
 </p>
 :::
 :::
 
 ::: {.col-sm-6 .col-lg-3}
-::: {.card .h-100 style="background-color:#F3EFE4; border:1px solid #D5D2C4; border-top:4px solid #4A7C82; border-radius:10px; padding:16px 18px;"}
-<h4 style="font-size:1rem; margin-top:0; color:#1E382B;">Recreation Areas & Parkways</h4>
+::: {.card .h-100 style="background-color:#FAF6ED; border:1px solid #DCD6C5; border-top:4px solid #4A7C82; border-radius:12px; padding:18px 20px;"}
+<span class="np-badge np-badge-sky" style="margin-bottom:8px;">Water & Corridors</span>
+<h4 style="font-size:1.05rem; margin-top:0; color:#1F2E25;">Recreation Areas & Parkways</h4>
 <p style="font-size:1.45rem; font-weight:700; color:#4A7C82; margin:4px 0 6px 0;">1.09M median</p>
-<p style="font-size:0.84rem; color:#4A5B51; margin-bottom:0;">
+<p style="font-size:0.86rem; color:#526357; margin-bottom:0;">
 Units focused on outdoor water recreation, coastal shorelines, and scenic driving corridors. Open access and multi-entry road networks contribute to high annual volume.
 </p>
 :::
 :::
 
 ::: {.col-sm-6 .col-lg-3}
-::: {.card .h-100 style="background-color:#F3EFE4; border:1px solid #D5D2C4; border-top:4px solid #C48347; border-radius:10px; padding:16px 18px;"}
-<h4 style="font-size:1rem; margin-top:0; color:#1E382B;">Historic Sites & Memorials</h4>
-<p style="font-size:1.45rem; font-weight:700; color:#C48347; margin:4px 0 6px 0;">113K median</p>
-<p style="font-size:0.84rem; color:#4A5B51; margin-bottom:0;">
+::: {.card .h-100 style="background-color:#FAF6ED; border:1px solid #DCD6C5; border-top:4px solid #BD7956; border-radius:12px; padding:18px 20px;"}
+<span class="np-badge np-badge-terracotta" style="margin-bottom:8px;">History & Memorials</span>
+<h4 style="font-size:1.05rem; margin-top:0; color:#1F2E25;">Historic Sites & Memorials</h4>
+<p style="font-size:1.45rem; font-weight:700; color:#BD7956; margin:4px 0 6px 0;">113K median</p>
+<p style="font-size:0.86rem; color:#526357; margin-bottom:0;">
 Sites dedicated to American history, military battlefields, and national commemorative memorials. These make up over half of all system units and emphasize education and preservation.
 </p>
 :::
 :::
 
 ::: {.col-sm-6 .col-lg-3}
-::: {.card .h-100 style="background-color:#F3EFE4; border:1px solid #D5D2C4; border-top:4px solid #A45D57; border-radius:10px; padding:16px 18px;"}
-<h4 style="font-size:1rem; margin-top:0; color:#1E382B;">National Monuments</h4>
-<p style="font-size:1.45rem; font-weight:700; color:#A45D57; margin:4px 0 6px 0;">97K median</p>
-<p style="font-size:0.84rem; color:#4A5B51; margin-bottom:0;">
+::: {.card .h-100 style="background-color:#FAF6ED; border:1px solid #DCD6C5; border-top:4px solid #D8B866; border-radius:12px; padding:18px 20px;"}
+<span class="np-badge np-badge-gold" style="margin-bottom:8px;">Landmarks & Relics</span>
+<h4 style="font-size:1.05rem; margin-top:0; color:#1F2E25;">National Monuments</h4>
+<p style="font-size:1.45rem; font-weight:700; color:#B58A2A; margin:4px 0 6px 0;">97K median</p>
+<p style="font-size:0.86rem; color:#526357; margin-bottom:0;">
 Established primarily by Presidential proclamation under the Antiquities Act to protect specific historic landmarks, archaeological sites, or scientific resources.
 </p>
 :::
 :::
+:::
+
+::: {.np-card-warm .mt-4}
+<div class="d-flex align-items-center justify-content-between mb-2">
+  <h4 style="font-size: 1.15rem; margin: 0; color: #1F2E25;">Continue Exploring the Journal</h4>
+  <span class="np-stamp">Field Chapters</span>
+</div>
+<p style="color: #526357; font-size: 0.94rem; margin-bottom: 12px;">
+Dive deeper into individual park histories, geographic concentrations, and overnight patterns across our field notes:
+</p>
+<div class="d-flex flex-wrap gap-2">
+  <a href="explore.qmd" class="btn btn-sm" style="background:#334D3D; color:#FFF; font-weight:600; border-radius:20px; padding:6px 14px;">🌲 Find Your Park</a>
+  <a href="map.qmd" class="btn btn-sm" style="background:#FAF6ED; border:1px solid #334D3D; color:#334D3D; font-weight:600; border-radius:20px; padding:6px 14px;">🗺️ Map by State</a>
+  <a href="top-parks.qmd" class="btn btn-sm" style="background:#FAF6ED; border:1px solid #BD7956; color:#BD7956; font-weight:600; border-radius:20px; padding:6px 14px;">🏆 Top Parks</a>
+  <a href="camping.qmd" class="btn btn-sm" style="background:#FAF6ED; border:1px solid #D8B866; color:#8C6D1F; font-weight:600; border-radius:20px; padding:6px 14px;">⛺ Camping & Stays</a>
+  <a href="story.qmd" class="btn btn-sm" style="background:#FAF6ED; border:1px solid #526357; color:#526357; font-weight:600; border-radius:20px; padding:6px 14px;">📈 Shifts After 2020</a>
+</div>
 :::

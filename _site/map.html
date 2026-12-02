@@ -113,6 +113,10 @@ ul.task-list li input[type="checkbox"] {
 <span class="menu-text">Top Parks</span></a>
   </li>  
   <li class="nav-item">
+    <a class="nav-link" href="./camping.html"> 
+<span class="menu-text">Camping</span></a>
+  </li>  
+  <li class="nav-item">
     <a class="nav-link" href="./story.html"> 
 <span class="menu-text">Shifts After 2020</span></a>
   </li>  
@@ -155,7 +159,15 @@ ul.task-list li input[type="checkbox"] {
 </header>
 
 
-<p>Choose a month and year to see where visits were recorded across the country. The selectors combine all matching NPS exports. Hover over a state for its total visits, reporting units, region, and most-visited park.</p>
+<div class="np-page-header">
+<span class="np-page-tag">Field Report No.&nbsp;03 · Geographic Footprint</span>
+<h2 style="font-size: 1.65rem; margin-top: 6px; margin-bottom: 8px; color: #1F2E25;" class="anchored">
+Monthly Attendance Across the 50 States
+</h2>
+<p style="margin-bottom: 0; color: #526357; max-width: 840px; font-size: 1.02rem;">
+Choose a month and year to see where visits were recorded across the country. Hover over any state for its monthly total, reporting units, regional classification, and leading park destination.
+</p>
+</div>
 <div class="cell page-columns page-full">
 <div class="cell-output-display column-page-inset no-overflow-x">
 
@@ -181,25 +193,25 @@ ul.task-list li input[type="checkbox"] {
 </div>
 
 <div class="row g-3 my-3">
-  <div class="col-sm-6 col-xl-3"><div class="h-100" style="background:#F3EFE4;border:1px solid #D5D2C4;border-top:4px solid #2F6B48;border-radius:10px;padding:14px 16px;">
-    <div style="font-size:0.78rem;text-transform:uppercase;letter-spacing:0.05em;font-weight:700;color:#4A5B51;">Busiest State</div>
-    <div id="map-busiest-state" style="font-size:1.35rem;font-weight:700;color:#1E382B;margin:2px 0;"></div>
-    <div id="map-busiest-detail" style="font-size:0.83rem;color:#4A5B51;"></div>
+  <div class="col-sm-6 col-xl-3"><div class="h-100" style="background:#FFFFFF;border:1px solid #DCD6C5;border-top:4px solid #334D3D;border-radius:10px;padding:16px 18px;box-shadow:0 2px 8px rgba(31,46,37,0.04);">
+    <div style="font-size:0.78rem;text-transform:uppercase;letter-spacing:0.05em;font-weight:700;color:#526357;">Busiest State</div>
+    <div id="map-busiest-state" style="font-size:1.35rem;font-weight:700;color:#1F2E25;margin:2px 0;"></div>
+    <div id="map-busiest-detail" style="font-size:0.83rem;color:#526357;"></div>
   </div></div>
-  <div class="col-sm-6 col-xl-3"><div class="h-100" style="background:#F3EFE4;border:1px solid #D5D2C4;border-top:4px solid #4A7C82;border-radius:10px;padding:14px 16px;">
-    <div style="font-size:0.78rem;text-transform:uppercase;letter-spacing:0.05em;font-weight:700;color:#4A5B51;">Visits Shown</div>
-    <div id="map-total-visits" style="font-size:1.35rem;font-weight:700;color:#1E382B;margin:2px 0;"></div>
-    <div style="font-size:0.83rem;color:#4A5B51;">Across states with reported data</div>
+  <div class="col-sm-6 col-xl-3"><div class="h-100" style="background:#FFFFFF;border:1px solid #DCD6C5;border-top:4px solid #4A7C82;border-radius:10px;padding:16px 18px;box-shadow:0 2px 8px rgba(31,46,37,0.04);">
+    <div style="font-size:0.78rem;text-transform:uppercase;letter-spacing:0.05em;font-weight:700;color:#526357;">Visits Shown</div>
+    <div id="map-total-visits" style="font-size:1.35rem;font-weight:700;color:#1F2E25;margin:2px 0;"></div>
+    <div style="font-size:0.83rem;color:#526357;">Across states with reported data</div>
   </div></div>
-  <div class="col-sm-6 col-xl-3"><div class="h-100" style="background:#F3EFE4;border:1px solid #D5D2C4;border-top:4px solid #C48347;border-radius:10px;padding:14px 16px;">
-    <div style="font-size:0.78rem;text-transform:uppercase;letter-spacing:0.05em;font-weight:700;color:#4A5B51;">Reporting Units</div>
-    <div id="map-unit-count" style="font-size:1.35rem;font-weight:700;color:#1E382B;margin:2px 0;"></div>
-    <div style="font-size:0.83rem;color:#4A5B51;">Park units reporting visits</div>
+  <div class="col-sm-6 col-xl-3"><div class="h-100" style="background:#FFFFFF;border:1px solid #DCD6C5;border-top:4px solid #BD7956;border-radius:10px;padding:16px 18px;box-shadow:0 2px 8px rgba(31,46,37,0.04);">
+    <div style="font-size:0.78rem;text-transform:uppercase;letter-spacing:0.05em;font-weight:700;color:#526357;">Reporting Units</div>
+    <div id="map-unit-count" style="font-size:1.35rem;font-weight:700;color:#1F2E25;margin:2px 0;"></div>
+    <div style="font-size:0.83rem;color:#526357;">Park units reporting visits</div>
   </div></div>
-  <div class="col-sm-6 col-xl-3"><div class="h-100" style="background:#F3EFE4;border:1px solid #D5D2C4;border-top:4px solid #A45D57;border-radius:10px;padding:14px 16px;">
-    <div style="font-size:0.78rem;text-transform:uppercase;letter-spacing:0.05em;font-weight:700;color:#4A5B51;">Top Park in Busiest State</div>
-    <div id="map-top-park" style="font-size:1.02rem;font-weight:700;color:#1E382B;margin:4px 0 2px;line-height:1.25;overflow-wrap:anywhere;"></div>
-    <div id="map-top-park-detail" style="font-size:0.83rem;color:#4A5B51;"></div>
+  <div class="col-sm-6 col-xl-3"><div class="h-100" style="background:#FFFFFF;border:1px solid #DCD6C5;border-top:4px solid #D8B866;border-radius:10px;padding:16px 18px;box-shadow:0 2px 8px rgba(31,46,37,0.04);">
+    <div style="font-size:0.78rem;text-transform:uppercase;letter-spacing:0.05em;font-weight:700;color:#526357;">Top Park in Busiest State</div>
+    <div id="map-top-park" style="font-size:1.02rem;font-weight:700;color:#1F2E25;margin:4px 0 2px;line-height:1.25;overflow-wrap:anywhere;"></div>
+    <div id="map-top-park-detail" style="font-size:0.83rem;color:#526357;"></div>
   </div></div>
 </div>
 

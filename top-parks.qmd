@@ -8,6 +8,14 @@ execute:
 toc: false
 ---
 
+::: {.np-page-header}
+<span class="np-page-tag">Field Report No. 05 · Leaderboards</span>
+<h2 style="font-size: 1.65rem; margin-top: 6px; margin-bottom: 8px; color: #1F2E25;">The Top 10 Busiest Parks Through Time</h2>
+<p style="margin-bottom: 0; color: #526357; max-width: 840px; font-size: 1.02rem;">
+Move the year slider to compare the <strong>10 reporting units with the highest attendance</strong> in each year from 2000 to 2025. Notice how open-access scenic corridors like the Blue Ridge Parkway and Golden Gate National Recreation Area consistently rank near the top alongside flagship wilderness parks.
+</p>
+:::
+
 ```{r}
 #| label: setup-top-parks
 library(tidyverse)
@@ -34,9 +42,18 @@ top_by_year <- annual_visits |>
   arrange(year, rank)
 ```
 
-## Compare the Annual Top 10
+::: {.np-card}
+<div class="np-card-header">
+  <div>
+    <span class="np-badge np-badge-forest">Animated Leaderboard</span>
+    <h3 style="font-size: 1.35rem; margin: 6px 0 0 0;">Compare the Annual Top 10 (2000–2025)</h3>
+  </div>
+  <span class="np-stamp">Interactive Race</span>
+</div>
 
-Move the year slider to compare the **10 reporting units with the most visits** in each year. Hover over a bar for its count. Rankings use annual totals, not visits per day or park size.
+<p style="color: #526357; font-size: 0.96rem; margin-bottom: 14px;">
+Press play or drag the year slider below the chart to watch rankings shift across 26 years. Hover over any bar to view the exact annual visit count and ranking.
+</p>
 
 ```{r}
 #| label: fig-top-parks
@@ -60,22 +77,23 @@ plot_ly(
   text = ~paste0(" ", park),
   textposition = "outside",
   cliponaxis = FALSE,
-  textfont = list(color = "#1E382B", size = 12, family = "system-ui, sans-serif"),
+  textfont = list(color = "#1F2E25", size = 12, family = "'DM Sans', sans-serif"),
   marker = list(
-    color = "#2F6B48",
-    line = list(color = "#1E382B", width = 1)
+    color = "#334D3D",
+    line = list(color = "#FAF6ED", width = 1)
   )
 ) |>
   layout(
-    paper_bgcolor = "#FAF7F0",
-    plot_bgcolor = "#FAF7F0",
+    paper_bgcolor = "#FFFFFF",
+    plot_bgcolor = "#FAF6ED",
     margin = list(l = 55, r = 190, t = 20, b = 55),
     xaxis = list(
-      title = "Annual recreation visits",
+      title = list(text = "Annual recreation visits", font = list(color = "#526357", size = 12, family = "'DM Sans', sans-serif")),
       tickformat = "~s",
-      gridcolor = "#E6E1D2",
+      gridcolor = "#EDE8DB",
       zeroline = FALSE,
-      range = c(0, 23500000)
+      range = c(0, 23500000),
+      tickfont = list(color = "#526357", size = 11, family = "'DM Sans', sans-serif")
     ),
     yaxis = list(
       title = "",
@@ -84,7 +102,8 @@ plot_ly(
       tickmode = "array",
       tickvals = 1:10,
       ticktext = paste0("#", 1:10),
-      fixedrange = TRUE
+      fixedrange = TRUE,
+      tickfont = list(color = "#1F2E25", size = 12, family = "'DM Sans', sans-serif")
     )
   ) |>
   animation_opts(
@@ -94,7 +113,33 @@ plot_ly(
     redraw = FALSE
   ) |>
   animation_slider(
-    currentvalue = list(prefix = "Year: ", font = list(color = "#1E382B"))
+    currentvalue = list(prefix = "Year: ", font = list(color = "#1F2E25", family = "'DM Sans', sans-serif"))
   ) |>
   config(displayModeBar = FALSE)
 ```
+
+::: {.np-field-note}
+<div class="np-field-note-hand">Field Note: Why Parkways Dominate the Top Ranks</div>
+<p class="np-field-note-body">
+The Blue Ridge Parkway in North Carolina and Virginia regularly tops 15 million visits per year. Unlike self-contained parks like Yellowstone or Grand Canyon with guarded entrance gates, the Parkway features hundreds of open access intersections connecting mountain towns, welcoming both long-distance road trippers and daily regional commuters.
+</p>
+:::
+:::
+
+::: {.np-card-warm .mt-4}
+<div class="d-flex align-items-center justify-content-between mb-2">
+  <h4 style="font-size: 1.15rem; margin: 0; color: #1F2E25;">Continue Exploring the Journal</h4>
+  <span class="np-stamp">Field Chapters</span>
+</div>
+<p style="color: #526357; font-size: 0.94rem; margin-bottom: 12px;">
+Explore other chapters in the journal:
+</p>
+<div class="d-flex flex-wrap gap-2">
+  <a href="index.qmd" class="btn btn-sm" style="background:#FAF6ED; border:1px solid #334D3D; color:#334D3D; font-weight:600; border-radius:20px; padding:6px 14px;">🏕️ The Big Picture</a>
+  <a href="explore.qmd" class="btn btn-sm" style="background:#334D3D; color:#FFF; font-weight:600; border-radius:20px; padding:6px 14px;">🌲 Find Your Park</a>
+  <a href="map.qmd" class="btn btn-sm" style="background:#FAF6ED; border:1px solid #334D3D; color:#334D3D; font-weight:600; border-radius:20px; padding:6px 14px;">🗺️ Map by State</a>
+  <a href="camping.qmd" class="btn btn-sm" style="background:#FAF6ED; border:1px solid #D8B866; color:#8C6D1F; font-weight:600; border-radius:20px; padding:6px 14px;">⛺ Camping & Stays</a>
+  <a href="story.qmd" class="btn btn-sm" style="background:#FAF6ED; border:1px solid #526357; color:#526357; font-weight:600; border-radius:20px; padding:6px 14px;">📈 Shifts After 2020</a>
+  <a href="about.qmd" class="btn btn-sm" style="background:#FAF6ED; border:1px solid #849477; color:#334D3D; font-weight:600; border-radius:20px; padding:6px 14px;">📖 About & Data Notes</a>
+</div>
+:::

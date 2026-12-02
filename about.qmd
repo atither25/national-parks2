@@ -1,37 +1,74 @@
 ---
-title: "About"
-subtitle: "Data sources, scope, and notes on National Park Service visitation numbers"
+title: "About the Field Journal"
+subtitle: "Research questions, methodological framework, data sources, and notes on National Park Service numbers"
+toc: false
 ---
 
-::: {.card style="background-color:#F3EFE4; border:1px solid #D5D2C4; border-radius:12px; padding:20px 24px; margin-bottom:20px;"}
-### Project Overview
-
-This project tracks attendance and popularity patterns across U.S. National Park Service (NPS) units from 2000 to 2025. It looks at how visitation changes over time, which parks draw the largest crowds, how attendance shifts month-to-month, and how visits recovered following the 2020 pandemic.
+::: {.np-page-header}
+<span class="np-page-tag">Field Notes · Methodological Preface</span>
+<h2 style="font-size: 1.65rem; margin-top: 6px; margin-bottom: 8px; color: #1F2E25;">Behind the Trailhead: Research Framework</h2>
+<p style="margin-bottom: 0; color: #526357; max-width: 840px; font-size: 1.02rem;">
+This field journal investigates 26 years of attendance, overnight camping, and seasonal dynamics across America's National Park System to better understand how the public interacts with preserved lands.
+</p>
 :::
 
-::: {.card style="background-color:#F3EFE4; border:1px solid #D5D2C4; border-radius:12px; padding:20px 24px; margin-bottom:20px;"}
-### Data & Scope
-
-- **System-Wide Scope:** As of 2025, the National Park System includes **429 official units**. Our historical dataset covers the 400 units that report public recreation visits between 2000 and 2025, totaling 9,612 park-year observations.
-- **Specialized 87-Park Database:** Because the 429 units range from tiny single-building historic sites to multi-million-acre wilderness areas, we made a methodological decision to create a specialized database of **87 focused units**. This cohort includes all 63 congressionally designated National Parks and Preserves, plus 24 high-profile exceptions (such as the Blue Ridge Parkway, Cape Cod National Seashore, and the Lincoln Memorial) that represent America's most visited and recognizable public lands.
-- **Monthly Data:** Monthly recreation visit reports from the NPS stats portal used for state and seasonal comparisons.
-- **Sources:** [NPS IRMA Portal](https://irma.nps.gov/Stats/) and the [NPS Visitor Use Statistics Dashboard](https://www.nps.gov/subjects/socialscience/visitor-use-statistics-dashboard.htm).
+::: {.np-field-note}
+<div class="np-field-note-hand">The Central Research Question</div>
+<p class="np-field-note-body" style="font-size: 1.12rem; font-weight: 600; color: #1F2E25;">
+"What factors influence visitation trends across U.S. National Parks?"
+</p>
+<p class="np-field-note-body" style="margin-top: 6px;">
+From seasonal weather shifts and geographic proximity to infrastructure, designations, and sudden shocks like the 2020 pandemic, this project explores the drivers that concentrate millions of visitors into specific public lands.
+</p>
 :::
 
-::: {.card style="background-color:#F3EFE4; border:1px solid #D5D2C4; border-radius:12px; padding:20px 24px; margin-bottom:20px;"}
-### Notes on the Numbers
-
-1. **Visits vs. People:** NPS counts *recreation visits* (entries onto park land), not individual unique visitors. Entering a park three days in a row counts as three visits.
-2. **Counting Methods:** Units use different estimation methods (road counters, permits, gate tallies) that can be revised over time.
-3. **Parkways:** Roadways like the Blue Ridge Parkway record high numbers partly because they serve both recreational travelers and everyday local traffic.
+::: {.row .g-4 .my-2}
+::: {.col-md-6}
+::: {.np-card .h-100}
+<div class="np-card-header">
+  <span class="np-badge np-badge-forest">Data Sources</span>
+  <span class="np-stamp">NPS IRMA</span>
+</div>
+<h4 style="font-size: 1.15rem; color: #1F2E25; margin-top: 0;">Public Land Records</h4>
+<ul style="color: #526357; font-size: 0.94rem; padding-left: 20px; margin-bottom: 0;">
+  <li><strong>System-Wide Annual Records:</strong> 9,612 park-year observations from 2000 to 2025 covering 400 reporting units.</li>
+  <li><strong>Curated 87-Park Cohort:</strong> All 63 designated National Parks and Preserves, plus 24 high-profile exceptions (like Blue Ridge Parkway and Cape Cod) representing America's premier outdoor public lands.</li>
+  <li><strong>Monthly Visitation & Camping:</strong> Detailed monthly records capturing day visits, tent campers, RV stays, and backcountry permits.</li>
+  <li><strong>Sources:</strong> Official reports retrieved from the <a href="https://irma.nps.gov/Stats/" target="_blank">NPS IRMA Portal</a> and the <a href="https://www.nps.gov/subjects/socialscience/visitor-use-statistics-dashboard.htm" target="_blank">NPS Visitor Use Statistics Dashboard</a>.</li>
+</ul>
+:::
 :::
 
-::: {.card style="background-color:#F3EFE4; border:1px solid #D5D2C4; border-radius:12px; padding:20px 24px;"}
-### About the Author
+::: {.col-md-6}
+::: {.np-card .h-100}
+<div class="np-card-header">
+  <span class="np-badge np-badge-terracotta">Interpreting the Data</span>
+  <span class="np-stamp">Field Guidelines</span>
+</div>
+<h4 style="font-size: 1.15rem; color: #1F2E25; margin-top: 0;">Notes on Visitor Metrics</h4>
+<ul style="color: #526357; font-size: 0.94rem; padding-left: 20px; margin-bottom: 0;">
+  <li><strong>Visits vs. Unique Visitors:</strong> NPS measures <em>recreation visits</em> (entries onto park land). A person entering Yellowstone on three consecutive mornings registers as three separate visits.</li>
+  <li><strong>Counting Methods:</strong> Traffic induction loops, fee gate receipts, trail counters, and backcountry permits are used based on terrain.</li>
+  <li><strong>Scenic Corridors:</strong> Parkway units (such as the Blue Ridge Parkway) serve regional commuter traffic alongside leisure travel, naturally yielding higher totals.</li>
+</ul>
+:::
+:::
+:::
 
-Created by **Alexa Titherington** as a data science project at [New College of Florida](https://www.ncf.edu).
-
-- **Contact:** [a.titherington30@ncf.edu](mailto:a.titherington30@ncf.edu)
-- **GitHub:** [github.com/alexajt](https://github.com/alexajt)
-- **Repository:** [github.com/alexajt/national-parks](https://github.com/alexajt/national-parks)
+::: {.np-card-warm .mt-4}
+<div class="d-flex align-items-center justify-content-between mb-3">
+  <div>
+    <span class="np-badge np-badge-forest">Project Author</span>
+    <h3 style="font-size: 1.35rem; margin: 6px 0 0 0; color: #1F2E25;">Alexa Titherington</h3>
+  </div>
+  <span class="np-stamp">New College of Florida</span>
+</div>
+<p style="color: #526357; font-size: 0.96rem; margin-bottom: 16px;">
+Created as a data science research project at <strong>New College of Florida</strong>, exploring Bayesian data science, reproducible research pipelines with Quarto, and interactive exploratory data analysis.
+</p>
+<div class="d-flex flex-wrap gap-2">
+  <a href="mailto:a.titherington30@ncf.edu" class="btn btn-sm" style="background:#334D3D; color:#FFF; font-weight:600; border-radius:20px; padding:6px 14px;">✉️ Contact</a>
+  <a href="https://github.com/alexajt" class="btn btn-sm" style="background:#FAF6ED; border:1px solid #334D3D; color:#334D3D; font-weight:600; border-radius:20px; padding:6px 14px;">🐙 GitHub Profile</a>
+  <a href="https://github.com/alexajt/national-parks" class="btn btn-sm" style="background:#FAF6ED; border:1px solid #BD7956; color:#BD7956; font-weight:600; border-radius:20px; padding:6px 14px;">📁 Source Code Repository</a>
+</div>
 :::
