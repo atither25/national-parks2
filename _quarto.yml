@@ -6,7 +6,7 @@ project:
     - map.qmd
     - top-parks.qmd
     - camping.qmd
-    - weather.qmd
+    # - weather.qmd
     - story.qmd
     - about.qmd
 
@@ -25,8 +25,8 @@ website:
         text: Top Parks
       - href: camping.qmd
         text: Camping
-      - href: weather.qmd
-        text: Weather & Seasons
+      # - href: weather.qmd
+      #   text: Weather & Seasons
       - href: story.qmd
         text: Shifts After 2020
       - href: about.qmd

@@ -43,6 +43,7 @@ top_by_year <- annual_visits |>
 ```
 
 ::: {.np-card}
+```{=html}
 <div class="np-card-header">
   <div>
     <span class="np-badge np-badge-forest">Animated Leaderboard</span>
@@ -50,6 +51,7 @@ top_by_year <- annual_visits |>
   </div>
   <span class="np-stamp">Interactive Race</span>
 </div>
+```
 
 <p style="color: #526357; font-size: 0.96rem; margin-bottom: 14px;">
 Press play or drag the year slider below the chart to watch rankings shift across 26 years. Hover over any bar to view the exact annual visit count and ranking.
@@ -57,7 +59,6 @@ Press play or drag the year slider below the chart to watch rankings shift acros
 
 ```{r}
 #| label: fig-top-parks
-#| fig-cap: "The 10 National Park Service units with the highest reported recreation visitation in each year, 2000–2025."
 #| column: page-inset
 
 plot_ly(
@@ -119,7 +120,7 @@ plot_ly(
 ```
 
 ::: {.np-field-note}
-<div class="np-field-note-hand">Field Note: Why Parkways Dominate the Top Ranks</div>
+<div class="np-field-note-hand">Note: Why Parkways Dominate the Top Ranks</div>
 <p class="np-field-note-body">
 The Blue Ridge Parkway in North Carolina and Virginia regularly tops 15 million visits per year. Unlike self-contained parks like Yellowstone or Grand Canyon with guarded entrance gates, the Parkway features hundreds of open access intersections connecting mountain towns, welcoming both long-distance road trippers and daily regional commuters.
 </p>
@@ -138,7 +139,6 @@ Explore other chapters in the journal:
   <a href="index.qmd" class="btn btn-sm" style="background:#FAF6ED; border:1px solid #334D3D; color:#334D3D; font-weight:600; border-radius:20px; padding:6px 14px;">🏕️ The Big Picture</a>
   <a href="explore.qmd" class="btn btn-sm" style="background:#FAF6ED; border:1px solid #334D3D; color:#334D3D; font-weight:600; border-radius:20px; padding:6px 14px;">🌲 Find Your Park</a>
   <a href="map.qmd" class="btn btn-sm" style="background:#FAF6ED; border:1px solid #334D3D; color:#334D3D; font-weight:600; border-radius:20px; padding:6px 14px;">🗺️ Map by State</a>
-  <a href="weather.qmd" class="btn btn-sm" style="background:#FAF6ED; border:1px solid #4A7C82; color:#4A7C82; font-weight:600; border-radius:20px; padding:6px 14px;">🌤️ Weather & Seasons</a>
   <a href="camping.qmd" class="btn btn-sm" style="background:#FAF6ED; border:1px solid #D8B866; color:#8C6D1F; font-weight:600; border-radius:20px; padding:6px 14px;">⛺ Camping & Stays</a>
   <a href="story.qmd" class="btn btn-sm" style="background:#FAF6ED; border:1px solid #526357; color:#526357; font-weight:600; border-radius:20px; padding:6px 14px;">📈 Shifts After 2020</a>
   <a href="about.qmd" class="btn btn-sm" style="background:#FAF6ED; border:1px solid #849477; color:#334D3D; font-weight:600; border-radius:20px; padding:6px 14px;">📖 About & Data Notes</a>

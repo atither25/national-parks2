@@ -135,6 +135,7 @@ zone_json <- toJSON(zone_summary, auto_unbox = TRUE)
 :::
 
 ::: {.np-card}
+```{=html}
 <div class="np-card-header">
   <div>
     <span class="np-badge np-badge-forest">Interactive Climate Explorer</span>
@@ -142,6 +143,7 @@ zone_json <- toJSON(zone_summary, auto_unbox = TRUE)
   </div>
   <span class="np-stamp">87 Units · NOAA Normals</span>
 </div>
+```
 
 <p style="color: #526357; font-size: 0.96rem; margin-bottom: 14px;">
 Select any national park and weather variable to analyze how temperature and precipitation drive monthly attendance. Use the comparison control to overlay two distinct parks (e.g. Glacier NP vs. Death Valley NP) and observe polar opposite seasonal dynamics.
@@ -290,7 +292,7 @@ weather_ui <- HTML(paste0(
 
 <!-- Dynamic Journal Field Note -->
 <div class="np-field-note mt-3">
-  <div class="np-field-note-hand">Field Note: Verified Seasonal Findings</div>
+  <div class="np-field-note-hand">Note: Verified Seasonal Findings</div>
   <p id="wx-dynamic-note" class="np-field-note-body mb-0">
     Select a park above to view verified climate-visitation insights.
   </p>

@@ -344,8 +344,8 @@ a:hover {
 
 .np-explore-split {
   display: grid;
-  grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
-  gap: 22px;
+  grid-template-columns: minmax(0, 2.2fr) minmax(260px, 1fr);
+  gap: 24px;
   align-items: center;
   background-color: var(--np-warm-cream);
   border: 1px solid var(--np-border);
@@ -354,7 +354,7 @@ a:hover {
   box-shadow: 0 6px 20px rgba(30, 56, 43, 0.05);
 }
 
-@media (max-width: 768px) {
+@media (max-width: 992px) {
   .np-explore-split {
     grid-template-columns: 1fr;
   }
@@ -398,4 +398,11 @@ a:hover {
 #state-ranking-table td:last-child {
   min-width: 190px;
   overflow-wrap: anywhere;
+}
+
+/* Hide uncaptioned Quarto figure captions */
+.quarto-uncaptioned, figcaption:empty {
+  display: none !important;
+  margin: 0 !important;
+  padding: 0 !important;
 }

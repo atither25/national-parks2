@@ -18,7 +18,6 @@ alongside parks with millions of visits.
 
 ```{r}
 #| label: fig-park-visitation-dots
-#| fig-cap: "Annual recreation visits for every park-year; red marks the most-visited park in each year."
 #| fig-width: 10
 #| fig-height: 7
 

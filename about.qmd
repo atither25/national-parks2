@@ -5,7 +5,7 @@ toc: false
 ---
 
 ::: {.np-page-header}
-<span class="np-page-tag">Field Notes · Methodological Preface</span>
+<span class="np-page-tag">Notes · Methodological Preface</span>
 <h2 style="font-size: 1.65rem; margin-top: 6px; margin-bottom: 8px; color: #1F2E25;">Behind the Trailhead: Research Framework</h2>
 <p style="margin-bottom: 0; color: #526357; max-width: 840px; font-size: 1.02rem;">
 This field journal investigates 26 years of attendance, overnight camping, and seasonal dynamics across America's National Park System to better understand how the public interacts with preserved lands.
@@ -55,7 +55,8 @@ From seasonal weather shifts and geographic proximity to infrastructure, designa
 :::
 :::
 
-::: {.np-card-warm .mt-4}
+```{=html}
+<div class="np-card-warm mt-4">
 <div class="d-flex align-items-center justify-content-between mb-3">
   <div>
     <span class="np-badge np-badge-forest">Project Author</span>
@@ -71,4 +72,5 @@ Created as a data science research project at <strong>New College of Florida</st
   <a href="https://github.com/alexajt" class="btn btn-sm" style="background:#FAF6ED; border:1px solid #334D3D; color:#334D3D; font-weight:600; border-radius:20px; padding:6px 14px;">🐙 GitHub Profile</a>
   <a href="https://github.com/alexajt/national-parks" class="btn btn-sm" style="background:#FAF6ED; border:1px solid #BD7956; color:#BD7956; font-weight:600; border-radius:20px; padding:6px 14px;">📁 Source Code Repository</a>
 </div>
-:::
+</div>
+```

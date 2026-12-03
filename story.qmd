@@ -116,7 +116,6 @@ The 2020 pandemic triggered sharp, uneven disruptions across the National Park S
 
 ```{r}
 #| label: fig-balanced-divergence
-#| fig-cap: "Annual recreation visits across 372 continuously reporting NPS units, summed by category and indexed so each category's 2019 total equals 100."
 #| fig-width: 9.5
 #| fig-height: 5.6
 #| fig-dpi: 300
@@ -193,7 +192,6 @@ ggplot(balanced_index, aes(x = year, y = index_2019, color = park_type)) +
 
 ```{r}
 #| label: fig-rising-falling
-#| fig-cap: "Top 10 absolute increases and decreases in annual recreation visits between 2019 and 2025 among units reporting in both years."
 #| fig-width: 11
 #| fig-height: 8.2
 

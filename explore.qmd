@@ -237,7 +237,7 @@ ui <- HTML(paste0(
 <div class="np-explore-split">
   <div>
     <figure style="margin:0;">
-      <svg id="park-art-svg" viewBox="0 0 640 480" width="100%" style="display:block;border-radius:10px;box-shadow:0 6px 20px rgba(30,56,43,0.16);" role="img" aria-labelledby="art-svg-title art-svg-desc">
+      <svg id="park-art-svg" viewBox="0 0 640 400" width="100%" style="display:block;border-radius:10px;box-shadow:0 6px 20px rgba(30,56,43,0.16);" role="img" aria-labelledby="art-svg-title art-svg-desc">
         <title id="art-svg-title">National Park WPA Travel Poster</title>
         <desc id="art-svg-desc">Vintage screenprint WPA travel poster for the selected park.</desc>
       </svg>
@@ -247,17 +247,10 @@ ui <- HTML(paste0(
   <div>
     <h3 id="info-park-title" style="margin:0 0 8px 0;font-size:1.45rem;color:#1E382B;"></h3>
 
-    <div class="d-flex flex-wrap gap-2 mb-2">
+    <div class="d-flex flex-wrap gap-2 mb-3">
       <span id="park-art-category-badge" style="display:inline-block;font-size:0.77rem;font-weight:600;padding:3px 10px;border-radius:999px;background:#E2EAE3;color:#1E382B;border:1px solid #BFCFC2;"></span>
       <span id="park-location-badge" style="display:inline-block;font-size:0.77rem;font-weight:600;padding:3px 10px;border-radius:999px;background:#F3EFE4;color:#5A4320;border:1px solid #D8C9A8;"></span>
     </div>
-
-    <div id="park-landmark-card" style="margin-bottom:12px;padding:8px 12px;background:#FAF7F0;border:1px solid #D8C9A8;border-left:4px solid #BD7956;border-radius:6px;font-size:0.86rem;color:#33251A;">
-      <span style="display:block;font-size:0.70rem;text-transform:uppercase;letter-spacing:0.07em;font-weight:700;color:#944D32;">Field Guide Landmark Motif</span>
-      <span id="park-landmark-text" style="font-weight:600;color:#1E382B;"></span>
-    </div>
-
-    <div id="park-badges-container" class="d-flex flex-wrap gap-1 mb-3"></div>
 
     <div style="background:#FAF7F0;border:1px solid #DFDBD0;border-radius:10px;padding:12px 16px;">
       <table class="table table-sm mb-0" style="font-size:0.9rem;--bs-table-bg:transparent;color:#223028;">
@@ -832,39 +825,89 @@ const fmt = new Intl.NumberFormat("en-US");
 
       case "badlands_bison":
         return `
-          <!-- Striped Badlands Formations & Plains Bison -->
-          <polygon points="60,280 140,166 220,280" fill="${C.terraRust}" fill-opacity="0.7"/>
-          <polygon points="380,280 480,148 580,280" fill="${C.terraRust}" fill-opacity="0.7"/>
-          <!-- Horizontal clay strata bands on buttes -->
-          <rect x="20" y="240" width="600" height="14" fill="${C.ochreMid}"/>
-          <rect x="20" y="254" width="600" height="12" fill="${C.terracotta}"/>
-          <rect x="20" y="266" width="600" height="10" fill="${C.sandWarm}"/>
-          <rect x="20" y="276" width="600" height="14" fill="${C.terraDark}"/>
-          <!-- Prairie grass plateau -->
-          <rect x="20" y="290" width="600" height="90" fill="${C.ochreSun}"/>
-          <rect x="20" y="324" width="600" height="56" fill="${C.pineDark}"/>
-          <!-- American Bison (Buffalo) Silhouette -->
-          <g fill="#18100C" transform="translate(230, 260) scale(0.9)">
-            <!-- Head & Horn -->
-            <ellipse cx="60" cy="50" rx="16" ry="14"/>
-            <path d="M64,40 Q70,30 66,24" stroke="#18100C" stroke-width="4" stroke-linecap="round" fill="none"/>
-            <path d="M50,42 Q46,32 50,26" stroke="#18100C" stroke-width="3" stroke-linecap="round" fill="none"/>
-            <circle cx="66" cy="48" r="2" fill="${C.cream}"/>
-            <!-- Big hump & shoulders -->
-            <ellipse cx="90" cy="44" rx="28" ry="24"/>
-            <!-- Body & hindquarters -->
-            <ellipse cx="120" cy="52" rx="24" ry="18"/>
-            <!-- Sturdy legs -->
-            <rect x="74" y="62" width="8" height="26"/>
-            <rect x="88" y="62" width="8" height="26"/>
-            <rect x="122" y="62" width="7" height="24"/>
-            <rect x="134" y="62" width="7" height="24"/>
-            <!-- Tail -->
-            <line x1="144" y1="50" x2="150" y2="66" stroke="#18100C" stroke-width="3"/>
+          <!-- Distant Badlands Wall - Serrated Jagged Ridge Silhouette -->
+          <polygon points="20,240 50,195 75,225 105,175 125,215 155,160 185,220 215,180 250,230 280,170 310,210 340,155 375,225 410,165 445,215 480,150 515,220 550,175 585,225 620,185 620,380 20,380" fill="#9C533D" fill-opacity="0.45"/>
+          <polygon points="20,255 65,190 100,235 140,170 180,240 220,185 270,245 320,165 370,235 420,175 470,240 520,160 570,230 620,180 620,380 20,380" fill="#A8583B" fill-opacity="0.65"/>
+
+          <!-- Iconic Flat-Topped Sod Buttes & Knife-Edge Pinnacles (Midground) -->
+          <!-- Left Butte Complex -->
+          <polygon points="20,285 45,210 95,210 120,285" fill="#C4734F"/>
+          <polygon points="45,210 95,210 85,285 45,285" fill="#E29670"/>
+          <!-- Left Butte Strata Bands -->
+          <polygon points="28,260 49,228 91,228 112,260 108,266 90,234 50,234 30,266" fill="#F4E3B5"/>
+          <polygon points="25,270 48,242 92,242 115,270 112,276 91,248 49,248 27,276" fill="#78351F"/>
+          <polygon points="22,280 47,256 93,256 118,280 116,285 94,262 46,262 24,285" fill="#D89E44"/>
+
+          <!-- Center Majestic Jagged Spire Formations -->
+          <!-- Center Spire 1 -->
+          <polygon points="150,290 185,145 205,290" fill="#78351F"/>
+          <polygon points="185,145 205,290 220,290 185,145" fill="#E29670"/>
+          <!-- Center Spire 2 (Fluted Pinnacle) -->
+          <polygon points="230,295 265,130 285,295" fill="#96452B"/>
+          <polygon points="265,130 285,295 305,295 265,130" fill="#F4D3A1"/>
+          <!-- Center Spire 3 (Tiered Castle Butte) -->
+          <polygon points="310,295 340,165 385,165 415,295" fill="#8C3E26"/>
+          <polygon points="340,165 385,165 375,295 340,295" fill="#DE8B63"/>
+
+          <!-- Contoured Strata on Center Spire Formations -->
+          <path d="M165,225 L185,215 L215,225 L213,232 L185,222 L167,232 Z" fill="#F4E3B5"/>
+          <path d="M158,255 L185,245 L218,255 L216,263 L185,253 L160,263 Z" fill="#D89E44"/>
+          <path d="M245,210 L265,200 L295,210 L293,218 L265,208 L247,218 Z" fill="#F4E3B5"/>
+          <path d="M238,245 L265,235 L300,245 L298,253 L265,243 L240,253 Z" fill="#78351F"/>
+          <path d="M325,215 L340,205 L385,205 L405,215 L403,222 L385,212 L340,212 L327,222 Z" fill="#F4E3B5"/>
+          <path d="M318,250 L340,240 L385,240 L410,250 L408,258 L385,248 L340,248 L320,258 Z" fill="#D89E44"/>
+          <path d="M313,275 L340,265 L385,265 L413,275 L412,282 L385,272 L340,272 L315,282 Z" fill="#78351F"/>
+
+          <!-- Right Butte & Cedar Pass Wall -->
+          <polygon points="420,300 455,185 520,185 565,300" fill="#8C3E26"/>
+          <polygon points="455,185 520,185 505,300 455,300" fill="#E29670"/>
+          <polygon points="535,300 565,155 600,155 620,230 620,300" fill="#78351F"/>
+          <polygon points="565,155 600,155 620,210 620,300 585,300" fill="#F4D3A1"/>
+
+          <!-- Right Strata Bands -->
+          <path d="M435,235 L455,225 L520,225 L545,235 L543,242 L520,232 L455,232 L437,242 Z" fill="#F4E3B5"/>
+          <path d="M427,265 L455,255 L520,255 L555,265 L553,272 L520,262 L455,262 L429,272 Z" fill="#D89E44"/>
+          <path d="M545,215 L565,200 L600,200 L620,215 L620,223 L600,208 L565,208 L547,223 Z" fill="#F4E3B5"/>
+          <path d="M538,255 L565,240 L600,240 L620,255 L620,263 L600,248 L565,248 L540,263 Z" fill="#78351F"/>
+
+          <!-- Mid-distance Erosion Chutes & Talus Shadows -->
+          <path d="M20,290 Q120,275 220,295 T420,290 T620,295 L620,320 L20,320 Z" fill="#B05C3B"/>
+          <path d="M20,305 Q140,290 260,310 T500,300 T620,310 L620,335 L20,335 Z" fill="#78351F"/>
+
+          <!-- Foreground Rolling Mixed-Grass Prairie Bluff -->
+          <path d="M20,318 Q160,298 320,312 T620,306 L620,380 L20,380 Z" fill="#C49B45"/>
+          <path d="M20,338 Q180,318 360,332 T620,324 L620,380 L20,380 Z" fill="#9E762E"/>
+          <path d="M20,358 Q220,342 420,354 T620,346 L620,380 L20,380 Z" fill="#1B3326"/>
+
+          <!-- Prairie Grass Tufts & Yucca Silhouettes -->
+          <path d="M40,350 L42,338 M42,350 L46,339 M38,350 L34,340 M55,354 L57,344 M53,354 L49,346" stroke="#C49B45" stroke-width="1.8" stroke-linecap="round"/>
+          <path d="M120,342 L122,330 M124,342 L128,332 M118,342 L114,333" stroke="#F4E3B5" stroke-width="1.8" stroke-linecap="round"/>
+          <path d="M540,344 L542,332 M544,344 L548,334 M538,344 L534,335 M570,352 L572,340 M568,352 L564,342" stroke="#C49B45" stroke-width="1.8" stroke-linecap="round"/>
+
+          <!-- Soaring Prairie Hawk / Golden Eagle -->
+          <path d="M380,105 Q395,95 410,103 Q425,95 440,105 Q425,102 410,110 Q395,102 380,105 Z" fill="#1B3326"/>
+
+          <!-- Heroic American Bison (Plains Buffalo) Silhouette on Prairie Ridge -->
+          <g fill="#140D08" transform="translate(190, 262) scale(0.95)">
+            <!-- Main massive shaggy hump and cape -->
+            <path d="M 45,55 C 38,48 30,42 22,46 C 16,50 12,58 10,66 C 8,74 12,82 18,84 C 20,92 26,98 32,96 C 36,94 38,88 40,82 C 45,86 52,88 58,86 C 64,84 66,78 68,72 L 72,72 C 78,80 84,88 92,86 C 100,84 104,74 106,66 C 110,68 116,68 122,64 C 128,60 132,54 130,46 C 128,38 122,34 114,34 C 104,22 88,14 70,16 C 56,18 48,28 44,38 Z" fill="#140D08"/>
+            <!-- Head lowered grazing/watching profile -->
+            <path d="M 18,52 C 14,48 8,48 4,52 C 0,56 0,64 4,70 C 8,76 16,78 22,74 Z" fill="#140D08"/>
+            <!-- Curved Horn -->
+            <path d="M 14,50 Q 18,36 12,32 Q 10,40 12,48" stroke="#140D08" stroke-width="3.5" stroke-linecap="round" fill="#140D08"/>
+            <!-- Eye glint -->
+            <circle cx="12" cy="56" r="1.5" fill="#FAF7F0"/>
+            <!-- Shaggy beard -->
+            <path d="M 8,72 L 4,86 L 14,80 Z" fill="#140D08"/>
+            <!-- Front legs (sturdy, powerful stance) -->
+            <path d="M 36,88 L 32,118 L 40,118 L 44,90 Z" fill="#140D08"/>
+            <path d="M 48,88 L 46,116 L 54,116 L 56,88 Z" fill="#140D08"/>
+            <!-- Hind legs -->
+            <path d="M 98,78 L 94,116 L 102,116 L 108,82 Z" fill="#140D08"/>
+            <path d="M 112,74 L 110,114 L 118,114 L 122,78 Z" fill="#140D08"/>
+            <!-- Tail with tuft -->
+            <path d="M 128,48 Q 134,62 132,74 Q 135,78 132,82" stroke="#140D08" stroke-width="2.5" stroke-linecap="round" fill="none"/>
           </g>
-          <!-- Prairie grasses -->
-          ${detailedPine(56, 330, 74, C.pineDark)}
-          ${detailedPine(580, 330, 74, C.pineDark)}
         `;
 
       case "dunes":
@@ -1152,25 +1195,6 @@ const fmt = new Intl.NumberFormat("en-US");
     backRidgePts.push(`${xR},298`);
 
     const nameUpper = d.park.toUpperCase();
-    const nameLen = nameUpper.length;
-    let titleFontSize = 20;
-    let titleLetterSpacing = 3;
-    if (nameLen > 36) {
-      titleFontSize = 14;
-      titleLetterSpacing = 1.2;
-    } else if (nameLen > 26) {
-      titleFontSize = 16.5;
-      titleLetterSpacing = 2;
-    }
-
-    const landmarkText = (d.known_for || motif.label).toUpperCase();
-    const landmarkLen = landmarkText.length;
-    const landmarkFontSize = landmarkLen > 45 ? 9.5 : (landmarkLen > 32 ? 10.5 : 11.5);
-
-    const locText = d.state ? d.state.toUpperCase() : "UNITED STATES";
-    const subBannerText = (activeYear !== null && activeYear !== undefined)
-      ? (yrs.indexOf(activeYear) !== -1 ? `${locText} · ${activeYear}: ${fmt.format(vis[highlightIdx])} RECREATION VISITS` : `${locText} · ${activeYear}: NO REPORTED DATA`)
-      : `${locText} · ${yrs[0]}–${yrs[latestIdx]} · PEAK ${yrs[peakIdx]}: ${fmt.format(maxV)} VISITS`;
 
     return `
       <title id="art-svg-title">${esc(nameUpper)} — WPA Travel Poster</title>
@@ -1188,8 +1212,8 @@ const fmt = new Intl.NumberFormat("en-US");
       </defs>
 
       <!-- Vintage Poster Paper Frame -->
-      <rect x="0" y="0" width="640" height="480" rx="10" fill="${C.sandWarm}" stroke="${C.pineDark}" stroke-width="2.8"/>
-      <rect x="8" y="8" width="624" height="464" rx="6" fill="none" stroke="#C8BEA7" stroke-width="1.2"/>
+      <rect x="0" y="0" width="640" height="400" rx="10" fill="${C.sandWarm}" stroke="${C.pineDark}" stroke-width="2.8"/>
+      <rect x="8" y="8" width="624" height="384" rx="6" fill="none" stroke="#C8BEA7" stroke-width="1.2"/>
 
       <!-- Top Header Plaque (Woodblock Lettering) -->
       <rect x="18" y="14" width="604" height="36" fill="${C.sandWarm}"/>
@@ -1222,14 +1246,6 @@ const fmt = new Intl.NumberFormat("en-US");
 
       <!-- Screenprint Inner Frame Keyline -->
       <rect x="20" y="54" width="600" height="326" rx="3" fill="none" stroke="${C.pineDark}" stroke-width="2.5"/>
-
-      <!-- Bottom WPA Typography Plaque -->
-      <rect x="20" y="386" width="600" height="80" rx="4" fill="${C.pineDark}"/>
-      <rect x="24" y="390" width="592" height="72" rx="2" fill="none" stroke="${C.ochreMid}" stroke-width="1" stroke-opacity="0.8"/>
-
-      <text x="320" y="415" text-anchor="middle" fill="#FAF7F0" font-family="DM Serif Display, Georgia, serif" font-weight="700" letter-spacing="${titleLetterSpacing}" font-size="${titleFontSize}">${esc(nameUpper)}</text>
-      <text x="320" y="435" text-anchor="middle" fill="#E5BC6D" font-family="DM Sans, system-ui, sans-serif" font-weight="700" letter-spacing="1.4" font-size="${landmarkFontSize}">★ ${esc(landmarkText)} ★</text>
-      <text x="320" y="452" text-anchor="middle" fill="#A8BFB0" font-family="system-ui, sans-serif" font-weight="600" letter-spacing="0.9" font-size="9">${esc(subBannerText)}</text>
     `;
   }
 
@@ -1238,7 +1254,6 @@ const fmt = new Intl.NumberFormat("en-US");
   const searchInput = document.getElementById("park-search-input");
   const compareSel = document.getElementById("park-compare-select");
   const yearSel = document.getElementById("year-select");
-  const badgesBox = document.getElementById("park-badges-container");
 
   for (let y = 2025; y >= 2000; y--) {
     const opt = document.createElement("option");
@@ -1248,7 +1263,7 @@ const fmt = new Intl.NumberFormat("en-US");
   }
 
   function populateCompareDropdown() {
-    compareSel.innerHTML = "<option value=\"\">-- None (Single Park View) --</option>";
+    compareSel.innerHTML = `<option value="">-- None (Single Park View) --</option>`;
     PARKS.forEach((d, idx) => {
       const opt = document.createElement("option");
       opt.value = idx;
@@ -1305,40 +1320,6 @@ const fmt = new Intl.NumberFormat("en-US");
     const motif = classifyMotif(d.park, d.park_type, d.known_for);
     document.getElementById("info-park-title").textContent = d.park;
     document.getElementById("park-art-category-badge").textContent = d.park_type;
-    const landmarkEl = document.getElementById("park-landmark-text");
-    if (landmarkEl) {
-      landmarkEl.textContent = d.known_for || motif.label;
-    }
-
-    if (badgesBox) {
-      let bHtml = "";
-      if (d.is_cohort) {
-        bHtml += "<span class=\"np-badge\" style=\"background:#FAF0D9;color:#785A18;border:1px solid #D8C9A8;\" title=\"Included in the 87 curated national parks study cohort\">🧭 87-Park Cohort</span>";
-      }
-      if (d.is_most_visited) {
-        bHtml += `<span class="np-badge np-badge-gold" title="Most Visited: Peak rank #${d.min_rank} or exceeded 3M annual visits">👑 Most Visited</span>`;
-      }
-      if (d.is_rising_star) {
-        const pct = Math.round((d.growth_ratio - 1) * 100);
-        bHtml += `<span class="np-badge np-badge-terracotta" title="Rising Star: +${pct}% 10-year growth (2015–2025)">🚀 Rising Star (+${pct}%)</span>`;
-      }
-      if (d.is_summer_fav) {
-        bHtml += `<span class="np-badge" style="background:#FFF8E1;color:#855700;border:1px solid #FFE082;" title="Seasonal Favorite: ${d.pct_summer}% of visits concentrated in June–August">☀️ Seasonal Favorite (${d.pct_summer}%)</span>`;
-      }
-      if (d.is_overnight) {
-        bHtml += `<span class="np-badge np-badge-forest" title="Overnight Explorer: ${fmt.format(d.total_campers)} camper nights (${d.camp_ratio}% of visits)">⛺ Overnight Explorer</span>`;
-      }
-      if (d.is_high_elev) {
-        bHtml += `<span class="np-badge" style="background:#E0F2F1;color:#004D40;border:1px solid #80CBC4;" title="High Elevation: ${fmt.format(d.elevation_ft)} ft elevation (${d.climate_zone})">🏔️ High Elevation (${fmt.format(d.elevation_ft)} ft)</span>`;
-      }
-      if (d.is_weather_watch) {
-        bHtml += `<span class="np-badge" style="background:#FBE9E7;color:#BF360C;border:1px solid #FFAB91;" title="Weather Watch: ${d.temp_swing}°F annual temperature swing (${d.climate_zone})">🌡️ Weather Watch (${d.temp_swing}°F swing)</span>`;
-      }
-      if (d.is_quiet_gem) {
-        bHtml += `<span class="np-badge" style="background:#E2EAE3;color:#2D533E;border:1px solid #BFCFC2;" title="Quiet Gem: Peaceful destination with ${fmt.format(d.recent_visits)} annual visits">🌲 Quiet Gem</span>`;
-      }
-      badgesBox.innerHTML = bHtml;
-    }
 
     const locParts = [];
     if (d.state && d.state.trim()) locParts.push(d.state.trim());
@@ -1756,258 +1737,6 @@ monthly_ui <- HTML(paste0(
 attachDependencies(monthly_ui, list(plotly:::plotlyMainBundle()))
 ```
 
-## Collectible Badges
-
-Browse and filter all 87 curated National Park Service units through their earned field badges. Every badge is anchored in verified historical data, climate records, and camping statistics.
-
-::: {.np-card style="background:#FAF7F0;border-left:4px solid #1F2E25;margin-bottom:20px;"}
-<h4 style="font-size:1.15rem;margin:0 0 8px 0;color:#1F2E25;">The Journal Badge System: Definitions & Data Criteria</h4>
-<div class="row g-3" style="font-size:0.86rem;color:#4A5B51;">
-  <div class="col-md-6 col-lg-3">
-    <strong style="color:#785A18;">👑 Most Visited:</strong> Ranked in the Top 10 nationally or recorded &gt;3,000,000 annual visits.
-  </div>
-  <div class="col-md-6 col-lg-3">
-    <strong style="color:#944D32;">🚀 Rising Star:</strong> Recorded &gt;35% 10-year growth from 2015 to 2025 (minimum 200k visits).
-  </div>
-  <div class="col-md-6 col-lg-3">
-    <strong style="color:#855700;">☀️ Seasonal Favorite:</strong> &gt;45% of annual visitors arrive in the peak 3 summer months (Jun–Aug).
-  </div>
-  <div class="col-md-6 col-lg-3">
-    <strong style="color:#2D533E;">⛺ Overnight Explorer:</strong> Over 200,000 cumulative camper nights or camper-to-visit ratio &gt;5%.
-  </div>
-  <div class="col-md-6 col-lg-3">
-    <strong style="color:#004D40;">🏔️ High Elevation:</strong> Base elevation &ge;5,000 ft or designated alpine/subalpine terrain.
-  </div>
-  <div class="col-md-6 col-lg-3">
-    <strong style="color:#BF360C;">🌡️ Weather Watch:</strong> Severe annual swing (&ge;70°F between winter lows and summer highs) or extreme desert.
-  </div>
-  <div class="col-md-6 col-lg-3">
-    <strong style="color:#334D3D;">🌲 Quiet Gem:</strong> Peaceful, uncrowded exploration receiving between 10,000 and 150,000 annual visits.
-  </div>
-</div>
-:::
-
-```{r}
-#| label: collectible-badge-browser
-#| column: page-inset
-
-badge_browser_ui <- HTML(paste0(
-'
-<div class="np-explore-controls mb-3">
-  <div class="d-flex flex-wrap gap-2 mb-3" id="badge-filter-pills">
-    <button class="btn btn-sm" data-badge="ALL" style="border-radius:20px;font-weight:600;padding:5px 14px;background:#1E382B;color:#FFF;border:1px solid #1E382B;">All Units (87)</button>
-    <button class="btn btn-sm" data-badge="most_visited" style="border-radius:20px;font-weight:600;padding:5px 14px;background:#FAF7F0;color:#785A18;border:1px solid #D8C9A8;">👑 Most Visited (22)</button>
-    <button class="btn btn-sm" data-badge="rising_star" style="border-radius:20px;font-weight:600;padding:5px 14px;background:#FAF7F0;color:#944D32;border:1px solid #D8C9A8;">🚀 Rising Star (16)</button>
-    <button class="btn btn-sm" data-badge="summer_fav" style="border-radius:20px;font-weight:600;padding:5px 14px;background:#FAF7F0;color:#855700;border:1px solid #D8C9A8;">☀️ Seasonal Favorite (37)</button>
-    <button class="btn btn-sm" data-badge="overnight" style="border-radius:20px;font-weight:600;padding:5px 14px;background:#FAF7F0;color:#2D533E;border:1px solid #D8C9A8;">⛺ Overnight Explorer (53)</button>
-    <button class="btn btn-sm" data-badge="high_elev" style="border-radius:20px;font-weight:600;padding:5px 14px;background:#FAF7F0;color:#004D40;border:1px solid #D8C9A8;">🏔️ High Elevation (25)</button>
-    <button class="btn btn-sm" data-badge="weather_watch" style="border-radius:20px;font-weight:600;padding:5px 14px;background:#FAF7F0;color:#BF360C;border:1px solid #D8C9A8;">🌡️ Weather Watch (27)</button>
-    <button class="btn btn-sm" data-badge="quiet_gem" style="border-radius:20px;font-weight:600;padding:5px 14px;background:#FAF7F0;color:#4A5B51;border:1px solid #D8C9A8;">🌲 Quiet Gem (8)</button>
-  </div>
-  
-  <div class="row g-2 align-items-center">
-    <div class="col-md-5">
-      <input type="text" id="badge-search-input" class="form-control form-control-sm" placeholder="Filter by park name, state, or landmark motif..." style="background:#FAF7F0;border-color:#C6C2B2;color:#223028;">
-    </div>
-    <div class="col-md-4">
-      <select id="badge-category-filter" class="form-select form-select-sm" style="background:#FAF7F0;border-color:#C6C2B2;color:#223028;">
-        <option value="ALL">All Park Categories</option>
-        <option value="National Parks & Preserves">National Parks & Preserves</option>
-        <option value="Recreation Areas, Seashores & Parkways">Recreation Areas, Seashores & Parkways</option>
-        <option value="Historic Sites, Battlefields & Memorials">Historic Sites, Battlefields & Memorials</option>
-        <option value="National Monuments">National Monuments</option>
-      </select>
-    </div>
-    <div class="col-md-3 text-md-end">
-      <span id="badge-result-count" style="font-size:0.84rem;font-weight:600;color:#4A5B51;">Showing 87 of 87 parks</span>
-    </div>
-  </div>
-</div>
-
-<div class="row g-3" id="badge-cards-grid"></div>
-
-<script>
-(() => {
-  const PARKS = ', parks_json, ';
-  const fmt = new Intl.NumberFormat("en-US");
-  let activeBadge = "ALL";
-  let searchText = "";
-  let categoryFilter = "ALL";
-
-  const grid = document.getElementById("badge-cards-grid");
-  const countEl = document.getElementById("badge-result-count");
-  const pillsContainer = document.getElementById("badge-filter-pills");
-  const searchEl = document.getElementById("badge-search-input");
-  const catEl = document.getElementById("badge-category-filter");
-
-  function renderCards() {
-    grid.innerHTML = "";
-    let matches = 0;
-
-    PARKS.forEach(p => {
-      let passBadge = false;
-      if (activeBadge === "ALL") passBadge = true;
-      else if (activeBadge === "most_visited" && p.is_most_visited) passBadge = true;
-      else if (activeBadge === "rising_star" && p.is_rising_star) passBadge = true;
-      else if (activeBadge === "summer_fav" && p.is_summer_fav) passBadge = true;
-      else if (activeBadge === "overnight" && p.is_overnight) passBadge = true;
-      else if (activeBadge === "high_elev" && p.is_high_elev) passBadge = true;
-      else if (activeBadge === "weather_watch" && p.is_weather_watch) passBadge = true;
-      else if (activeBadge === "quiet_gem" && p.is_quiet_gem) passBadge = true;
-
-      let passCat = (categoryFilter === "ALL" || p.park_type === categoryFilter);
-
-      let passSearch = true;
-      if (searchText !== "") {
-        const query = searchText.toLowerCase();
-        const pName = (p.park || "").toLowerCase();
-        const pState = (p.state || "").toLowerCase();
-        const pMotif = (p.known_for || "").toLowerCase();
-        passSearch = pName.includes(query) || pState.includes(query) || pMotif.includes(query);
-      }
-
-      if (passBadge && passCat && passSearch) {
-        matches++;
-        const cardCol = document.createElement("div");
-        cardCol.className = "col-md-6 col-lg-4";
-
-        let badgesList = [];
-        if (p.is_most_visited) badgesList.push("<span class=\"np-badge np-badge-gold\" style=\"font-size:0.7rem;padding:2px 7px;\">👑 Most Visited</span>");
-        if (p.is_rising_star) badgesList.push("<span class=\"np-badge np-badge-terracotta\" style=\"font-size:0.7rem;padding:2px 7px;\">🚀 Rising Star</span>");
-        if (p.is_summer_fav) badgesList.push("<span class=\"np-badge\" style=\"background:#FFF8E1;color:#855700;border:1px solid #FFE082;font-size:0.7rem;padding:2px 7px;\">☀️ Seasonal</span>");
-        if (p.is_overnight) badgesList.push("<span class=\"np-badge np-badge-forest\" style=\"font-size:0.7rem;padding:2px 7px;\">⛺ Camper</span>");
-        if (p.is_high_elev) badgesList.push("<span class=\"np-badge\" style=\"background:#E0F2F1;color:#004D40;border:1px solid #80CBC4;font-size:0.7rem;padding:2px 7px;\">🏔️ Alpine</span>");
-        if (p.is_weather_watch) badgesList.push("<span class=\"np-badge\" style=\"background:#FBE9E7;color:#BF360C;border:1px solid #FFAB91;font-size:0.7rem;padding:2px 7px;\">🌡️ Weather</span>");
-        if (p.is_quiet_gem) badgesList.push("<span class=\"np-badge\" style=\"background:#E2EAE3;color:#2D533E;border:1px solid #BFCFC2;font-size:0.7rem;padding:2px 7px;\">🌲 Quiet Gem</span>");
-
-        const growthPct = Math.round((p.growth_ratio - 1) * 100);
-        const growthStr = growthPct >= 0 ? `+${growthPct}%` : `${growthPct}%`;
-
-        cardCol.innerHTML = `
-          <div class="np-card h-100 d-flex flex-column" style="background:#FAF7F0;border:1px solid #D5D2C4;border-radius:10px;padding:14px;box-shadow:0 3px 10px rgba(30,56,43,0.05);transition:transform 0.15s, box-shadow 0.15s;">
-            <div class="d-flex justify-content-between align-items-start mb-1">
-              <div>
-                <span style="font-size:0.72rem;text-transform:uppercase;letter-spacing:0.06em;font-weight:700;color:#944D32;">${p.state || "US"} · ${p.region || "National"}</span>
-                <h5 style="margin:2px 0 4px 0;font-size:1.05rem;color:#1E382B;font-weight:700;line-height:1.25;">${p.park}</h5>
-              </div>
-            </div>
-            
-            <p style="font-size:0.8rem;color:#526357;margin-bottom:8px;line-height:1.3;flex-grow:0;font-style:italic;">
-              "${p.known_for}"
-            </p>
-
-            <div class="d-flex flex-wrap gap-1 mb-2">
-              ${badgesList.join("")}
-            </div>
-
-            <div class="mt-auto pt-2 border-top" style="border-color:#E2DED2 !important;font-size:0.8rem;color:#223028;">
-              <div class="d-flex justify-content-between mb-1">
-                <span style="color:#526357;">2025 Visits:</span>
-                <strong style="color:#1E382B;">${fmt.format(p.recent_visits)}</strong>
-              </div>
-              <div class="d-flex justify-content-between mb-1">
-                <span style="color:#526357;">10-Yr Growth:</span>
-                <strong style="color:${growthPct >= 0 ? "#2D533E" : "#944D32"};">${growthStr}</strong>
-              </div>
-              <div class="d-flex justify-content-between mb-1">
-                <span style="color:#526357;">Summer Share:</span>
-                <strong>${p.pct_summer}%</strong>
-              </div>
-              <div class="d-flex justify-content-between mb-2">
-                <span style="color:#526357;">Elevation:</span>
-                <strong>${fmt.format(p.elevation_ft)} ft (${p.climate_zone})</strong>
-              </div>
-
-              <button class="btn btn-sm w-100 inspect-park-trigger" data-park-name="${p.park}" style="background:#1E382B;color:#FFF;font-size:0.78rem;font-weight:600;border-radius:6px;padding:5px 0;">
-                Inspect Trajectory & WPA Art →
-              </button>
-            </div>
-          </div>
-        `;
-        grid.appendChild(cardCol);
-      }
-    });
-
-    countEl.textContent = `Showing ${matches} of ${PARKS.length} parks`;
-
-    document.querySelectorAll(".inspect-park-trigger").forEach(btn => {
-      btn.addEventListener("click", (e) => {
-        const parkName = e.currentTarget.getAttribute("data-park-name");
-        
-        const tabTrigger = document.querySelector(\'[data-bs-target="#tabset-1-1"]\') || 
-                           document.querySelector(\'a[href="#tabset-1-1"]\') || 
-                           document.getElementById("tabset-1-1-tab");
-        if (tabTrigger) {
-          if (typeof bootstrap !== "undefined" && bootstrap.Tab) {
-            new bootstrap.Tab(tabTrigger).show();
-          } else {
-            tabTrigger.click();
-          }
-        }
-
-        const pSel = document.getElementById("park-art-select");
-        if (pSel) {
-          const catFilter = document.getElementById("park-cat-filter");
-          if (catFilter) {
-            catFilter.value = "ALL";
-            catFilter.dispatchEvent(new Event("change"));
-          }
-          const sInput = document.getElementById("park-search-input");
-          if (sInput) {
-            sInput.value = "";
-            sInput.dispatchEvent(new Event("input"));
-          }
-
-          for (let i = 0; i < pSel.options.length; i++) {
-            if (pSel.options[i].textContent === parkName) {
-              pSel.selectedIndex = i;
-              pSel.dispatchEvent(new Event("change"));
-              break;
-            }
-          }
-        }
-
-        const explorerAnchor = document.getElementById("unified-park-explorer") || document.querySelector(".np-page-header");
-        if (explorerAnchor) {
-          explorerAnchor.scrollIntoView({ behavior: "smooth", block: "start" });
-        }
-      });
-    });
-  }
-
-  pillsContainer.querySelectorAll("button").forEach(btn => {
-    btn.addEventListener("click", () => {
-      pillsContainer.querySelectorAll("button").forEach(b => {
-        b.style.background = "#FAF7F0";
-        b.style.color = b.getAttribute("data-badge") === "ALL" ? "#1E382B" : "#4A5B51";
-        b.style.borderColor = "#D8C9A8";
-      });
-      btn.style.background = "#1E382B";
-      btn.style.color = "#FFFFFF";
-      btn.style.borderColor = "#1E382B";
-      activeBadge = btn.getAttribute("data-badge");
-      renderCards();
-    });
-  });
-
-  searchEl.addEventListener("input", (e) => {
-    searchText = e.target.value.trim();
-    renderCards();
-  });
-
-  catEl.addEventListener("change", (e) => {
-    categoryFilter = e.target.value;
-    renderCards();
-  });
-
-  renderCards();
-})();
-</script>
-'
-))
-
-badge_browser_ui
-```
 
 :::
 
@@ -2017,13 +1746,12 @@ badge_browser_ui
   <span class="np-stamp">Field Chapters</span>
 </div>
 <p style="color: #526357; font-size: 0.94rem; margin-bottom: 12px;">
-Follow the trail forward to explore park rankings, state maps, seasonal weather, or camping wilderness stays:
+Follow the trail forward to explore park rankings, state maps, or camping wilderness stays:
 </p>
 <div class="d-flex flex-wrap gap-2">
   <a href="index.qmd" class="btn btn-sm" style="background:#FAF6ED; border:1px solid #334D3D; color:#334D3D; font-weight:600; border-radius:20px; padding:6px 14px;">🏕️ The Big Picture</a>
   <a href="top-parks.qmd" class="btn btn-sm" style="background:#FAF6ED; border:1px solid #BD7956; color:#BD7956; font-weight:600; border-radius:20px; padding:6px 14px;">🏆 Top Parks</a>
   <a href="map.qmd" class="btn btn-sm" style="background:#FAF6ED; border:1px solid #334D3D; color:#334D3D; font-weight:600; border-radius:20px; padding:6px 14px;">🗺️ Map by State</a>
-  <a href="weather.qmd" class="btn btn-sm" style="background:#FAF6ED; border:1px solid #4A7C82; color:#4A7C82; font-weight:600; border-radius:20px; padding:6px 14px;">🌤️ Weather & Seasons</a>
   <a href="camping.qmd" class="btn btn-sm" style="background:#FAF6ED; border:1px solid #334D3D; color:#334D3D; font-weight:600; border-radius:20px; padding:6px 14px;">⛺ Camping & Stays</a>
   <a href="story.qmd" class="btn btn-sm" style="background:#FAF6ED; border:1px solid #526357; color:#526357; font-weight:600; border-radius:20px; padding:6px 14px;">📈 Shifts After 2020</a>
   <a href="about.qmd" class="btn btn-sm" style="background:#FAF6ED; border:1px solid #849477; color:#334D3D; font-weight:600; border-radius:20px; padding:6px 14px;">📖 About & Data Notes</a>
