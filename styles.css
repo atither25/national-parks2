@@ -73,7 +73,12 @@ p.subtitle, .quarto-title .subtitle {
   margin-bottom: 1.5rem;
 }
 
-/* Links */
+/* Accessible Keyboard Focus Outlines */
+:focus-visible {
+  outline: 2.5px solid var(--np-terracotta);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
 a {
   color: var(--np-terracotta-dark);
   text-decoration-thickness: 1.5px;
@@ -492,14 +497,22 @@ a:hover {
   transform: translateY(0);
 }
 
-/* 2. Scroll Trail Progress Indicator */
+/* 2. Scroll Trail Progress Indicator — Dotted Trail Map Theme */
 .trail-progress-container {
   position: fixed;
   top: 0;
   left: 0;
   width: 100%;
   height: 6px;
-  background: rgba(220, 214, 197, 0.5);
+  background: repeating-linear-gradient(
+    90deg,
+    rgba(132, 148, 119, 0.4) 0,
+    rgba(132, 148, 119, 0.4) 4px,
+    transparent 4px,
+    transparent 8px
+  );
+  background-color: rgba(244, 238, 220, 0.9);
+  border-bottom: 1px solid rgba(220, 214, 197, 0.7);
   z-index: 1050;
   pointer-events: none;
 }
@@ -523,28 +536,31 @@ a:hover {
 
 .trail-hiker {
   position: absolute;
-  top: -7px;
+  top: -6px;
   left: 0%;
   transform: translateX(-50%);
-  font-size: 13px;
+  font-size: 14px;
   line-height: 1;
-  filter: drop-shadow(0 1px 2px rgba(0,0,0,0.25));
-  transition: left 0.08s linear;
+  filter: drop-shadow(0 1px 3px rgba(34, 55, 42, 0.3));
+  transition: left 0.08s linear, opacity 0.2s ease;
   user-select: none;
+  opacity: 0;
 }
 
 /* 3. Entrance & Reveal Animations */
-.np-reveal-item {
-  opacity: 0;
-  transform: translateY(14px);
-  transition: opacity 0.45s cubic-bezier(0.16, 1, 0.3, 1),
-              transform 0.45s cubic-bezier(0.16, 1, 0.3, 1);
-  will-change: opacity, transform;
+@keyframes npFadeInUp {
+  from {
+    opacity: 0.3;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
 
-.np-reveal-item.np-revealed {
-  opacity: 1;
-  transform: translateY(0);
+.np-revealed {
+  animation: npFadeInUp 0.35s ease-out forwards;
 }
 
 /* 4. Accessibility: Respect prefers-reduced-motion */

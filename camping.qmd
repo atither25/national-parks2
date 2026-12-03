@@ -375,6 +375,7 @@ camp_explorer_ui <- HTML(paste0(
   </div>
 
   <div style="background:#FAF7F0;border:1px solid #D5D2C4;border-radius:12px;padding:16px 18px 8px 18px;">
+    <div id="park-camping-title" style="font-family: var(--np-font-display), Georgia, serif; font-size: 1.15rem; font-weight: 700; color: #1E382B; margin-bottom: 8px;"></div>
     <div id="park-camping-plot" style="width:100%;height:380px;"></div>
   </div>
 
@@ -538,20 +539,22 @@ camp_explorer_ui <- HTML(paste0(
         `versus ${d2.ParkName} with ${fmt.format(d2.grand_total)} camper nights (${d2Ratio}% camper-to-visit ratio).`;
     }
 
+    const titleEl = document.getElementById("park-camping-title");
+    if (titleEl) {
+      titleEl.innerHTML = d2
+        ? `<b>${d.ParkName}</b> vs. <b>${d2.ParkName}</b> <span style="font-size:0.9rem;font-weight:400;color:#526357;">— Camping Trends Comparison</span>`
+        : `<b>${d.ParkName}</b> <span style="font-size:0.9rem;font-weight:400;color:#526357;">— Annual Camping Trends (2000–2025)</span>`;
+    }
+
     const layout = {
-      title: {
-        text: d2 ? `<b>${d.ParkName} vs. ${d2.ParkName} — Camping Trends Comparison</b>` : `<b>${d.ParkName} — Annual Camping Trends (2000–2025)</b>`,
-        x: 0,
-        font: { family: "Georgia, Palatino, serif", size: 16, color: "#1E382B" }
-      },
       paper_bgcolor: "#FAF7F0",
       plot_bgcolor: "#FAF7F0",
       hovermode: "x unified",
       legend: {
         orientation: "h", x: 0, y: 1.12, yanchor: "bottom",
-        font: { family: "system-ui, sans-serif", size: 11.5, color: "#1E382B" }
+        font: { family: "var(--np-font-body), sans-serif", size: 11.5, color: "#1E382B" }
       },
-      margin: { t: 55, r: 20, b: 40, l: 70 },
+      margin: { t: 38, r: 20, b: 40, l: 70 },
       xaxis: { title: "", dtick: 4, gridcolor: "#E6E1D2", tickfont: { color: "#4A5B51", size: 11.5 } },
       yaxis: { title: "Camper Nights per Year", rangemode: "tozero", gridcolor: "#E6E1D2", tickfont: { color: "#4A5B51", size: 11.5 } }
     };

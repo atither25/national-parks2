@@ -107,6 +107,16 @@ clim <- read_csv("nps_data/nps_park_climate.csv", show_col_types = FALSE) |>
   )
 
 monthly_files <- list.files("nps_data/monthly_data", pattern = "^Query Builder.*\\.csv$", full.names = TRUE)
+
+unit_codes <- monthly_files |>
+  map(\(f) read_csv(f, col_select = c(ParkName, UnitCode), show_col_types = FALSE)) |>
+  list_rbind() |>
+  distinct(ParkName, .keep_all = TRUE) |>
+  transmute(
+    park = ParkName,
+    unit_code = tolower(UnitCode)
+  )
+
 monthly_raw <- monthly_files |>
   map(\(f) read_csv(f, col_select = c(ParkName, Year, Month, RecreationVisits, TentCampers, RVCampers, Backcountry, ConcessionerCamping), show_col_types = FALSE)) |>
   list_rbind() |>
@@ -152,6 +162,7 @@ park_payload <- annual_visits |>
   ) |>
   left_join(clim, by = "park") |>
   left_join(monthly_summary, by = c("park" = "ParkName")) |>
+  left_join(unit_codes, by = "park") |>
   mutate(
     elevation_ft = coalesce(elevation_ft, 0),
     climate_zone = coalesce(climate_zone, "Temperate Forest"),
@@ -252,6 +263,16 @@ ui <- HTML(paste0(
           <tr><th id="stat-lbl-6" scope="row" style="color:#4A5B51;border-bottom:none;">Total Visits in Range</th><td id="stat-val-6" class="text-end fw-semibold" style="border-bottom:none;"></td></tr>
         </tbody>
       </table>
+    </div>
+
+    <div class="mt-3 pt-2" style="border-top:1px dashed #DCD6C5;">
+      <div style="font-size:0.75rem;text-transform:uppercase;letter-spacing:0.06em;font-weight:700;color:#526357;margin-bottom:2px;">
+        Official Park Site
+      </div>
+      <a id="park-nps-link" href="https://www.nps.gov" target="_blank" rel="noopener noreferrer" style="font-size:0.92rem;font-weight:700;color:#BD7956;text-decoration:underline;text-underline-offset:3px;display:inline-flex;align-items:center;gap:4px;">
+        <span id="park-nps-text">Explore on NPS.gov</span>
+        <span aria-hidden="true" style="font-size:0.85rem;">↗</span>
+      </a>
     </div>
   </div>
 </div>
@@ -1603,6 +1624,19 @@ const fmt = new Intl.NumberFormat("en-US");
     }
 
     document.getElementById("park-art-svg").innerHTML = buildHorizontalEmblemSVG(d, allYrs, allVis, activeYear);
+
+    const npsLink = document.getElementById("park-nps-link");
+    const npsText = document.getElementById("park-nps-text");
+    if (npsLink) {
+      if (d.unit_code) {
+        npsLink.href = `https://www.nps.gov/${d.unit_code}/index.htm`;
+        npsLink.title = `Visit official NPS website for ${d.park}`;
+        if (npsText) npsText.textContent = `Explore ${d.park} on NPS.gov`;
+      } else {
+        npsLink.href = "https://www.nps.gov";
+        if (npsText) npsText.textContent = "Explore on NPS.gov";
+      }
+    }
 
     // Keep individual park Plotly chart on the bottom
     if (window.Plotly) {

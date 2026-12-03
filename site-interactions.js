@@ -29,7 +29,11 @@
       const percent = (progress * 100).toFixed(2);
 
       if (fill) fill.style.width = percent + '%';
-      if (hiker) hiker.style.left = percent + '%';
+      if (hiker) {
+        hiker.style.left = percent + '%';
+        // Subtly hide hiker when at the very top of the trail
+        hiker.style.opacity = progress > 0.005 ? '1' : '0';
+      }
 
       ticking = false;
     }
@@ -51,25 +55,21 @@
     }
 
     const selectors = [
+      '.np-page-header',
       '.np-card',
       '.np-card-warm',
       '.np-field-note',
       '.np-stat-box',
       '.np-chart-container',
-      '.np-page-header',
       '.np-explore-split',
-      '.np-badge-grid'
+      '.np-badge-grid',
+      'main section h2',
+      '.callout'
     ];
 
     const targets = document.querySelectorAll(selectors.join(', '));
 
-    targets.forEach((el, index) => {
-      // Don't hide elements if JavaScript or IntersectionObserver is disabled/slow
-      el.classList.add('np-reveal-item');
-    });
-
     if (!('IntersectionObserver' in window)) {
-      targets.forEach(el => el.classList.add('np-revealed'));
       return;
     }
 
@@ -81,7 +81,7 @@
         }
       });
     }, {
-      rootMargin: '0px 0px -40px 0px',
+      rootMargin: '0px 0px -20px 0px',
       threshold: 0.05
     });
 
