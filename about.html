@@ -7,7 +7,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 
-<title>About – National Parks</title>
+<title>About the Journal – The National Park Journal</title>
 <style>
 /* Default styles provided by pandoc.
 ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
@@ -78,7 +78,7 @@ ul.task-list li input[type="checkbox"] {
 <link rel="stylesheet" href="styles.css">
 </head>
 
-<body class="nav-fixed quarto-light">
+<body class="nav-fixed fullcontent quarto-light">
 
 <div id="quarto-search-results"></div>
   <header id="quarto-header" class="headroom fixed-top">
@@ -86,7 +86,7 @@ ul.task-list li input[type="checkbox"] {
       <div class="navbar-container container-fluid">
       <div class="navbar-brand-container mx-auto">
     <a class="navbar-brand" href="./index.html">
-    <span class="navbar-title">National Park Visitation Through the Years</span>
+    <span class="navbar-title">The National Park Journal: Tracking Visits &amp; Popularity</span>
     </a>
   </div>
             <div id="quarto-search" class="" title="Search"></div>
@@ -97,19 +97,23 @@ ul.task-list li input[type="checkbox"] {
             <ul class="navbar-nav navbar-nav-scroll me-auto">
   <li class="nav-item">
     <a class="nav-link" href="./index.html"> 
-<span class="menu-text">Home</span></a>
+<span class="menu-text">The Big Picture</span></a>
   </li>  
   <li class="nav-item">
     <a class="nav-link" href="./explore.html"> 
-<span class="menu-text">Park Attendance</span></a>
+<span class="menu-text">Find Your Park</span></a>
   </li>  
   <li class="nav-item">
     <a class="nav-link" href="./map.html"> 
-<span class="menu-text">Park Map</span></a>
+<span class="menu-text">Map</span></a>
   </li>  
   <li class="nav-item">
     <a class="nav-link" href="./top-parks.html"> 
-<span class="menu-text">Top Parks Over Time</span></a>
+<span class="menu-text">Top Parks</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="./camping.html"> 
+<span class="menu-text">Camping</span></a>
   </li>  
   <li class="nav-item">
     <a class="nav-link" href="./story.html"> 
@@ -130,22 +134,14 @@ ul.task-list li input[type="checkbox"] {
 <div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
 <!-- sidebar -->
 <!-- margin-sidebar -->
-    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
-        <nav id="TOC" role="doc-toc" class="toc-active">
-    <h2 id="toc-title">On this page</h2>
-   
-  <ul>
-  <li><a href="#about-the-author" id="toc-about-the-author" class="nav-link active" data-scroll-target="#about-the-author">About the Author</a></li>
-  <li><a href="#data-and-purpose" id="toc-data-and-purpose" class="nav-link" data-scroll-target="#data-and-purpose">Data and Purpose</a></li>
-  </ul>
-</nav>
-    </div>
+    
 <!-- main -->
 <main class="content" id="quarto-document-content">
 
 <header id="title-block-header" class="quarto-title-block default">
 <div class="quarto-title">
-<h1 class="title">About</h1>
+<h1 class="title">About the Journal</h1>
+<p class="subtitle lead">Research questions, methodological framework, data sources, and notes on National Park Service numbers</p>
 </div>
 
 
@@ -162,19 +158,89 @@ ul.task-list li input[type="checkbox"] {
 </header>
 
 
-<section id="about-the-author" class="level3 card" style="background-color:#F3EFE4; border:1px solid #D5D2C4; border-radius:12px; padding:22px 26px; margin-bottom:24px; box-shadow:0 3px 12px rgba(30,56,43,0.04);">
-<h3 class="anchored" data-anchor-id="about-the-author">About the Author</h3>
-<p>This project was created by <strong>Alexa Titherington</strong> as a final data science project at <a href="https://www.ncf.edu">New College of Florida</a>.</p>
-<ul>
-<li><strong>Contact:</strong> <a href="mailto:a.titherington30@ncf.edu">a.titherington30@ncf.edu</a></li>
-<li><strong>GitHub:</strong> <a href="https://github.com/alexajt">github.com/alexajt</a></li>
-<li><strong>Project Repository:</strong> <a href="https://github.com/alexajt/national-parks">github.com/alexajt/national-parks</a></li>
+<div class="np-page-header">
+<h2 style="font-size: 1.65rem; margin-top: 6px; margin-bottom: 8px; color: #1F2E25;" class="anchored">
+Behind the Trailhead: Research Framework
+</h2>
+<p style="margin-bottom: 0; color: #526357; max-width: 840px; font-size: 1.02rem;">
+This field journal investigates 26 years of attendance, overnight camping, and seasonal dynamics across America’s National Park System to better understand how the public interacts with preserved lands.
+</p>
+</div>
+<div class="np-field-note">
+<div class="np-field-note-hand">
+The Central Research Question
+</div>
+<p class="np-field-note-body" style="font-size: 1.12rem; font-weight: 600; color: #1F2E25;">
+“What factors influence visitation trends across U.S. National Parks?”
+</p>
+<p class="np-field-note-body" style="margin-top: 6px;">
+From seasonal weather shifts and geographic proximity to infrastructure, designations, and sudden shocks like the 2020 pandemic, this project explores the drivers that concentrate millions of visitors into specific public lands.
+</p>
+</div>
+<div class="row g-4 my-2">
+<div class="col-md-6">
+<div class="np-card h-100">
+<div class="np-card-header">
+<p><span class="np-badge np-badge-forest">Data Sources</span> <span class="np-stamp">NPS IRMA</span></p>
+</div>
+<h4 style="font-size: 1.15rem; color: #1F2E25; margin-top: 0;" class="anchored">
+Public Land Records
+</h4>
+<ul style="color: #526357; font-size: 0.94rem; padding-left: 20px; margin-bottom: 0;">
+<li>
+<strong>System-Wide Annual Records:</strong> 9,612 park-year observations from 2000 to 2025 covering 400 reporting units.
+</li>
+<li>
+<strong>Curated 87-Park Cohort:</strong> All 63 designated National Parks and Preserves, plus 24 high-profile exceptions (like Blue Ridge Parkway and Cape Cod) representing America’s premier outdoor public lands.
+</li>
+<li>
+<strong>Monthly Visitation &amp; Camping:</strong> Detailed monthly records capturing day visits, tent campers, RV stays, and backcountry permits.
+</li>
+<li>
+<strong>Sources:</strong> Official reports retrieved from the <a href="https://irma.nps.gov/Stats/" target="_blank">NPS IRMA Portal</a> and the <a href="https://www.nps.gov/subjects/socialscience/visitor-use-statistics-dashboard.htm" target="_blank">NPS Visitor Use Statistics Dashboard</a>.
+</li>
 </ul>
-</section>
-<section id="data-and-purpose" class="level3 card" style="background-color:#F3EFE4; border:1px solid #D5D2C4; border-radius:12px; padding:22px 26px; box-shadow:0 3px 12px rgba(30,56,43,0.04);">
-<h3 class="anchored" data-anchor-id="data-and-purpose">Data and Purpose</h3>
-<p>This project uses NPS-reported annual recreation visits to compare visitation across units and years. The 2000–2025 dataset contains 9,612 park-year records from 400 units. Counts represent reported visits, not unique people; reporting units and counting methods can vary. Data: <a href="https://irma.nps.gov/Stats/">NPS IRMA Stats Portal</a> and <a href="https://www.nps.gov/subjects/socialscience/visitor-use-statistics-dashboard.htm">NPS Visitor Use Statistics Dashboard</a>.</p>
-</section>
+</div>
+</div>
+<div class="col-md-6">
+<div class="np-card h-100">
+<div class="np-card-header">
+<p><span class="np-badge np-badge-terracotta">Interpreting the Data</span> <span class="np-stamp">Field Guidelines</span></p>
+</div>
+<h4 style="font-size: 1.15rem; color: #1F2E25; margin-top: 0;" class="anchored">
+Notes on Visitor Metrics
+</h4>
+<ul style="color: #526357; font-size: 0.94rem; padding-left: 20px; margin-bottom: 0;">
+<li>
+<strong>Visits vs.&nbsp;Unique Visitors:</strong> NPS measures <em>recreation visits</em> (entries onto park land). A person entering Yellowstone on three consecutive mornings registers as three separate visits.
+</li>
+<li>
+<strong>Counting Methods:</strong> Traffic induction loops, fee gate receipts, trail counters, and backcountry permits are used based on terrain.
+</li>
+<li>
+<strong>Scenic Corridors:</strong> Parkway units (such as the Blue Ridge Parkway) serve regional commuter traffic alongside leisure travel, naturally yielding higher totals.
+</li>
+</ul>
+</div>
+</div>
+</div>
+<div class="np-card-warm mt-4">
+<div class="d-flex align-items-center justify-content-between mb-3">
+  <div>
+    <span class="np-badge np-badge-forest">Project Author</span>
+    <h3 style="font-size: 1.35rem; margin: 6px 0 0 0; color: #1F2E25;" class="anchored">Alexa Titherington</h3>
+  </div>
+  <span class="np-stamp">New College of Florida</span>
+</div>
+<p style="color: #526357; font-size: 0.96rem; margin-bottom: 16px;">
+Created as a data science project at <strong>New College of Florida</strong>, inspired by a love for outdoor exploration and an ongoing goal to travel to America's national parks.
+</p>
+<div class="d-flex flex-wrap gap-2">
+  <a href="mailto:a.titherington30@ncf.edu" class="btn btn-sm" style="background:#334D3D; color:#FFF; font-weight:600; border-radius:20px; padding:6px 14px;">✉️ Contact</a>
+  <a href="https://github.com/alexajt" class="btn btn-sm" style="background:#FAF6ED; border:1px solid #334D3D; color:#334D3D; font-weight:600; border-radius:20px; padding:6px 14px;">🐙 GitHub Profile</a>
+  <a href="https://github.com/alexajt/national-parks" class="btn btn-sm" style="background:#FAF6ED; border:1px solid #BD7956; color:#BD7956; font-weight:600; border-radius:20px; padding:6px 14px;">📁 Source Code Repository</a>
+</div>
+</div>
 
 
 
@@ -252,7 +318,7 @@ ul.task-list li input[type="checkbox"] {
     }
       var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
       var mailtoRegex = new RegExp(/^mailto:/);
-        var filterRegex = new RegExp('/' + window.location.host + '/');
+        var filterRegex = new RegExp("https:\/\/atither25\.github\.io\/national-parks2\/");
       var isInternal = (href) => {
           return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
       }
@@ -580,6 +646,7 @@ ul.task-list li input[type="checkbox"] {
   });
   </script>
 </div> <!-- /content -->
+<script src="site-interactions.js"></script>
 
 
 

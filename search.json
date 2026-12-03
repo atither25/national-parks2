@@ -2,78 +2,71 @@
   {
     "objectID": "about.html",
     "href": "about.html",
-    "title": "About",
+    "title": "About the Journal",
     "section": "",
-    "text": "About the Author\nThis project was created by Alexa Titherington as a final data science project at New College of Florida.\n\nContact: a.titherington30@ncf.edu\nGitHub: github.com/alexajt\nProject Repository: github.com/alexajt/national-parks\n\n\n\nData and Purpose\nThis project uses NPS-reported annual recreation visits to compare visitation across units and years. The 2000–2025 dataset contains 9,612 park-year records from 400 units. Counts represent reported visits, not unique people; reporting units and counting methods can vary. Data: NPS IRMA Stats Portal and NPS Visitor Use Statistics Dashboard."
+    "text": "Behind the Trailhead: Research Framework\n\n\nThis field journal investigates 26 years of attendance, overnight camping, and seasonal dynamics across America’s National Park System to better understand how the public interacts with preserved lands.\n\n\n\n\nThe Central Research Question\n\n\n“What factors influence visitation trends across U.S. National Parks?”\n\n\nFrom seasonal weather shifts and geographic proximity to infrastructure, designations, and sudden shocks like the 2020 pandemic, this project explores the drivers that concentrate millions of visitors into specific public lands.\n\n\n\n\n\n\nData Sources NPS IRMA\n\n\nPublic Land Records\n\n\n\nSystem-Wide Annual Records: 9,612 park-year observations from 2000 to 2025 covering 400 reporting units.\n\n\nCurated 87-Park Cohort: All 63 designated National Parks and Preserves, plus 24 high-profile exceptions (like Blue Ridge Parkway and Cape Cod) representing America’s premier outdoor public lands.\n\n\nMonthly Visitation & Camping: Detailed monthly records capturing day visits, tent campers, RV stays, and backcountry permits.\n\n\nSources: Official reports retrieved from the NPS IRMA Portal and the NPS Visitor Use Statistics Dashboard.\n\n\n\n\n\n\n\nInterpreting the Data Field Guidelines\n\n\nNotes on Visitor Metrics\n\n\n\nVisits vs. Unique Visitors: NPS measures recreation visits (entries onto park land). A person entering Yellowstone on three consecutive mornings registers as three separate visits.\n\n\nCounting Methods: Traffic induction loops, fee gate receipts, trail counters, and backcountry permits are used based on terrain.\n\n\nScenic Corridors: Parkway units (such as the Blue Ridge Parkway) serve regional commuter traffic alongside leisure travel, naturally yielding higher totals.\n\n\n\n\n\n\n\n  \n    Project Author\n    Alexa Titherington\n  \n  New College of Florida\n\n\nCreated as a data science project at New College of Florida, inspired by a love for outdoor exploration and an ongoing goal to travel to America's national parks.\n\n\n  ✉️ Contact\n  🐙 GitHub Profile\n  📁 Source Code Repository"
   },
   {
-    "objectID": "top-parks.html",
-    "href": "top-parks.html",
-    "title": "Top Parks Over Time",
+    "objectID": "camping.html",
+    "href": "camping.html",
+    "title": "Camping & Overnight Stays",
     "section": "",
-    "text": "Move the year slider to compare the 10 reporting units with the most visits in each year. Hover over a bar for its count. Rankings use annual totals, not visits per day or park size.\n\n\n\n\n\n\n\n\nFigure 1: The 10 National Park Service units with the highest reported recreation visitation in each year, 2000–2025."
-  },
-  {
-    "objectID": "top-parks.html#compare-the-annual-top-10",
-    "href": "top-parks.html#compare-the-annual-top-10",
-    "title": "Top Parks Over Time",
-    "section": "",
-    "text": "Move the year slider to compare the 10 reporting units with the most visits in each year. Hover over a bar for its count. Rankings use annual totals, not visits per day or park size.\n\n\n\n\n\n\n\n\nFigure 1: The 10 National Park Service units with the highest reported recreation visitation in each year, 2000–2025."
-  },
-  {
-    "objectID": "explore.html",
-    "href": "explore.html",
-    "title": "Explore by Park",
-    "section": "",
-    "text": "Annual VisitationMonthly Visitation\n\n\nChoose a category and park to view its annual trend. Select a year to highlight that point; choose All Years to see range summaries. Hover over the chart for visit counts and national rank. Only years with reported data are shown.\n\n\n\n\n  \n    \n      \n        Choose Park (400 NPS Units)\n      \n      \n    \n\n    \n      \n        Filter Category\n      \n      \n        All Categories\n        National Parks & Preserves\n        Recreation Areas, Seashores & Parkways\n        Historic Sites, Battlefields & Memorials\n        National Monuments\n      \n    \n\n    \n      \n        Year\n      \n      \n        All Years (2000–2025)\n      \n    \n  \n\n\n\n\n  \n    \n      \n        National Park illustrated overview\n        Horizontal screenprint illustration for the selected park.\n      \n    \n  \n\n  \n    \n\n    \n      \n      \n    \n\n    \n      \n\n\n\nYears Shown\n\n\n\nEnd-Year Visits\n\n\n\nPeak Year in Range\n\n\n\nLowest Year in Range\n\n\n\nMedian Annual Visits\n\n\n\nTotal Visits in Range\n\n\n\n\n\n    \n  \n\n\n\n\n  \n  \n    Each point shows one calendar year's total recreation visits for the selected unit (hover any point for exact visits and national rank that year). Source: NPS Visitor Use Statistics (2000–2025).\n  \n\n\n\n\n\n\n\nThe charts below combine monthly recreation visits for 2000–2025 across all available NPS exports.\n\n\n\n\n  \n    \n      Month\n      \n    \n    \n      Year for park comparison\n      \n    \n    \n      Park trend\n      \n    \n  \n  \n    Hover over a point or bar for exact recreation visits. Park rankings include\n    only units reporting data for the selected month and year."
-  },
-  {
-    "objectID": "index.html",
-    "href": "index.html",
-    "title": "National Park Visitation Through the Years",
-    "section": "",
-    "text": "Each dot is one NPS unit-year, colored by park category and nudged slightly around its year to reveal overlapping observations. Hover for the unit and visit count; drag horizontally to zoom. Use Park Attendance for annual and monthly views, or Visitation After 2020 for a fixed-period comparison.\n\n\n\n\n\n\n\n\nFigure 1: Annual recreation visits by NPS unit category, 2000–2025. Each colored point represents one unit-year; slight horizontal jitter reveals overlapping observations, and the log scale keeps small and large units visible. Source: NPS Visitor Use Statistics."
-  },
-  {
-    "objectID": "index.html#how-do-visits-vary-across-park-categories",
-    "href": "index.html#how-do-visits-vary-across-park-categories",
-    "title": "National Park Visitation Through the Years",
-    "section": "",
-    "text": "Each dot is one NPS unit-year, colored by park category and nudged slightly around its year to reveal overlapping observations. Hover for the unit and visit count; drag horizontally to zoom. Use Park Attendance for annual and monthly views, or Visitation After 2020 for a fixed-period comparison.\n\n\n\n\n\n\n\n\nFigure 1: Annual recreation visits by NPS unit category, 2000–2025. Each colored point represents one unit-year; slight horizontal jitter reveals overlapping observations, and the log scale keeps small and large units visible. Source: NPS Visitor Use Statistics."
-  },
-  {
-    "objectID": "index.html#key-takeaways-20002025",
-    "href": "index.html#key-takeaways-20002025",
-    "title": "National Park Visitation Through the Years",
-    "section": "Key Takeaways (2000–2025)",
-    "text": "Key Takeaways (2000–2025)\n\n\n\n\nRecreation Areas & Parkways\n\n\n1.09M\n\n\nMedian annual visits across 44 units (1,109 observations). Open scenic parkways and shorelines lead the system in typical volume.\n\n\n\n\n\n\nNational Parks & Preserves\n\n\n520K\n\n\nMedian annual visits across 76 units (1,953 observations). Flagship natural parks draw sustained crowds, with leaders exceeding 10M visits.\n\n\n\n\n\n\nHistoric Sites & Memorials\n\n\n113K\n\n\nMedian annual visits across 208 units (4,922 observations). Over half of all reporting units preserve focused historical and memorial heritage.\n\n\n\n\n\n\nNational Monuments\n\n\n97K\n\n\nMedian annual visits across 72 units (1,628 observations). Protects landmark geological, archaeological, and cultural sites across the nation."
+    "text": "Field Report No. 04 · Wilderness Stays\n\nLife Under the Stars: 26 Years of National Park Camping\n\n\nWhile millions of visitors experience national parks on scenic drives and day hikes, staying overnight reveals another dimension of public land use. National Park Service records track over 223 million camper nights and 361 million total overnight stays between 2000 and 2025 across designated campgrounds, RV pads, backcountry permits, and concession lodging.\n\n\n\n\n\nTent Campers\n\n83.7M\n\n\n37.5% of all camper nights (2000–2025)\n\n\n\n\n\nRV Campers\n\n59.6M\n\n\n26.7% of all camper nights\n\n\n\n\n\nBackcountry Nights\n\n47.5M\n\n\n21.3% permitted wilderness nights\n\n\n\n\n\n#1 Camping Park\n\nYosemite\n\n\n~698,000 camper nights in 2024\n\n\n\n\n\n\n  \n    Trend Analysis\n    National Park Overnight Stays by Camping Type (2000–2025)\n  \n  Annual Totals\n\n\nExplore how Americans stayed overnight in national parks over the past 26 years. Tent camping remains the most common outdoor accommodation, while RV camping grew steadily prior to 2020. Backcountry permits demonstrate the enduring appeal of primitive wilderness adventures.\n\n\n\n\n\n\n\n\n\nFigure 1\n\n\n\n\n\n\nNote: The 2020 Camping Anomaly\n\n\nDuring spring 2020, virtually all developed campgrounds closed under COVID health directives. Yet while tent and RV camping plunged by nearly 35%, backcountry wilderness stays rebounded the quickest in late summer 2020 as hikers sought solitary outdoor refuge with physical distancing.\n\n\n\n\n\n\n\n  \n    \n      Interactive Field Notebook\n      Park Camping Explorer: 127 Overnight Destinations\n    \n    Field Explorer\n  \n\n  \n    Select any national park below to examine its 2000–2025 camping breakdown between tent campers, RV travelers, and backcountry wilderness permits.\n  \n\n  \n    \n      \n        \n          Choose Primary Camping Park\n        \n        \n      \n      \n        \n          Accommodation View\n        \n        \n          All Accommodations (Comparative)\n          Tent Campers Only\n          RV Campers Only\n          Backcountry Permits Only\n          Total Overnight Campers Only\n        \n      \n      \n        \n          Filter by Name\n        \n        \n      \n    \n\n    \n      \n        \n          ⚖️ Compare with:\n        \n        \n          -- None (Single Park View) --\n        \n      \n      \n        \n          Overlay a second park to contrast camping volume, tent/RV preferences, and wilderness stays.\n        \n      \n    \n  \n\n  \n    \n      \n        Total Camper Nights\n        -\n        2000–2025 cumulative nights\n      \n    \n    \n      \n        Dominant Style\n        -\n        Largest share of camper nights\n      \n    \n    \n      \n        Overnight Ratio\n        -\n        Camper nights per recreation visit\n      \n    \n    \n      \n        Peak Camping Year\n        -\n        Highest single-year volume\n      \n    \n  \n\n  \n    \n    \n  \n\n  \n    Note: Overnight Profile\n    \n      Select a park above to view its overnight profile and camping trends.\n    \n  \n\n\n\n\n\n\n\n\n\n\n  \n    Seasonal Flow\n    Monthly Camping Rhythm\n  \n\n\nAverage camper nights by month across all U.S. parks. July and August see over four times the camping activity of shoulder seasons.\n\n\n\n\n\n\n\n\n\nFigure 2\n\n\n\n\n\n\n\n\n\n  \n    Top Destinations\n    Most Camped Parks (2024)\n  \n\n\nThe top 10 national parks with the greatest volume of overnight campers across developed sites and backcountry trails.\n\n\n\n\n\n\n\n\n\nFigure 3\n\n\n\n\n\n\n\n\n\n\nContinue Exploring the Journal\n\nField Chapters\n\n\nFollow the trail forward to explore individual park trends, state distributions, or post-2020 shifts:\n\n\n🏕️ The Big Picture 🌲 Find Your Park 🗺️ Map by State 🏆 Top Parks 📈 Shifts After 2020 📖 About & Data Notes"
   },
   {
     "objectID": "map.html",
     "href": "map.html",
-    "title": "Explore Park Visitation Across the U.S.",
+    "title": "Map by State: Geographic Distribution",
     "section": "",
-    "text": "Choose a month and year to see where visits were recorded across the country. The selectors combine all matching NPS exports. Hover over a state for its total visits, reporting units, region, and most-visited park.\n\n\n\n\n  \n    Month\n    \n  \n  \n    Year\n    \n  \n  \n    \n  \n\n\n\n  \n  \n    Darker green indicates more recreation visits. This state map includes the 50 states and D.C.; U.S. territories are not shown.\n  \n\n\n\n  \n    Busiest State\n    \n    \n  \n  \n    Visits Shown\n    \n    Across states with reported data\n  \n  \n    Reporting Units\n    \n    Park units reporting visits\n  \n  \n    Top Park in Busiest State\n    \n    \n  \n\n\n\n  Source: NPS Visitor Use Statistics monthly exports. Matching export files are combined; states without reported data for the selected period are omitted."
+    "text": "Field Report No. 03 · Geographic Footprint\n\nMonthly Attendance Across the 50 States\n\n\nChoose a month and year to see where visits were recorded across the country. Hover over any state for its monthly total, reporting units, regional classification, and leading park destination.\n\n\n\n\n\n\n  \n    Month\n    \n  \n  \n    Year\n    \n  \n\n\n\n  \n  \n    Darker green indicates more recreation visits. This state map includes the 50 states and D.C.; U.S. territories are not shown.\n  \n\n\n\n  \n    Busiest State\n    \n    \n  \n  \n    Visits Shown\n    \n    Across states with reported data\n  \n  \n    Reporting Units\n    \n    Park units reporting visits\n  \n  \n    Top Park in Busiest State\n    \n    \n  \n\n\n\n  Source: NPS Visitor Use Statistics monthly exports. Matching export files are combined; states without reported data for the selected period are omitted."
+  },
+  {
+    "objectID": "index.html",
+    "href": "index.html",
+    "title": "The Big Picture: System-Wide Visitation",
+    "section": "",
+    "text": "Field Report No. 01 · System Overview\n\n\nAs of 2025, the National Park System encompasses 429 official units, with 400 reporting public recreation visits in modern records. This journal tracks 2000–2025 attendance patterns across the full system, while establishing a specialized field database of 87 curated units (all 63 designated National Parks and Preserves, plus 24 high-profile parkways, memorials, and recreation areas) for focused comparisons."
+  },
+  {
+    "objectID": "index.html#nps-classification-findings",
+    "href": "index.html#nps-classification-findings",
+    "title": "The Big Picture: System-Wide Visitation",
+    "section": "NPS Classification Findings",
+    "text": "NPS Classification Findings\n\n\n\nNational Parks & Preserves\n\n520K median\n\n\nLarge, congressionally designated natural landscapes known for scenic, geological, and ecological significance. Preserves share park characteristics but permit regulated hunting and trapping.\n\n\n\n\n\nRecreation Areas & Parkways\n\n1.09M median\n\n\nUnits focused on outdoor water recreation, coastal shorelines, and scenic driving corridors. Open access and multi-entry road networks contribute to high annual volume.\n\n\n\n\n\nHistoric Sites & Memorials\n\n113K median\n\n\nSites dedicated to American history, military battlefields, and national commemorative memorials. These make up over half of all system units and emphasize education and preservation.\n\n\n\n\n\nNational Monuments\n\n97K median\n\n\nEstablished primarily by Presidential proclamation under the Antiquities Act to protect specific historic landmarks, archaeological sites, or scientific resources.\n\n\n\n\n\n\n\nContinue Exploring the Journal\n\nField Chapters\n\n\nDive deeper into individual park histories, geographic concentrations, and overnight patterns across our notes:\n\n\n🌲 Find Your Park 🗺️ Map by State 🏆 Top Parks ⛺ Camping & Stays 📈 Shifts After 2020"
+  },
+  {
+    "objectID": "explore.html",
+    "href": "explore.html",
+    "title": "Find Your Park: Individual Attendance",
+    "section": "",
+    "text": "Field Report No. 02 · Park Directory\n\nIndividual Attendance Trajectories\n\n\nExamine 26 years of attendance history for the curated cohort of 87 National Park Service units. Use the category filters to narrow your search, inspect annual trends and national ranks, or switch to monthly patterns to see seasonal surges.\n\n\n\nAnnual VisitationMonthly Visitation\n\n\n\n\n\n\n  \n    \n      \n        Choose Park (87 Curated Units)\n      \n      \n    \n\n    \n      \n        Filter Category\n      \n      \n        All Categories\n        National Parks & Preserves\n        Recreation Areas, Seashores & Parkways\n        Historic Sites, Battlefields & Memorials\n        National Monuments\n      \n    \n\n    \n      \n        Year Highlight\n      \n      \n        All (2000–2025)\n      \n    \n  \n\n  \n    \n      \n        ⚖️ Compare with:\n      \n      \n        -- None (Single Park View) --\n      \n    \n    \n      \n        Overlay a second park above to compare visitation trends side-by-side.\n      \n    \n  \n\n\n\n\n  \n    \n      \n        National Park WPA Travel Poster\n        Vintage screenprint WPA travel poster for the selected park.\n      \n    \n  \n\n  \n    \n\n    \n      \n      \n    \n\n    \n      \n\n\n\nYears Shown\n\n\n\nEnd-Year Visits\n\n\n\nPeak Year in Range\n\n\n\nLowest Year in Range\n\n\n\nMedian Annual Visits\n\n\n\nTotal Visits in Range\n\n\n\n\n\n    \n\n    \n      \n        Official Park Site\n      \n      \n        Explore on NPS.gov\n        ↗\n      \n    \n  \n\n\n\n\n  \n  \n    Each point shows one calendar year's total recreation visits for the selected unit (hover any point for exact visits and national rank that year). Source: NPS Visitor Use Statistics (2000–2025).\n  \n\n\n\n\n\n\n\n\n\n\n\n  \n    \n      Month\n      \n    \n    \n      Year for park comparison\n      \n    \n    \n      Park trend\n      \n    \n  \n  \n    Hover over a point or bar for exact recreation visits. Park rankings include\n    only units reporting data for the selected month and year.\n  \n  \n    \n    \n  \n\n\n\n\n\n\n\n\n\n\n\nContinue Exploring the Journal\n\nField Chapters\n\n\nFollow the trail forward to explore park rankings, state maps, or camping wilderness stays:\n\n\n🏕️ The Big Picture 🏆 Top Parks 🗺️ Map by State ⛺ Camping & Stays 📈 Shifts After 2020 📖 About & Data Notes"
+  },
+  {
+    "objectID": "top-parks.html",
+    "href": "top-parks.html",
+    "title": "Top Parks",
+    "section": "",
+    "text": "Field Report No. 05 · Leaderboards\n\nThe Top 10 Busiest Parks Through Time\n\n\nMove the year slider to compare the 10 reporting units with the highest attendance in each year from 2000 to 2025. Notice how open-access scenic corridors like the Blue Ridge Parkway and Golden Gate National Recreation Area consistently rank near the top alongside flagship wilderness parks.\n\n\n\n\n  Compare the Annual Top 10 (2000–2025)\n\n\nPress play or drag the year slider below the chart to watch rankings shift across 26 years. Hover over any bar to view the exact annual visit count and ranking.\n\n\n\n\n\n\n\n\n\nFigure 1\n\n\n\n\n\n\nNote: Why Parkways Dominate the Top Ranks\n\n\nThe Blue Ridge Parkway in North Carolina and Virginia regularly tops 15 million visits per year. Unlike self-contained parks like Yellowstone or Grand Canyon with guarded entrance gates, the Parkway features hundreds of open access intersections connecting mountain towns, welcoming both long-distance road trippers and daily regional commuters.\n\n\n\n\n\n\nContinue Exploring the Journal\n\nField Chapters\n\n\nExplore other chapters in the journal:\n\n\n🏕️ The Big Picture 🌲 Find Your Park 🗺️ Map by State ⛺ Camping & Stays 📈 Shifts After 2020 📖 About & Data Notes"
   },
   {
     "objectID": "story.html",
     "href": "story.html",
     "title": "Visitation Shifts After 2020",
     "section": "",
-    "text": "The 2020 pandemic triggered sharp, uneven disruptions across the National Park System. Open outdoor destinations like scenic parkways and flagship national parks rebounded quickly—surpassing pre-pandemic benchmarks by 2025. In contrast, urban monuments and historic sites took deeper hits and still trail 2019 attendance by roughly 14%. Below, trace the category-wide recovery trajectories followed by the individual park units with the largest post-2019 volume shifts."
+    "text": "Field Report No. 06 · Post-Pandemic Trajectories\n\n\nThe 2020 pandemic triggered sharp, uneven disruptions across the National Park System. Open outdoor destinations like scenic parkways and flagship national parks rebounded quickly—surpassing pre-pandemic benchmarks by 2025. In contrast, urban monuments and enclosed historic sites took deeper hits and still trail 2019 attendance."
   },
   {
     "objectID": "story.html#category-recovery-trajectories-20152025",
     "href": "story.html#category-recovery-trajectories-20152025",
     "title": "Visitation Shifts After 2020",
     "section": "Category Recovery Trajectories (2015–2025)",
-    "text": "Category Recovery Trajectories (2015–2025)\n\n\n\n\n\n\n\n\nFigure 1: Annual recreation visits across 372 continuously reporting NPS units, summed by category and indexed so each category’s 2019 total equals 100."
+    "text": "Category Recovery Trajectories (2015–2025)\n\n\n\n\n\n\n\n\nFigure 1"
   },
   {
     "objectID": "story.html#to-2025-largest-park-shifts",
     "href": "story.html#to-2025-largest-park-shifts",
     "title": "Visitation Shifts After 2020",
     "section": "2019 to 2025: Largest Park Shifts",
-    "text": "2019 to 2025: Largest Park Shifts\n\n\n\n\n\n\n\n\nFigure 2: Top 10 absolute increases and decreases in annual recreation visits between 2019 and 2025 among units reporting in both years."
+    "text": "2019 to 2025: Largest Park Shifts\n\n\n\n\n\n\n\n\nFigure 2"
   }
 ]
