@@ -89,9 +89,6 @@ ui <- HTML(paste0(
     <label for="state-map-year" class="form-label fw-semibold" style="color:#1E382B;">Year</label>
     <select id="state-map-year" class="form-select" aria-label="Select year"></select>
   </div>
-  <div class="col-md-4">
-    <p id="state-map-coverage" class="mb-2" style="font-size:0.88rem;color:#5A6B60;"></p>
-  </div>
 </div>
 
 <div style="background:#FAF7F0;border:1px solid #D5D2C4;border-radius:14px;padding:12px 16px 8px;box-shadow:0 4px 16px rgba(30,56,43,0.04);">
@@ -137,7 +134,8 @@ ui <- HTML(paste0(
   const fmt = new Intl.NumberFormat("en-US");
 
   function setText(id, value) {
-    document.getElementById(id).textContent = value;
+    const el = document.getElementById(id);
+    if (el) el.textContent = value;
   }
 
   function fillYears() {
@@ -167,7 +165,6 @@ ui <- HTML(paste0(
     setText("map-unit-count", fmt.format(unitCount));
     setText("map-top-park", busiest.top_park);
     setText("map-top-park-detail", `${fmt.format(busiest.top_park_visits)} visits in ${busiest.state}`);
-    setText("state-map-coverage", `${monthLabel} ${year} · ${selected.length} states reporting`);
 
     Plotly.react("state-choropleth", [{
       type: "choropleth",

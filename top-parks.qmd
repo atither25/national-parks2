@@ -45,11 +45,7 @@ top_by_year <- annual_visits |>
 ::: {.np-card}
 ```{=html}
 <div class="np-card-header">
-  <div>
-    <span class="np-badge np-badge-forest">Animated Leaderboard</span>
-    <h3 style="font-size: 1.35rem; margin: 6px 0 0 0;">Compare the Annual Top 10 (2000–2025)</h3>
-  </div>
-  <span class="np-stamp">Interactive Race</span>
+  <h3 style="font-size: 1.35rem; margin: 0;">Compare the Annual Top 10 (2000–2025)</h3>
 </div>
 ```
 

@@ -1,11 +1,10 @@
 ---
-title: "About the Field Journal"
+title: "About the Journal"
 subtitle: "Research questions, methodological framework, data sources, and notes on National Park Service numbers"
 toc: false
 ---
 
 ::: {.np-page-header}
-<span class="np-page-tag">Notes · Methodological Preface</span>
 <h2 style="font-size: 1.65rem; margin-top: 6px; margin-bottom: 8px; color: #1F2E25;">Behind the Trailhead: Research Framework</h2>
 <p style="margin-bottom: 0; color: #526357; max-width: 840px; font-size: 1.02rem;">
 This field journal investigates 26 years of attendance, overnight camping, and seasonal dynamics across America's National Park System to better understand how the public interacts with preserved lands.

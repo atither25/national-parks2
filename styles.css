@@ -406,3 +406,164 @@ a:hover {
   margin: 0 !important;
   padding: 0 !important;
 }
+
+
+/* ==========================================================================
+   Phase 5 — Microinteractions, Trail Progress & Visual Polish
+   ========================================================================== */
+
+/* 1. Subtle Hover & Microinteractions for Cards, Notes, Badges & Buttons */
+.np-card,
+.np-card-warm,
+.np-stat-box,
+.np-chart-container,
+.np-explore-split {
+  transition: transform 0.22s cubic-bezier(0.2, 0, 0.2, 1),
+              box-shadow 0.22s cubic-bezier(0.2, 0, 0.2, 1),
+              border-color 0.22s ease;
+}
+
+.np-card:hover,
+.np-card-warm:hover,
+.np-chart-container:hover {
+  transform: translateY(-2.5px);
+  box-shadow: 0 10px 24px rgba(30, 56, 43, 0.08);
+}
+
+.np-stat-box:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 18px rgba(30, 56, 43, 0.07);
+}
+
+/* Field note paper tilt on hover */
+.np-field-note {
+  transition: transform 0.24s cubic-bezier(0.2, 0, 0.2, 1),
+              box-shadow 0.24s cubic-bezier(0.2, 0, 0.2, 1);
+}
+
+.np-field-note:hover {
+  transform: translateY(-2px) rotate(-0.3deg);
+  box-shadow: 0 8px 20px rgba(50, 45, 30, 0.1);
+}
+
+/* Badges, Stamps, & Icons Micro-bounce */
+.np-badge,
+.np-stamp,
+.np-page-tag,
+.np-icon-badge {
+  display: inline-flex;
+  align-items: center;
+  transition: transform 0.18s ease, box-shadow 0.18s ease, filter 0.18s ease;
+}
+
+.np-badge:hover,
+.np-stamp:hover,
+.np-page-tag:hover {
+  transform: translateY(-1.5px) scale(1.02);
+}
+
+.np-icon-badge:hover {
+  transform: rotate(6deg) scale(1.06);
+}
+
+/* Nav links and Buttons microinteractions */
+.navbar-nav .nav-link {
+  position: relative;
+  transition: color 0.18s ease, transform 0.18s ease;
+}
+
+.navbar-nav .nav-link:hover {
+  transform: translateY(-1px);
+}
+
+.btn,
+.np-explore-controls button,
+.form-select {
+  transition: all 0.18s ease-in-out;
+}
+
+.btn:hover,
+.np-explore-controls button:hover {
+  transform: translateY(-1.5px);
+}
+
+.btn:active,
+.np-explore-controls button:active {
+  transform: translateY(0);
+}
+
+/* 2. Scroll Trail Progress Indicator */
+.trail-progress-container {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 6px;
+  background: rgba(220, 214, 197, 0.5);
+  z-index: 1050;
+  pointer-events: none;
+}
+
+.trail-track {
+  position: relative;
+  width: 100%;
+  height: 100%;
+}
+
+.trail-fill {
+  position: absolute;
+  top: 0;
+  left: 0;
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(90deg, var(--np-forest), var(--np-terracotta), var(--np-gold));
+  border-radius: 0 3px 3px 0;
+  transition: width 0.08s linear;
+}
+
+.trail-hiker {
+  position: absolute;
+  top: -7px;
+  left: 0%;
+  transform: translateX(-50%);
+  font-size: 13px;
+  line-height: 1;
+  filter: drop-shadow(0 1px 2px rgba(0,0,0,0.25));
+  transition: left 0.08s linear;
+  user-select: none;
+}
+
+/* 3. Entrance & Reveal Animations */
+.np-reveal-item {
+  opacity: 0;
+  transform: translateY(14px);
+  transition: opacity 0.45s cubic-bezier(0.16, 1, 0.3, 1),
+              transform 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: opacity, transform;
+}
+
+.np-reveal-item.np-revealed {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* 4. Accessibility: Respect prefers-reduced-motion */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    transform: none !important;
+  }
+
+  .trail-progress-container {
+    display: none !important;
+  }
+
+  .np-reveal-item {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}

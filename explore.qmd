@@ -20,10 +20,6 @@ Examine 26 years of attendance history for the curated cohort of 87 National Par
 
 ## Annual Visitation
 
-Choose a category and park to view its annual trend. Select a year to highlight
-that point; choose **All Years** to see range summaries. Hover over the chart
-for visit counts and national rank. Only years with reported data are shown.
-
 ```{r}
 #| label: unified-park-explorer
 #| column: page-inset
@@ -179,21 +175,14 @@ ui <- HTML(paste0(
 <!-- 1. TOP BAR: Choose Park, Category Filter & Year Dropdown -->
 <div class="np-explore-controls">
   <div class="row g-3 align-items-end">
-    <div class="col-md-4">
+    <div class="col-md-5">
       <label for="park-art-select" style="font-size:0.78rem;text-transform:uppercase;letter-spacing:0.05em;font-weight:700;color:#1E382B;display:block;margin-bottom:4px;">
         Choose Park (87 Curated Units)
       </label>
       <select id="park-art-select" class="form-select" style="background-color:#FAF7F0;border-color:#C6C2B2;color:#1E382B;font-weight:600;" aria-label="Select a National Park Service unit"></select>
     </div>
 
-    <div class="col-md-3">
-      <label for="park-search-input" style="font-size:0.78rem;text-transform:uppercase;letter-spacing:0.05em;font-weight:700;color:#4A5B51;display:block;margin-bottom:4px;">
-        Quick Search
-      </label>
-      <input type="text" id="park-search-input" class="form-control" placeholder="Search park name..." style="background-color:#FAF7F0;border-color:#C6C2B2;color:#223028;">
-    </div>
-
-    <div class="col-md-3">
+    <div class="col-md-4">
       <label for="park-cat-filter" style="font-size:0.78rem;text-transform:uppercase;letter-spacing:0.05em;font-weight:700;color:#4A5B51;display:block;margin-bottom:4px;">
         Filter Category
       </label>
@@ -206,7 +195,7 @@ ui <- HTML(paste0(
       </select>
     </div>
 
-    <div class="col-md-2">
+    <div class="col-md-3">
       <label for="year-select" style="font-size:0.78rem;text-transform:uppercase;letter-spacing:0.05em;font-weight:700;color:#4A5B51;display:block;margin-bottom:4px;">
         Year Highlight
       </label>
@@ -322,6 +311,41 @@ const fmt = new Intl.NumberFormat("en-US");
   function classifyMotif(park, parkType, knownFor) {
     const p = (park || "").toLowerCase();
     const k = (knownFor || "").toLowerCase();
+
+    // Specific Iconic Distinct National Parks
+    if (p.includes("biscayne")) {
+      return { id: "biscayne", label: "Boca Chita Lighthouse, Coral Reefs & Sea Turtle" };
+    }
+    if (p.includes("dry tortugas")) {
+      return { id: "dry_tortugas", label: "Fort Jefferson Brick Bastion & Coral Waters" };
+    }
+    if (p.includes("virgin islands")) {
+      return { id: "virgin_islands", label: "Trunk Bay Tropical Waters & Coconut Palms" };
+    }
+    if (p.includes("everglades")) {
+      return { id: "everglades", label: "Sawgrass Prairie River of Grass & Egret" };
+    }
+    if (p.includes("cape hatteras")) {
+      return { id: "cape_hatteras", label: "Cape Hatteras Spiral Lighthouse & Sea Oats" };
+    }
+    if (p.includes("big bend")) {
+      return { id: "big_bend", label: "Santa Elena Canyon & Rio Grande" };
+    }
+    if (p.includes("death valley")) {
+      return { id: "death_valley", label: "Badwater Basin Salt Flats & Zabriskie Point" };
+    }
+    if (p.includes("crater lake")) {
+      return { id: "crater_lake", label: "Crater Lake Caldera Rim & Wizard Island" };
+    }
+    if (p.includes("zion")) {
+      return { id: "zion", label: "Zion Canyon Great White Throne Monolith" };
+    }
+    if (p.includes("congaree")) {
+      return { id: "congaree", label: "Old-Growth Hardwood Swamp & Cypress Knees" };
+    }
+    if (p.includes("white sands")) {
+      return { id: "white_sands", label: "White Gypsum Sand Dunes & Soaptree Yucca" };
+    }
 
     if (p.includes("gateway arch") || k.includes("st. louis arch")) {
       return { id: "gateway_arch", label: "Gateway Arch & Riverfront" };
@@ -1034,6 +1058,7 @@ const fmt = new Intl.NumberFormat("en-US");
           ${detailedPine(572, 330, 88, C.pineDark)}
         `;
 
+      case "everglades":
       case "subtropical_wetlands":
         return `
           <!-- Everglades Subtropical Sawgrass Marsh & Waterbird -->
@@ -1053,6 +1078,214 @@ const fmt = new Intl.NumberFormat("en-US");
           <path d="M132,202 Q94,196 76,218 M132,202 Q158,178 184,192 M132,202 Q166,202 182,224" fill="none" stroke="${C.pineSoft}" stroke-width="5.5" stroke-linecap="round"/>
           <!-- Great White Egret poised in shallow marsh -->
           <path d="M356,338 L356,316 M350,316 C350,308 364,306 368,312 C370,304 372,294 366,292 L376,293" fill="none" stroke="${C.cream}" stroke-width="2.6" stroke-linecap="round"/>
+        `;
+
+      case "biscayne":
+        return `
+          <!-- Biscayne Bay: Translucent Turquoise Coral Waters -->
+          <rect x="20" y="270" width="600" height="110" fill="#3A8E98"/>
+          <rect x="20" y="325" width="600" height="55" fill="#245A66"/>
+          <!-- Distant mangrove key islands on horizon -->
+          <path d="M20,274 Q120,266 220,274 L220,282 L20,282 Z" fill="${C.pineSoft}" fill-opacity="0.7"/>
+          <path d="M420,274 Q520,266 620,274 L620,282 L420,282 Z" fill="${C.pineSoft}" fill-opacity="0.7"/>
+          <!-- Coral ragstone key & sandy spit on right -->
+          <path d="M360,380 L390,296 Q470,286 620,292 L620,380 Z" fill="${C.sandTan}"/>
+          <path d="M420,380 L440,312 Q510,302 620,308 L620,380 Z" fill="#8C7A5B"/>
+          <!-- Boca Chita Key 65-ft Coral Rock Ornamental Lighthouse -->
+          <polygon points="508,312 516,168 534,168 542,312" fill="${C.cream}" stroke="${C.pineDark}" stroke-width="1.6"/>
+          <line x1="510" y1="272" x2="540" y2="272" stroke="#8C7A5B" stroke-width="2"/>
+          <line x1="512" y1="234" x2="538" y2="234" stroke="#8C7A5B" stroke-width="2"/>
+          <line x1="514" y1="198" x2="536" y2="198" stroke="#8C7A5B" stroke-width="2"/>
+          <rect x="510" y="164" width="30" height="6" rx="2" fill="${C.pineDark}"/>
+          <rect x="517" y="148" width="16" height="16" fill="${C.ochreGlow}" stroke="${C.pineDark}" stroke-width="1.4"/>
+          <polygon points="513,148 525,132 537,148" fill="${C.pineMid}"/>
+          <line x1="525" y1="132" x2="525" y2="124" stroke="${C.pineDark}" stroke-width="1.5"/>
+          <path d="M521,312 L521,296 Q525,291 529,296 L529,312 Z" fill="${C.pineDark}"/>
+          <!-- Sweeping tropical coconut palm leaning over water from the key -->
+          <path d="M584,330 Q560,240 500,190" fill="none" stroke="#5A4320" stroke-width="9" stroke-linecap="round"/>
+          <path d="M500,190 Q430,180 400,214 M500,190 Q450,150 410,166 M500,190 Q520,140 560,154 M500,190 Q540,174 570,210 M500,190 Q475,214 480,244" fill="none" stroke="${C.pineMid}" stroke-width="6.5" stroke-linecap="round"/>
+          <path d="M500,190 Q440,178 416,206 M500,190 Q460,154 426,168 M500,190 Q515,146 548,158 M500,190 Q532,176 558,206" fill="none" stroke="${C.pineSoft}" stroke-width="3" stroke-linecap="round"/>
+          <!-- Water ripples and coral reef shadow -->
+          <ellipse cx="230" cy="336" rx="90" ry="24" fill="#245A66" fill-opacity="0.45"/>
+          <path d="M80,315 Q190,305 310,315 M120,345 Q240,335 360,345" fill="none" stroke="${C.cream}" stroke-width="1.8" stroke-opacity="0.6"/>
+          <!-- Green Sea Turtle swimming gracefully underwater -->
+          <ellipse cx="210" cy="332" rx="28" ry="18" fill="${C.pineDark}"/>
+          <ellipse cx="210" cy="332" rx="24" ry="15" fill="${C.pineMid}"/>
+          <path d="M222,324 Q244,302 262,310 Q246,326 226,328" fill="${C.pineDark}"/>
+          <path d="M198,340 Q216,364 234,358 Q222,344 204,338" fill="${C.pineDark}"/>
+          <ellipse cx="242" cy="330" rx="9" ry="6" fill="${C.pineDark}"/>
+          <path d="M188,326 Q176,320 170,326 Q178,332 186,330" fill="${C.pineDark}"/>
+          <path d="M186,336 Q174,340 170,346 Q178,348 186,340" fill="${C.pineDark}"/>
+        `;
+
+      case "dry_tortugas":
+        return `
+          <!-- Dry Tortugas: Crystalline Aquamarine Ocean of the Florida Straits -->
+          <rect x="20" y="260" width="600" height="120" fill="#2E7F8E"/>
+          <rect x="20" y="320" width="600" height="60" fill="#1C535E"/>
+          <!-- Turquoise moat surrounding the fort -->
+          <path d="M60,310 L580,310 L620,380 L20,380 Z" fill="#4AA3B0"/>
+          <!-- Moat outer counterscarp & white coral sand spit -->
+          <path d="M20,358 Q320,352 620,358 L620,380 L20,380 Z" fill="${C.sandWarm}"/>
+          <line x1="20" y1="362" x2="620" y2="362" stroke="#B8A47E" stroke-width="2.5"/>
+          <!-- Massive 16-million Red-Brick Hexagonal Fort Jefferson Bastion -->
+          <polygon points="90,310 110,210 530,210 550,310" fill="${C.terracotta}" stroke="${C.terraDark}" stroke-width="2"/>
+          <polygon points="86,210 106,198 534,198 554,210" fill="${C.cream}" stroke="${C.terraDark}" stroke-width="1.5"/>
+          ${[145, 195, 245, 295, 345, 395, 445, 495].map(x => `
+            <path d="M${x},242 L${x},226 Q${x + 8},218 ${x + 16},226 L${x + 16},242 Z" fill="${C.terraDark}"/>
+            <path d="M${x},282 L${x},266 Q${x + 8},258 ${x + 16},266 L${x + 16},282 Z" fill="${C.terraDark}"/>
+          `).join("")}
+          <polygon points="90,310 110,210 135,210 120,310" fill="${C.terraRust}"/>
+          <polygon points="505,210 530,210 550,310 525,310" fill="${C.terraRust}"/>
+          <!-- Magnificent Frigatebird silhouette soaring overhead with forked tail -->
+          <path d="M260,110 Q286,88 320,96 Q354,88 380,110 Q350,102 332,112 L326,134 L320,118 L314,134 L308,112 Q290,102 260,110 Z" fill="${C.pineDark}"/>
+          <!-- White seafoam ripples in the clear moat -->
+          <path d="M80,336 Q220,328 360,336 M320,348 Q440,342 560,348" fill="none" stroke="${C.cream}" stroke-width="1.8" stroke-opacity="0.8"/>
+        `;
+
+      case "virgin_islands":
+        return `
+          <!-- Virgin Islands: Caribbean Turquoise Bay (Trunk Bay, St. John) -->
+          <rect x="20" y="260" width="600" height="120" fill="#3696A6"/>
+          <rect x="20" y="320" width="600" height="60" fill="#206473"/>
+          <path d="M20,266 Q140,170 340,260 L340,280 L20,280 Z" fill="${C.pineSoft}"/>
+          <path d="M40,266 Q180,190 380,268 L380,280 L40,280 Z" fill="${C.pineMid}" fill-opacity="0.8"/>
+          <!-- Crescent white coral sand beach -->
+          <path d="M20,330 Q260,280 500,320 L620,332 L620,380 L20,380 Z" fill="${C.cream}"/>
+          <path d="M20,346 Q260,298 500,336 L620,348 L620,380 L20,380 Z" fill="${C.sandTan}"/>
+          <!-- Slanted Coconut Palm arching out over the emerald water -->
+          <path d="M110,380 Q130,280 220,210" fill="none" stroke="#664D2B" stroke-width="11" stroke-linecap="round"/>
+          <path d="M220,210 Q140,190 110,230 M220,210 Q160,150 120,172 M220,210 Q250,140 290,160 M220,210 Q280,180 310,224 M220,210 Q240,234 260,266 M220,210 Q190,240 180,270" fill="none" stroke="${C.pineMid}" stroke-width="7" stroke-linecap="round"/>
+          <path d="M220,210 Q150,194 126,226 M220,210 Q172,156 136,176 M220,210 Q246,146 280,164 M220,210 Q272,184 298,220" fill="none" stroke="${C.pineSoft}" stroke-width="3.5" stroke-linecap="round"/>
+          <polygon points="380,286 405,270 435,274 445,286" fill="${C.pineDark}"/>
+          <path d="M60,326 Q240,276 460,314" fill="none" stroke="${C.cream}" stroke-width="2.5" stroke-opacity="0.85"/>
+        `;
+
+      case "cape_hatteras":
+        return `
+          <!-- Atlantic Ocean & Rolling Coastal Sand Dunes with Sea Oats -->
+          <rect x="20" y="275" width="600" height="105" fill="${C.waterMid}"/>
+          <rect x="20" y="325" width="600" height="55" fill="${C.waterDeep}"/>
+          <path d="M20,320 Q160,270 320,310 Q460,280 620,315 L620,380 L20,380 Z" fill="${C.sandTan}"/>
+          <path d="M80,340 Q220,300 400,345 Q520,320 620,350 L620,380 L80,380 Z" fill="${C.sandWarm}"/>
+          ${[60, 110, 160, 240, 290, 480, 540, 580].map(x => `
+            <path d="M${x},330 Q${x - 8},290 ${x - 14},270 M${x},330 Q${x + 6},295 ${x + 12},276" fill="none" stroke="${C.pineMid}" stroke-width="1.8" stroke-linecap="round"/>
+          `).join("")}
+          <polygon points="340,320 345,286 375,286 380,320" fill="${C.terracotta}" stroke="${C.terraDark}" stroke-width="1.5"/>
+          <polygon points="346,286 352,120 368,120 374,286" fill="${C.cream}" stroke="${C.pineDark}" stroke-width="1.8"/>
+          <!-- Iconic Black Spiral Candy-Cane Stripes -->
+          <polygon points="347,270 350,250 370,240 373,260" fill="${C.pineDark}"/>
+          <polygon points="349,230 351,210 369,200 371,220" fill="${C.pineDark}"/>
+          <polygon points="351,190 352,170 367,160 369,180" fill="${C.pineDark}"/>
+          <polygon points="352,150 353,135 366,130 367,144" fill="${C.pineDark}"/>
+          <rect x="348" y="116" width="24" height="5" rx="1.5" fill="${C.pineDark}"/>
+          <rect x="352" y="104" width="16" height="13" fill="${C.ochreGlow}" stroke="${C.pineDark}" stroke-width="1.4"/>
+          <polygon points="350,104 360,90 370,104" fill="${C.pineDark}"/>
+          <polygon points="360,110 620,50 620,160" fill="${C.ochreGlow}" fill-opacity="0.32"/>
+          <path d="M40,296 Q140,286 240,296 T440,296" fill="none" stroke="${C.cream}" stroke-width="2.2" stroke-opacity="0.8"/>
+        `;
+
+      case "death_valley":
+        return `
+          <!-- Death Valley: Zabriskie Point Golden Badlands & Badwater Salt Flats -->
+          <polygon points="20,290 80,180 180,240 260,160 380,260 480,170 560,230 620,180 620,380 20,380" fill="${C.ochreSun}"/>
+          <polygon points="20,320 120,230 220,300 340,210 440,290 540,220 620,280 620,380 20,380" fill="${C.ochreGlow}"/>
+          <polygon points="60,380 160,270 280,340 400,260 520,330 620,290 620,380" fill="${C.sandTan}"/>
+          <path d="M20,330 L620,330 L620,380 L20,380 Z" fill="${C.sandWarm}"/>
+          ${[
+            "M60,346 L90,340 L120,348 L110,364 L80,368 L50,358 Z",
+            "M140,344 L170,338 L200,346 L190,362 L160,366 L130,356 Z",
+            "M220,346 L250,340 L280,348 L270,364 L240,368 L210,358 Z",
+            "M300,344 L330,338 L360,346 L350,362 L320,366 L290,356 Z",
+            "M380,346 L410,340 L440,348 L430,364 L400,368 L370,358 Z",
+            "M460,344 L490,338 L520,346 L510,362 L480,366 L450,356 Z"
+          ].map(p => `<path d="${p}" fill="none" stroke="${C.cream}" stroke-width="2.5" stroke-opacity="0.9"/>`).join("")}
+        `;
+
+      case "crater_lake":
+        return `
+          <!-- Crater Lake: Deepest Ultramarine Caldera Lake & Wizard Island -->
+          <rect x="20" y="240" width="600" height="140" fill="#143A52"/>
+          <rect x="20" y="300" width="600" height="80" fill="#0C2538"/>
+          <polygon points="20,240 80,140 180,180 320,130 460,170 560,120 620,160 620,260 20,260" fill="${C.terraRust}"/>
+          <polygon points="20,260 120,180 240,220 380,170 500,210 620,160 620,280 20,280" fill="${C.terraDark}"/>
+          <polygon points="340,300 420,220 440,220 500,300" fill="${C.pineDark}"/>
+          <ellipse cx="430" cy="222" rx="14" ry="4" fill="${C.terraRust}"/>
+          ${detailedPine(70, 240, 70, C.pineDark)}
+          ${detailedPine(110, 230, 55, C.pineMid)}
+          ${detailedPine(560, 230, 65, C.pineDark)}
+          <path d="M120,320 Q240,314 360,320 M200,346 Q320,340 440,346" fill="none" stroke="${C.waterLight}" stroke-width="1.6" stroke-opacity="0.75"/>
+        `;
+
+      case "zion":
+        return `
+          <!-- Zion Canyon: Towering Sheer Navajo Sandstone Monoliths & Virgin River -->
+          <polygon points="180,310 200,120 380,110 410,310" fill="${C.terracotta}" stroke="${C.terraDark}" stroke-width="2"/>
+          <polygon points="198,160 200,120 380,110 382,150" fill="${C.sandWarm}"/>
+          <line x1="260" y1="120" x2="260" y2="300" stroke="${C.terraDark}" stroke-width="1.8"/>
+          <line x1="320" y1="115" x2="320" y2="300" stroke="${C.terraDark}" stroke-width="1.8"/>
+          <polygon points="20,340 50,150 160,220 200,330 20,380" fill="${C.terraRust}"/>
+          <polygon points="400,330 460,160 580,180 620,340 620,380" fill="${C.terraDark}"/>
+          <path d="M220,380 Q300,320 340,380" fill="${C.waterMid}"/>
+          ${[
+            { x: 140, y: 340, r: 24 },
+            { x: 180, y: 350, r: 20 },
+            { x: 440, y: 345, r: 22 },
+            { x: 480, y: 355, r: 26 }
+          ].map(tr => `
+            <circle cx="${tr.x}" cy="${tr.y - tr.r}" r="${tr.r}" fill="${C.ochreSun}"/>
+            <circle cx="${tr.x + 4}" cy="${tr.y - tr.r - 2}" r="${tr.r * 0.75}" fill="${C.sageLight}"/>
+            <rect x="${tr.x - 3}" y="${tr.y - tr.r}" width="6" height="${tr.r}" fill="${C.terraDark}"/>
+          `).join("")}
+        `;
+
+      case "big_bend":
+        return `
+          <!-- Big Bend: 1,500-ft Sheer Santa Elena Canyon & Rio Grande -->
+          <polygon points="20,260 120,170 240,240 360,180 480,230 620,160 620,290 20,290" fill="${C.terraRust}"/>
+          <polygon points="20,380 40,160 260,180 280,380" fill="${C.terraDark}"/>
+          <polygon points="340,380 360,180 580,160 620,380" fill="${C.terracotta}"/>
+          <line x1="40" y1="230" x2="260" y2="245" stroke="${C.terraRust}" stroke-width="2.5"/>
+          <line x1="360" y1="245" x2="580" y2="230" stroke="${C.terraDark}" stroke-width="2.5"/>
+          <polygon points="260,380 290,300 330,300 360,380" fill="${C.waterMid}"/>
+          <path d="M120,360 L120,300 M110,360 L80,330 M130,360 L160,330 M105,360 L90,315 M135,360 L150,315" stroke="${C.pineDark}" stroke-width="3" stroke-linecap="round"/>
+        `;
+
+      case "white_sands":
+        return `
+          <!-- White Sands: Pure White Gypsum Dunes & Soaptree Yucca -->
+          <polygon points="20,260 110,190 220,240 330,180 440,230 550,170 620,220 620,300 20,300" fill="${C.sageMist}"/>
+          <path d="M20,300 Q180,240 360,290 Q500,250 620,280 L620,380 L20,380 Z" fill="${C.cream}"/>
+          <path d="M60,330 Q240,270 420,320 Q540,290 620,310 L620,380 L60,380 Z" fill="${C.sandWarm}"/>
+          <path d="M180,240 Q280,270 360,290 L330,310 Q240,280 180,240 Z" fill="#D8CFBD"/>
+          <path d="M460,340 L460,260" stroke="#7A684D" stroke-width="7" stroke-linecap="round"/>
+          ${[0, 30, 60, 90, 120, 150, 180, 210, 240, 270, 300, 330].map(deg => {
+            const rad = deg * Math.PI / 180;
+            const x2 = 460 + 26 * Math.cos(rad);
+            const y2 = 255 + 26 * Math.sin(rad);
+            return `<line x1="460" y1="255" x2="${x2.toFixed(1)}" y2="${y2.toFixed(1)}" stroke="${C.pineDark}" stroke-width="2.2" stroke-linecap="round"/>`;
+          }).join("")}
+          <line x1="460" y1="255" x2="460" y2="215" stroke="${C.ochreSun}" stroke-width="3" stroke-linecap="round"/>
+        `;
+
+      case "congaree":
+        return `
+          <!-- Congaree: Old-Growth Bottomland Hardwood Swamp & Cypress Knees -->
+          <rect x="20" y="270" width="600" height="110" fill="#1C2E24"/>
+          <rect x="20" y="325" width="600" height="55" fill="#122018"/>
+          <polygon points="120,360 135,110 165,110 180,360" fill="${C.pineDark}"/>
+          <polygon points="340,350 352,100 376,100 390,350" fill="${C.pineDark}"/>
+          <polygon points="490,365 500,120 522,120 535,365" fill="${C.pineMid}"/>
+          <path d="M100,360 Q130,340 135,320 L165,320 Q170,340 200,360 Z" fill="${C.pineDark}"/>
+          <path d="M320,350 Q350,335 352,310 L376,310 Q380,335 410,350 Z" fill="${C.pineDark}"/>
+          ${[130, 155, 175, 345, 370, 390, 505, 525].map(x => `
+            <path d="M${x},130 Q${x - 4},170 ${x},200" fill="none" stroke="${C.sageMist}" stroke-width="3" stroke-linecap="round" stroke-dasharray="2,3"/>
+          `).join("")}
+          ${[80, 220, 245, 270, 430, 455, 570, 590].map(x => `
+            <path d="M${x},350 Q${x + 6},322 ${x + 12},350 Z" fill="${C.terraRust}"/>
+          `).join("")}
+          <ellipse cx="150" cy="360" rx="60" ry="8" fill="none" stroke="${C.sageLight}" stroke-width="1.2" stroke-opacity="0.6"/>
+          <ellipse cx="365" cy="350" rx="50" ry="7" fill="none" stroke="${C.sageLight}" stroke-width="1.2" stroke-opacity="0.6"/>
         `;
 
       case "memorial_dc":
@@ -1201,7 +1434,7 @@ const fmt = new Intl.NumberFormat("en-US");
       <desc id="art-svg-desc">Vintage WPA travel poster celebrating ${esc(d.park)}, featuring ${esc(d.known_for || motif.label)}.</desc>
       <defs>
         <clipPath id="wpa-art-clip">
-          <rect x="20" y="54" width="600" height="326" rx="3"/>
+          <rect x="20" y="20" width="600" height="360" rx="3"/>
         </clipPath>
         <linearGradient id="wpa-sky-grad" x1="0%" y1="0%" x2="0%" y2="100%">
           <stop offset="0%" stop-color="#4A6E7C"/>
@@ -1215,15 +1448,9 @@ const fmt = new Intl.NumberFormat("en-US");
       <rect x="0" y="0" width="640" height="400" rx="10" fill="${C.sandWarm}" stroke="${C.pineDark}" stroke-width="2.8"/>
       <rect x="8" y="8" width="624" height="384" rx="6" fill="none" stroke="#C8BEA7" stroke-width="1.2"/>
 
-      <!-- Top Header Plaque (Woodblock Lettering) -->
-      <rect x="18" y="14" width="604" height="36" fill="${C.sandWarm}"/>
-      <text x="320" y="32" text-anchor="middle" fill="${C.pineDark}" font-family="DM Serif Display, Georgia, serif" font-weight="900" font-size="13.5" letter-spacing="4.5">★ SEE AMERICA ★</text>
-      <text x="320" y="44" text-anchor="middle" fill="#5E7264" font-family="DM Sans, system-ui, sans-serif" font-weight="700" font-size="8" letter-spacing="2">NATIONAL PARK SERVICE · DEPARTMENT OF THE INTERIOR</text>
-      <line x1="28" y1="48" x2="612" y2="48" stroke="${C.pineDark}" stroke-width="1.5"/>
-
       <!-- Central Screenprint Art Panel -->
       <g clip-path="url(#wpa-art-clip)">
-        <rect x="20" y="54" width="600" height="326" fill="url(#wpa-sky-grad)"/>
+        <rect x="20" y="20" width="600" height="360" fill="url(#wpa-sky-grad)"/>
 
         <!-- WPA Graphic Sun -->
         <circle cx="${sunX.toFixed(1)}" cy="${sunY}" r="${(sunR + 26).toFixed(1)}" fill="${C.ochreGlow}" fill-opacity="0.32"/>
@@ -1245,13 +1472,12 @@ const fmt = new Intl.NumberFormat("en-US");
       </g>
 
       <!-- Screenprint Inner Frame Keyline -->
-      <rect x="20" y="54" width="600" height="326" rx="3" fill="none" stroke="${C.pineDark}" stroke-width="2.5"/>
+      <rect x="20" y="20" width="600" height="360" rx="3" fill="none" stroke="${C.pineDark}" stroke-width="2.5"/>
     `;
   }
 
   const catSel = document.getElementById("park-cat-filter");
   const parkSel = document.getElementById("park-art-select");
-  const searchInput = document.getElementById("park-search-input");
   const compareSel = document.getElementById("park-compare-select");
   const yearSel = document.getElementById("year-select");
 
@@ -1274,13 +1500,11 @@ const fmt = new Intl.NumberFormat("en-US");
 
   function populateParkDropdown(preferredPark) {
     const cat = catSel.value;
-    const query = (searchInput.value || "").toLowerCase().trim();
     parkSel.innerHTML = "";
     let chosenIdx = -1;
     PARKS.forEach((d, idx) => {
       const matchesCat = (cat === "ALL" || d.park_type === cat);
-      const matchesSearch = query === "" || d.park.toLowerCase().includes(query);
-      if (matchesCat && matchesSearch) {
+      if (matchesCat) {
         const opt = document.createElement("option");
         opt.value = idx;
         opt.textContent = d.park;
@@ -1561,11 +1785,6 @@ const fmt = new Intl.NumberFormat("en-US");
   populateCompareDropdown();
   populateParkDropdown("Acadia NP");
 
-  searchInput.addEventListener("input", () => {
-    const curName = PARKS[Number(parkSel.value)] ? PARKS[Number(parkSel.value)].park : "";
-    populateParkDropdown(curName);
-    renderAll();
-  });
   catSel.addEventListener("change", () => {
     const curName = PARKS[Number(parkSel.value)] ? PARKS[Number(parkSel.value)].park : "Acadia NP";
     populateParkDropdown(curName);
@@ -1589,9 +1808,6 @@ attachDependencies(ui, list(plotly:::plotlyMainBundle()))
 ```
 
 ## Monthly Visitation
-
-The charts below combine monthly recreation visits for 2000–2025 across all
-available NPS exports.
 
 ```{r}
 #| label: monthly-visitation-explorer
