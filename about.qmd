@@ -23,7 +23,8 @@ From seasonal weather shifts and geographic proximity to infrastructure, designa
 
 ::: {.row .g-4 .my-2}
 ::: {.col-md-6}
-::: {.np-card .h-100}
+::: {.np-card .h-100 style="position:relative;"}
+<div class="np-tape np-tape-top-left np-tape-sage"></div>
 <div class="np-card-header">
   <span class="np-badge np-badge-forest">Data Sources</span>
   <span class="np-stamp">NPS IRMA</span>
@@ -39,7 +40,8 @@ From seasonal weather shifts and geographic proximity to infrastructure, designa
 :::
 
 ::: {.col-md-6}
-::: {.np-card .h-100}
+::: {.np-card .h-100 style="position:relative;"}
+<div class="np-tape np-tape-top-right np-tape-terracotta"></div>
 <div class="np-card-header">
   <span class="np-badge np-badge-terracotta">Interpreting the Data</span>
   <span class="np-stamp">Field Guidelines</span>
@@ -55,13 +57,18 @@ From seasonal weather shifts and geographic proximity to infrastructure, designa
 :::
 
 ```{=html}
-<div class="np-card-warm mt-4">
+<div class="np-card-warm mt-4" style="position:relative;">
+<div class="np-paperclip"></div>
 <div class="d-flex align-items-center justify-content-between mb-3">
   <div>
     <span class="np-badge np-badge-forest">Project Author</span>
     <h3 style="font-size: 1.35rem; margin: 6px 0 0 0; color: #1F2E25;">Alexa Titherington</h3>
   </div>
-  <span class="np-stamp">New College of Florida</span>
+  <div class="np-stamp-seal">
+    <strong>FIELD GUIDE</strong>
+    <span>★ EXPEDITION ★</span>
+    <span>NCF 2026</span>
+  </div>
 </div>
 <p style="color: #526357; font-size: 0.96rem; margin-bottom: 16px;">
 Created as a data science project at <strong>New College of Florida</strong>, inspired by a love for outdoor exploration and an ongoing goal to travel to America's national parks.

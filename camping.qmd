@@ -11,9 +11,15 @@ toc: false
 ::: {.np-page-header}
 <span class="np-page-tag">Field Report No. 04 · Wilderness Stays</span>
 <h2 style="font-size: 1.65rem; margin-top: 6px; margin-bottom: 8px; color: #1F2E25;">Life Under the Stars: 26 Years of National Park Camping</h2>
-<p style="margin-bottom: 0; color: #526357; max-width: 840px; font-size: 1.02rem;">
+<p style="margin-bottom: 12px; color: #526357; max-width: 840px; font-size: 1.02rem;">
 While millions of visitors experience national parks on scenic drives and day hikes, staying overnight reveals another dimension of public land use. National Park Service records track over <strong>223 million camper nights</strong> and <strong>361 million total overnight stays</strong> between 2000 and 2025 across designated campgrounds, RV pads, backcountry permits, and concession lodging.
 </p>
+<div class="np-sticker-cluster">
+  <span class="np-diecut-sticker">⛺ Tent Campers</span>
+  <span class="np-diecut-sticker">🚐 RV Sites</span>
+  <span class="np-diecut-sticker">🧭 Backcountry Permits</span>
+  <span class="np-diecut-sticker">🌌 Dark Sky Wilderness</span>
+</div>
 :::
 
 ```{r}
@@ -200,7 +206,8 @@ scatter_camp_json <- toJSON(scatter_camp_payload, auto_unbox = TRUE)
 :::
 :::
 
-::: {.np-card}
+::: {.np-card style="position:relative;"}
+<div class="np-tape np-tape-top-right np-tape-terracotta"></div>
 ```{=html}
 <div class="np-card-header">
   <div>

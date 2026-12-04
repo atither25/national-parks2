@@ -583,3 +583,239 @@ a:hover {
     transform: none !important;
   }
 }
+
+/* ==========================================================================
+   PHASE 6: TRAVEL POSTER & MAXIMALIST SCRAPBOOK COLLAGE SYSTEM
+   ========================================================================== */
+
+/* 1. Washi Tape Accents */
+.np-tape {
+  position: absolute;
+  height: 24px;
+  width: 110px;
+  background: rgba(229, 169, 60, 0.52);
+  box-shadow: 0 1px 3px rgba(34, 55, 42, 0.12);
+  z-index: 10;
+  pointer-events: none;
+  backdrop-filter: blur(1px);
+  border-left: 2px dashed rgba(255, 255, 255, 0.4);
+  border-right: 2px dashed rgba(255, 255, 255, 0.4);
+}
+
+.np-tape-center {
+  top: -12px;
+  left: 50%;
+  transform: translateX(-50%) rotate(-1deg);
+}
+
+.np-tape-top-left {
+  top: -12px;
+  left: 24px;
+  transform: rotate(-3.5deg);
+}
+
+.np-tape-top-right {
+  top: -12px;
+  right: 24px;
+  transform: rotate(3deg);
+}
+
+.np-tape-sage {
+  background: rgba(132, 148, 119, 0.55);
+}
+
+.np-tape-terracotta {
+  background: rgba(189, 121, 86, 0.48);
+}
+
+.np-tape-forest {
+  background: rgba(51, 77, 61, 0.45);
+}
+
+/* 2. Brass Push Pins & Paperclips */
+.np-pin {
+  position: absolute;
+  top: -10px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 18px;
+  height: 18px;
+  background: radial-gradient(circle at 35% 35%, #F7E6CD 0%, #D8B866 50%, #9F7A23 100%);
+  border-radius: 50%;
+  box-shadow: 0 3px 6px rgba(0, 0, 0, 0.25), inset 0 1px 1px rgba(255, 255, 255, 0.8);
+  z-index: 15;
+}
+
+.np-paperclip {
+  position: absolute;
+  top: -14px;
+  right: 32px;
+  width: 14px;
+  height: 38px;
+  border: 3px solid #8B9A8F;
+  border-radius: 8px 8px 6px 6px;
+  border-bottom: none;
+  box-shadow: 1px 2px 4px rgba(0, 0, 0, 0.15);
+  transform: rotate(8deg);
+  z-index: 15;
+  pointer-events: none;
+}
+
+/* 3. Authentic Park Cancellation & Passport Stamps */
+.np-stamp-seal {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 10px 14px;
+  border: 2.5px dashed var(--np-terracotta);
+  border-radius: 50%;
+  width: 100px;
+  height: 100px;
+  color: var(--np-terracotta);
+  font-family: var(--np-font-display);
+  text-align: center;
+  text-transform: uppercase;
+  font-size: 0.62rem;
+  letter-spacing: 0.08em;
+  line-height: 1.25;
+  transform: rotate(-6deg);
+  background: rgba(250, 246, 237, 0.6);
+  box-shadow: inset 0 0 12px rgba(189, 121, 86, 0.08);
+  user-select: none;
+  transition: transform 0.25s ease;
+}
+
+.np-stamp-seal:hover {
+  transform: rotate(-2deg) scale(1.04);
+}
+
+.np-stamp-seal strong {
+  font-size: 0.74rem;
+  font-weight: 800;
+  display: block;
+}
+
+.np-stamp-cancellation {
+  border-radius: 6px;
+  width: auto;
+  min-height: 52px;
+  border-style: solid;
+  border-width: 2px;
+  border-color: var(--np-forest);
+  color: var(--np-forest);
+  padding: 6px 14px;
+  font-family: var(--np-font-display);
+  letter-spacing: 0.06em;
+  transform: rotate(2deg);
+}
+
+/* 4. Scrapbook Polaroid & Poster Frames */
+.np-polaroid {
+  background: #FFFFFF;
+  padding: 12px 12px 28px 12px;
+  box-shadow: 0 4px 14px rgba(34, 55, 42, 0.14), 0 1px 3px rgba(34, 55, 42, 0.08);
+  border: 1px solid var(--np-border-soft);
+  border-radius: 3px;
+  position: relative;
+  transition: transform 0.22s ease, box-shadow 0.22s ease;
+}
+
+.np-polaroid:hover {
+  transform: translateY(-3px) scale(1.015);
+  box-shadow: 0 8px 22px rgba(34, 55, 42, 0.18);
+}
+
+.np-polaroid-caption {
+  font-family: var(--np-font-hand);
+  font-size: 1.15rem;
+  color: var(--np-ink);
+  text-align: center;
+  margin-top: 10px;
+  line-height: 1.2;
+}
+
+.np-tilt-left {
+  transform: rotate(-2.2deg);
+}
+
+.np-tilt-right {
+  transform: rotate(2.2deg);
+}
+
+/* 5. Die-Cut Illustrated Adventure Stickers */
+.np-diecut-sticker {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 14px;
+  background: #FAF7F0;
+  border: 2px solid #FFFFFF;
+  border-radius: 30px;
+  box-shadow: 0 3px 8px rgba(34, 55, 42, 0.16);
+  font-family: var(--np-font-display);
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--np-forest-dark);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  user-select: none;
+  cursor: default;
+  transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.2s ease;
+}
+
+.np-diecut-sticker:hover {
+  transform: rotate(-3deg) scale(1.08);
+  box-shadow: 0 6px 14px rgba(34, 55, 42, 0.22);
+}
+
+.np-sticker-cluster {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  align-items: center;
+  margin: 18px 0;
+}
+
+/* 6. Field Note Sticky Notes & Marginalia */
+.np-field-note {
+  position: relative;
+  background: #FFF9E6;
+  border-left: 4px solid var(--np-gold);
+  border-radius: 0 6px 6px 0;
+  padding: 16px 20px;
+  box-shadow: 0 3px 10px rgba(34, 55, 42, 0.08);
+  font-family: var(--np-font-body);
+  font-size: 0.95rem;
+  margin: 22px 0;
+}
+
+.np-field-note::before {
+  content: "OBSERVATION";
+  display: block;
+  font-family: var(--np-font-display);
+  font-weight: 800;
+  font-size: 0.72rem;
+  letter-spacing: 0.1em;
+  color: var(--np-terracotta);
+  margin-bottom: 6px;
+}
+
+.np-field-note.np-no-label::before,
+.np-field-note.np-no-tag::before {
+  display: none;
+}
+
+.np-margin-handwriting {
+  font-family: var(--np-font-hand);
+  font-size: 1.25rem;
+  color: var(--np-forest-dark);
+  line-height: 1.3;
+}
+
+/* 7. Animated Upward Stat Counters */
+.np-stat-value {
+  font-variant-numeric: tabular-nums;
+  display: inline-block;
+  transition: color 0.3s ease;
+}

@@ -11,9 +11,14 @@ toc: false
 ::: {.np-page-header}
 <span class="np-page-tag">Field Report No. 05 · Leaderboards</span>
 <h2 style="font-size: 1.65rem; margin-top: 6px; margin-bottom: 8px; color: #1F2E25;">The Top 10 Busiest Parks Through Time</h2>
-<p style="margin-bottom: 0; color: #526357; max-width: 840px; font-size: 1.02rem;">
+<p style="margin-bottom: 12px; color: #526357; max-width: 840px; font-size: 1.02rem;">
 Move the year slider to compare the <strong>10 reporting units with the highest attendance</strong> in each year from 2000 to 2025. Notice how open-access scenic corridors like the Blue Ridge Parkway and Golden Gate National Recreation Area consistently rank near the top alongside flagship wilderness parks.
 </p>
+<div class="np-sticker-cluster">
+  <span class="np-diecut-sticker">🥇 Annual Top 10</span>
+  <span class="np-diecut-sticker">🚗 Parkway Corridors</span>
+  <span class="np-diecut-sticker">🏔️ Wilderness Giants</span>
+</div>
 :::
 
 ```{r}
@@ -42,10 +47,12 @@ top_by_year <- annual_visits |>
   arrange(year, rank)
 ```
 
-::: {.np-card}
+::: {.np-card style="position:relative;"}
+<div class="np-tape np-tape-center np-tape-gold"></div>
 ```{=html}
 <div class="np-card-header">
   <h3 style="font-size: 1.35rem; margin: 0;">Compare the Annual Top 10 (2000–2025)</h3>
+  <span class="np-stamp">Animated Timeline</span>
 </div>
 ```
 

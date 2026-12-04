@@ -32,6 +32,11 @@ website:
       - href: about.qmd
         text: About
 
+execute:
+  echo: false
+  warning: false
+  message: false
+
 format:
   html:
     theme: sandstone

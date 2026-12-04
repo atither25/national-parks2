@@ -12,9 +12,49 @@ toc: false
 ::: {.np-page-header}
 <span class="np-page-tag">Field Report No. 01 · System Overview</span>
 <h2 style="font-size: 1.85rem; margin-top: 6px; margin-bottom: 8px; color: #1F2E25;">The Entire National Park System at a Glance</h2>
-<p style="margin-bottom: 0; color: #526357; max-width: 1100px; font-size: 1.08rem;">
+<p style="margin-bottom: 12px; color: #526357; max-width: 1100px; font-size: 1.08rem;">
 As of 2025, the National Park System encompasses <strong>429 official units</strong>, with 400 reporting public recreation visits in modern records. This journal tracks <strong>2000–2025</strong> attendance patterns across the full system, while establishing a specialized field database of <strong>87 curated units</strong> (all 63 designated National Parks and Preserves, plus 24 high-profile parkways, memorials, and recreation areas) for focused comparisons.
 </p>
+
+```{=html}
+<div class="np-sticker-cluster">
+  <span class="np-diecut-sticker">🌲 87 Curated Units</span>
+  <span class="np-diecut-sticker">🏛️ Park Travel Posters</span>
+  <span class="np-diecut-sticker">📈 26 Years of Records</span>
+  <span class="np-diecut-sticker">🥾 Expedition Journal</span>
+</div>
+
+<div class="row g-3 mt-2 mb-1">
+  <div class="col-6 col-md-3">
+    <div class="np-stat-box" style="position:relative;">
+      <div class="np-tape np-tape-top-left np-tape-sage" style="width:70px; height:18px; top:-9px; left:12px;"></div>
+      <div class="np-stat-value">87</div>
+      <div class="np-stat-label">Curated Parks & Units</div>
+    </div>
+  </div>
+  <div class="col-6 col-md-3">
+    <div class="np-stat-box" style="position:relative;">
+      <div class="np-tape np-tape-top-right np-tape-gold" style="width:70px; height:18px; top:-9px; right:12px;"></div>
+      <div class="np-stat-value">26</div>
+      <div class="np-stat-label">Years of History (2000–2025)</div>
+    </div>
+  </div>
+  <div class="col-6 col-md-3">
+    <div class="np-stat-box" style="position:relative;">
+      <div class="np-tape np-tape-top-left np-tape-terracotta" style="width:70px; height:18px; top:-9px; left:12px;"></div>
+      <div class="np-stat-value">9,612</div>
+      <div class="np-stat-label">Park-Year Data Points</div>
+    </div>
+  </div>
+  <div class="col-6 col-md-3">
+    <div class="np-stat-box" style="position:relative;">
+      <div class="np-tape np-tape-top-right np-tape-forest" style="width:70px; height:18px; top:-9px; right:12px;"></div>
+      <div class="np-stat-value">3.2B</div>
+      <div class="np-stat-label">Estimated System Visits</div>
+    </div>
+  </div>
+</div>
+```
 :::
 
 ```{r}
@@ -175,7 +215,7 @@ p |>
   )
 ```
 
-<div class="np-field-note">
+<div class="np-field-note np-no-label">
 <div class="np-field-note-hand">Note: Why the Logarithmic Scale Matters</div>
 <p class="np-field-note-body">
 If this visualization were drawn on a standard linear scale, the Blue Ridge Parkway and Great Smoky Mountains (over 12–16 million visits) would stretch the vertical axis so high that 90% of America's national monuments and historic sites would be flattened into an indistinguishable clump near zero. The logarithmic scale lets us see both the small historic gems and mega-parks clearly in the same field guide view.
