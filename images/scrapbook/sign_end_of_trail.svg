@@ -1,0 +1,94 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 340 180" width="100%" height="100%">
+  <defs>
+    <!-- Drop shadow for wood plank -->
+    <filter id="plank-shadow" x="-10%" y="-10%" width="130%" height="130%">
+      <feDropShadow dx="3" dy="6" stdDeviation="4" flood-color="#1b2a1a" flood-opacity="0.35"/>
+    </filter>
+    <filter id="carve" x="-5%" y="-5%" width="110%" height="110%">
+      <feDropShadow dx="1" dy="1" stdDeviation="0.5" flood-color="#241407" flood-opacity="0.8"/>
+    </filter>
+  </defs>
+
+  <!-- Wood posts in background -->
+  <rect x="75" y="110" width="16" height="65" rx="2" fill="#5A3A1F" stroke="#3A210F" stroke-width="1.5" />
+  <rect x="249" y="110" width="16" height="65" rx="2" fill="#5A3A1F" stroke="#3A210F" stroke-width="1.5" />
+  <!-- Post grain -->
+  <line x1="82" y1="120" x2="82" y2="170" stroke="#3A210F" stroke-width="1" stroke-dasharray="8 4" opacity="0.6"/>
+  <line x1="256" y1="120" x2="256" y2="170" stroke="#3A210F" stroke-width="1" stroke-dasharray="8 4" opacity="0.6"/>
+
+  <!-- Main Wooden Board -->
+  <g filter="url(#plank-shadow)">
+    <!-- Rustic irregular plank -->
+    <path d="M 18,22 
+             C 45,19 120,23 200,20 
+             C 270,18 315,22 322,25 
+             C 325,45 321,90 324,132 
+             C 310,135 240,131 160,134 
+             C 90,136 35,133 16,131 
+             C 14,95 18,55 18,22 Z" 
+          fill="#784E27" stroke="#42240C" stroke-width="3" />
+
+    <!-- Wood grain rings / lines -->
+    <path d="M 24,35 Q 170,40 316,38" fill="none" stroke="#5E3818" stroke-width="1.5" opacity="0.55"/>
+    <path d="M 22,65 Q 160,58 318,68" fill="none" stroke="#5E3818" stroke-width="1.2" opacity="0.45"/>
+    <path d="M 20,95 Q 180,102 320,92" fill="none" stroke="#5E3818" stroke-width="1.5" opacity="0.5"/>
+    <path d="M 25,120 Q 150,116 315,122" fill="none" stroke="#5E3818" stroke-width="1.2" opacity="0.45"/>
+
+    <!-- Wood knots -->
+    <ellipse cx="42" cy="78" rx="6" ry="4" fill="none" stroke="#4A290E" stroke-width="1.5" opacity="0.6"/>
+    <ellipse cx="295" cy="52" rx="7" ry="4.5" fill="none" stroke="#4A290E" stroke-width="1.5" opacity="0.6"/>
+
+    <!-- Inner routed border line -->
+    <path d="M 26,30 C 100,28 240,27 312,32 C 314,60 314,95 314,124 C 230,126 100,127 26,123 C 24,95 24,60 26,30 Z" 
+          fill="none" stroke="#FFE9A8" stroke-width="1.5" stroke-dasharray="14 3" opacity="0.85"/>
+
+    <!-- Hanging bolts/screws -->
+    <circle cx="83" cy="38" r="3.5" fill="#2E2822" stroke="#685E52" stroke-width="1"/>
+    <circle cx="257" cy="38" r="3.5" fill="#2E2822" stroke="#685E52" stroke-width="1"/>
+    <line x1="81" y1="38" x2="85" y2="38" stroke="#D3C7B6" stroke-width="1"/>
+    <line x1="255" y1="38" x2="259" y2="38" stroke="#D3C7B6" stroke-width="1"/>
+  </g>
+
+  <!-- Carved routed text & icons in creamy yellow (#FFF0BC) -->
+  <g fill="#FFF0BC" filter="url(#carve)">
+    <!-- Little cute warning emblem: triangle with exclamation -->
+    <path d="M 170,36 L 180,52 L 160,52 Z" fill="#E67E22" stroke="#FFE79A" stroke-width="1.2"/>
+    <circle cx="170" cy="49" r="1.1" fill="#FFF"/>
+    <rect x="169.2" y="42" width="1.6" height="4.5" rx="0.8" fill="#FFF"/>
+
+    <!-- Title line 1: WARNING -->
+    <text x="170" y="70" 
+          font-family="'Playfair Display', 'Georgia', serif" 
+          font-size="13" 
+          font-weight="900" 
+          letter-spacing="2.5" 
+          text-anchor="middle" 
+          fill="#FFEBAC">NOTICE: END OF TRAIL</text>
+
+    <!-- Cute little hiking boot footprints / paw prints -->
+    <!-- Left little paw -->
+    <ellipse cx="62" cy="94" rx="3.5" ry="4.5" fill="#FFE59E" transform="rotate(-15 62 94)"/>
+    <circle cx="58" cy="86" r="1.5" fill="#FFE59E"/>
+    <circle cx="62" cy="84.5" r="1.5" fill="#FFE59E"/>
+    <circle cx="66" cy="86" r="1.5" fill="#FFE59E"/>
+
+    <!-- Subtitle: clean rustic routed lettering fitting comfortably within borders -->
+    <text x="170" y="93" 
+          font-family="'Source Sans Pro', 'Avenir', 'Segoe UI', sans-serif" 
+          font-size="11" 
+          font-weight="700" 
+          letter-spacing="1.5" 
+          text-anchor="middle" 
+          fill="#FFE8A3">ALL 26 YEARS EXPLORED</text>
+
+    <!-- Right little paw -->
+    <ellipse cx="278" cy="94" rx="3.5" ry="4.5" fill="#FFE59E" transform="rotate(15 278 94)"/>
+    <circle cx="274" cy="86" r="1.5" fill="#FFE59E"/>
+    <circle cx="278" cy="84.5" r="1.5" fill="#FFE59E"/>
+    <circle cx="282" cy="86" r="1.5" fill="#FFE59E"/>
+
+    <!-- Little pine tree markers on bottom corners -->
+    <path d="M 45,114 L 49,107 L 47,107 L 51,100 L 49,100 L 52,94 L 55,100 L 53,100 L 57,107 L 55,107 L 59,114 Z" fill="#2E4A28" stroke="#FFEAA5" stroke-width="0.8"/>
+    <path d="M 281,114 L 285,107 L 283,107 L 287,100 L 285,100 L 288,94 L 291,100 L 289,100 L 293,107 L 291,107 L 295,114 Z" fill="#2E4A28" stroke="#FFEAA5" stroke-width="0.8"/>
+  </g>
+</svg>

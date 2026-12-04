@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 26 56" width="20" height="44" fill="none">
+  <defs>
+    <filter id="clip-shadow-silver" x="-25%" y="-20%" width="150%" height="150%">
+      <feDropShadow dx="1.2" dy="2.2" stdDeviation="1.8" flood-color="#1E3024" flood-opacity="0.25"/>
+    </filter>
+    <linearGradient id="silver-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#BAC5BD"/>
+      <stop offset="50%" stop-color="#84948A"/>
+      <stop offset="100%" stop-color="#607066"/>
+    </linearGradient>
+  </defs>
+  <path d="M 9 28 L 9 14 A 4 4 0 0 1 17 14 L 17 38 A 6.5 6.5 0 0 1 4 38 L 4 11 A 9 9 0 0 1 22 11 L 22 38" 
+        stroke="url(#silver-grad)" 
+        stroke-width="2.5" 
+        stroke-linecap="round" 
+        stroke-linejoin="round"
+        filter="url(#clip-shadow-silver)" />
+</svg>

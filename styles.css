@@ -16,6 +16,11 @@
   --np-sage-light: #EBF0E7;
   --np-terracotta: #BD7956;
   --np-terracotta-dark: #9F5939;
+  --np-wood: #4A341E;
+  --np-wood-dark: #2E1F11;
+  --np-wood-light: #6E4F32;
+  --np-wood-warm: #8C653E;
+  --np-wood-cream: #FAF2E8;
   --np-gold: #D8B866;
   --np-gold-light: #FAF3DE;
   --np-sky: #5B8CA5;
@@ -33,13 +38,15 @@
 }
 
 /* Base Document Styling */
+html,
 body {
+  overflow-x: hidden;
   background-color: var(--np-cream);
   background-image: repeating-linear-gradient(
     0deg,
     transparent,
     transparent 27px,
-    rgba(132, 148, 119, 0.09) 28px
+    rgba(132, 148, 119, 0.22) 28px
   );
   background-attachment: local;
   color: var(--np-ink);
@@ -94,18 +101,37 @@ a:hover {
 /* Top Navigation Bar */
 .navbar {
   background-color: var(--np-warm-cream) !important;
+  border-top: 4px solid var(--np-wood);
   border-bottom: 2px solid var(--np-border);
   padding-top: 0.75rem;
   padding-bottom: 0.75rem;
   box-shadow: 0 2px 12px rgba(34, 55, 42, 0.05);
 }
 
+.navbar .navbar-brand-container {
+  max-width: none !important;
+  flex-shrink: 0;
+}
+
 .navbar .navbar-brand {
   font-family: var(--np-font-display);
-  font-size: 1.15rem;
+  font-size: 1.12rem;
   font-weight: 800;
   color: var(--np-forest-dark) !important;
   letter-spacing: -0.02em;
+  white-space: normal !important;
+  overflow: visible !important;
+  text-overflow: clip !important;
+}
+
+@media (max-width: 1250px) {
+  .navbar .navbar-brand {
+    font-size: 1.02rem;
+  }
+  .navbar .nav-link {
+    padding: 0.4rem 0.55rem !important;
+    font-size: 0.92rem;
+  }
 }
 
 .navbar .nav-link {
@@ -136,10 +162,171 @@ a:hover {
   border: 1px solid var(--np-border);
   border-left: 6px solid var(--np-forest);
   border-radius: 12px;
-  padding: 22px 28px;
+  padding: 24px 28px;
+  margin-top: 24px;
   margin-bottom: 28px;
   position: relative;
-  overflow: hidden;
+  overflow: visible;
+  min-height: 165px;
+}
+
+/* Home page hero with Canyon Valley integration */
+.np-page-header.np-hero-canyon {
+  padding-right: 28px !important;
+  background: linear-gradient(135deg, #F5EFE1 0%, #FAF5EA 60%, #F3EBD8 100%);
+  border-left: 6px solid #BD7956;
+  overflow: visible !important;
+}
+
+.np-hero-canyon-bg {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  width: 100%;
+  height: 100%;
+  background-image: url('images/vintage_canyon_valley_poster.png');
+  background-size: cover;
+  background-position: center center;
+  opacity: 0.18;
+  pointer-events: none;
+  border-radius: 11px;
+  mix-blend-mode: multiply;
+  z-index: 1;
+}
+
+/* Camping page hero with Vintage Campsite integration */
+.np-page-header.np-hero-camping {
+  padding-right: 28px !important;
+  background: linear-gradient(135deg, #F4EEDC 0%, #FAF5EA 60%, #F0EAD6 100%);
+  border-left: 6px solid #2F6B48;
+  overflow: visible !important;
+}
+
+@media (min-width: 768px) and (max-width: 991px) {
+  .np-page-header.np-hero-camping,
+  .np-page-header.np-hero-canyon {
+    padding-right: 160px !important;
+  }
+}
+
+@media (max-width: 767px) {
+  .np-page-header.np-hero-camping,
+  .np-page-header.np-hero-canyon {
+    padding-right: 110px !important;
+  }
+}
+
+.np-badge-overlap.np-badge-camping {
+  width: 145px;
+  top: -10px;
+  right: 24px;
+}
+
+@media (max-width: 991px) {
+  .np-badge-overlap.np-badge-camping {
+    width: 115px;
+    top: -8px;
+    right: 16px;
+  }
+}
+
+@media (max-width: 767px) {
+  .np-badge-overlap.np-badge-camping {
+    width: 85px;
+    top: -6px;
+    right: 12px;
+  }
+}
+
+.np-hero-camping-bg {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  width: 100%;
+  height: 100%;
+  background-image: url('images/stickers/sticker_campsite.png');
+  background-size: cover;
+  background-position: center center;
+  opacity: 0.18;
+  pointer-events: none;
+  border-radius: 11px;
+  mix-blend-mode: multiply;
+  z-index: 1;
+}
+
+/* Sage green topographic lines background for boxes (e.g. Shifts page) */
+.np-sage-topo-box {
+  background-color: #FAF7F0 !important;
+  background-image: 
+    linear-gradient(rgba(250, 247, 240, 0.68), rgba(250, 247, 240, 0.68)),
+    url('images/sage-green-topographic-lines.jpg') !important;
+  background-size: 520px 520px !important;
+  background-repeat: repeat !important;
+  background-position: center !important;
+  border-color: #BACBBD !important;
+}
+
+.np-page-header.np-sage-topo-box {
+  border-left: 6px solid #4A7C82 !important;
+}
+
+/* Background floating stickers for margin color */
+.np-gutter-sticker {
+  position: absolute;
+  pointer-events: none;
+  user-select: none;
+  filter: drop-shadow(0 6px 14px rgba(31, 46, 37, 0.16));
+  transition: transform 0.25s ease;
+  z-index: 2;
+}
+
+.np-gutter-sticker:hover {
+  transform: scale(1.05) rotate(2deg);
+}
+
+.np-hero-poster-wrapper {
+  position: relative;
+  display: inline-block;
+  z-index: 15;
+  transition: transform 0.25s ease;
+}
+
+@media (min-width: 992px) {
+  .np-hero-poster-wrapper {
+    margin-top: -26px;
+    margin-right: -24px;
+    margin-bottom: -18px;
+    transform: rotate(3deg);
+  }
+  .np-hero-poster-wrapper:hover {
+    transform: rotate(1deg) translateY(-4px) scale(1.02);
+  }
+}
+
+.np-hero-poster-wrapper:hover {
+  transform: translateY(-4px) scale(1.02);
+}
+
+@media (min-width: 992px) {
+  .np-page-header {
+    padding-right: 235px !important;
+  }
+}
+
+@media (min-width: 768px) and (max-width: 991px) {
+  .np-page-header {
+    padding-right: 185px !important;
+  }
+}
+
+@media (max-width: 767px) {
+  .np-page-header {
+    padding-right: 125px !important;
+  }
 }
 
 .np-page-tag {
@@ -171,6 +358,7 @@ a:hover {
 .np-card-warm {
   background-color: var(--np-warm-cream);
   border: 1px solid var(--np-border);
+  border-top: 3.5px solid var(--np-wood);
   border-radius: 14px;
   padding: 22px 26px;
   margin-bottom: 24px;
@@ -220,6 +408,12 @@ a:hover {
   color: #2F647D;
 }
 
+.np-badge-wood {
+  background-color: var(--np-wood-cream);
+  color: var(--np-wood);
+  border-color: var(--np-wood);
+}
+
 /* Postage / Trail Stamp Accent */
 .np-stamp {
   display: inline-block;
@@ -235,11 +429,18 @@ a:hover {
   letter-spacing: 0.08em;
 }
 
+.np-stamp-wood {
+  border: 2px dashed var(--np-wood) !important;
+  color: var(--np-wood) !important;
+  background-color: var(--np-wood-cream) !important;
+}
+
 /* Field Notes (Handwritten style annotation) */
 .np-field-note {
   position: relative;
   background-color: #FFFDF5;
   border: 1px solid #E6DDBF;
+  border-left: 4px solid var(--np-wood);
   border-radius: 8px;
   padding: 16px 20px;
   margin: 18px 0;
@@ -263,7 +464,7 @@ a:hover {
   font-family: var(--np-font-hand);
   font-size: 1.35rem;
   line-height: 1.3;
-  color: var(--np-terracotta-dark);
+  color: var(--np-wood);
   margin-bottom: 4px;
 }
 
@@ -529,17 +730,17 @@ a:hover {
   left: 0;
   height: 100%;
   width: 0%;
-  background: linear-gradient(90deg, var(--np-forest), var(--np-terracotta), var(--np-gold));
+  background: linear-gradient(90deg, var(--np-wood), #725432, var(--np-forest));
   border-radius: 0 3px 3px 0;
   transition: width 0.08s linear;
 }
 
 .trail-hiker {
   position: absolute;
-  top: -6px;
+  top: -8px;
   left: 0%;
   transform: translateX(-50%);
-  font-size: 14px;
+  font-size: 20px;
   line-height: 1;
   filter: drop-shadow(0 1px 3px rgba(34, 55, 42, 0.3));
   transition: left 0.08s linear, opacity 0.2s ease;
@@ -581,5 +782,946 @@ a:hover {
   .np-reveal-item {
     opacity: 1 !important;
     transform: none !important;
+  }
+}
+
+/* Map Board for State Choropleth (Clean background) */
+.np-map-board {
+  position: relative;
+  background-color: #FAF7F0;
+  border: 1px solid #D5D2C4;
+  border-radius: 14px;
+  padding: 12px 16px 8px;
+  box-shadow: 0 4px 16px rgba(30, 56, 43, 0.04);
+}
+
+/* Faint box grid pattern behind the Map Page Header Textbox */
+.np-header-box-grid,
+.np-header-topo-lines {
+  background-color: #FAF7F0 !important;
+  background-image: 
+    linear-gradient(to right, rgba(46, 68, 54, 0.08) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(46, 68, 54, 0.08) 1px, transparent 1px) !important;
+  background-size: 20px 20px !important;
+  background-repeat: repeat !important;
+  border: 1px solid #D5CEBE !important;
+  box-shadow: 0 4px 18px rgba(30, 56, 43, 0.04) !important;
+}
+
+/* Faint box grid pattern for map statistics cards */
+.np-stat-card-grid,
+.np-stat-card-scribble {
+  background-color: #FAF7F0 !important;
+  background-image: 
+    linear-gradient(to right, rgba(46, 68, 54, 0.07) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(46, 68, 54, 0.07) 1px, transparent 1px) !important;
+  background-size: 16px 16px !important;
+  background-repeat: repeat !important;
+}
+   ========================================================================== */
+
+.np-trail-animation-box {
+  background: #F4EFE6;
+  border: 2px dashed #C8BFAC;
+  border-radius: 12px;
+  padding: 24px 20px 20px 20px;
+  position: relative;
+  overflow: hidden;
+  box-shadow: inset 0 2px 6px rgba(40, 30, 20, 0.05);
+}
+
+.np-footsteps-track {
+  position: relative;
+  width: 100%;
+  height: 90px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 24px;
+}
+
+.np-footsteps-track::before {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 20px;
+  right: 20px;
+  height: 1px;
+  border-top: 2px dashed rgba(175, 155, 135, 0.4);
+  transform: translateY(-50%);
+  pointer-events: none;
+  z-index: 1;
+}
+
+.np-footprint {
+  width: 26px;
+  height: 50px;
+  background-image: url('images/scrapbook/boot_print.svg');
+  background-size: contain;
+  background-repeat: no-repeat;
+  background-position: center;
+  opacity: 0;
+  transform-origin: center center;
+  flex: 0 0 auto;
+  position: relative;
+  z-index: 2;
+  animation: footstep-walk 4.5s infinite cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+/* Left & Right foot angles and vertical gait offset */
+.np-foot-left {
+  --foot-angle: 86deg;
+  --foot-y: -15px;
+}
+
+.np-foot-right {
+  --foot-angle: 94deg;
+  --foot-y: 15px;
+}
+
+/* Sequence delays so footsteps walk progressively across the box from left to right */
+.np-step-1  { animation-delay: 0.00s; }
+.np-step-2  { animation-delay: 0.35s; }
+.np-step-3  { animation-delay: 0.70s; }
+.np-step-4  { animation-delay: 1.05s; }
+.np-step-5  { animation-delay: 1.40s; }
+.np-step-6  { animation-delay: 1.75s; }
+.np-step-7  { animation-delay: 2.10s; }
+.np-step-8  { animation-delay: 2.45s; }
+.np-step-9  { animation-delay: 2.80s; }
+.np-step-10 { animation-delay: 3.15s; }
+
+@keyframes footstep-walk {
+  0% {
+    opacity: 0;
+    transform: translateY(var(--foot-y, 0px)) rotate(var(--foot-angle, 90deg)) scale(0.85);
+  }
+  2% {
+    opacity: 0.92;
+    transform: translateY(var(--foot-y, 0px)) rotate(var(--foot-angle, 90deg)) scale(1.06);
+  }
+  6% {
+    opacity: 0.82;
+    transform: translateY(var(--foot-y, 0px)) rotate(var(--foot-angle, 90deg)) scale(1.0);
+  }
+  20% {
+    opacity: 0.75;
+    transform: translateY(var(--foot-y, 0px)) rotate(var(--foot-angle, 90deg)) scale(1.0);
+  }
+  32% {
+    opacity: 0;
+    transform: translateY(var(--foot-y, 0px)) rotate(var(--foot-angle, 90deg)) scale(0.96);
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(var(--foot-y, 0px)) rotate(var(--foot-angle, 90deg)) scale(0.96);
+  }
+}
+
+/* 1. Washi Tape Accents */
+.np-tape {
+  position: absolute;
+  height: 24px;
+  width: 110px;
+  background: rgba(229, 169, 60, 0.52);
+  box-shadow: 0 1px 3px rgba(34, 55, 42, 0.12);
+  z-index: 10;
+  pointer-events: none;
+  backdrop-filter: blur(1px);
+  border-left: 2px dashed rgba(255, 255, 255, 0.4);
+  border-right: 2px dashed rgba(255, 255, 255, 0.4);
+}
+
+.np-tape-center {
+  top: -12px;
+  left: 50%;
+  transform: translateX(-50%) rotate(-1deg);
+}
+
+.np-tape-top-left {
+  top: -12px;
+  left: 24px;
+  transform: rotate(-3.5deg);
+}
+
+.np-tape-top-right {
+  top: -12px;
+  right: 24px;
+  transform: rotate(3deg);
+}
+
+.np-tape-bottom-left {
+  bottom: -12px;
+  left: 24px;
+  transform: rotate(2.5deg);
+}
+
+.np-tape-bottom-right {
+  bottom: -12px;
+  right: 24px;
+  transform: rotate(-3deg);
+}
+
+/* Diagonal corner tape variants for "taping down" large map / photo inserts */
+.np-tape-corner-tl {
+  top: -10px;
+  left: -20px;
+  transform: rotate(-40deg);
+  width: 100px;
+}
+
+.np-tape-corner-tr {
+  top: -10px;
+  right: -20px;
+  transform: rotate(40deg);
+  width: 100px;
+}
+
+.np-tape-sage {
+  background: rgba(132, 148, 119, 0.55);
+}
+
+.np-tape-terracotta {
+  background: rgba(189, 121, 86, 0.48);
+}
+
+.np-tape-forest {
+  background: rgba(51, 77, 61, 0.45);
+}
+
+.np-tape-wood {
+  background: rgba(74, 52, 30, 0.42);
+}
+
+/* 2. Brass Push Pins & Paperclips */
+.np-pin {
+  position: absolute;
+  top: -10px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 18px;
+  height: 18px;
+  background: radial-gradient(circle at 35% 35%, #F7E6CD 0%, #D8B866 50%, #9F7A23 100%);
+  border-radius: 50%;
+  box-shadow: 0 3px 6px rgba(0, 0, 0, 0.25), inset 0 1px 1px rgba(255, 255, 255, 0.8);
+  z-index: 15;
+}
+
+.np-paperclip {
+  position: absolute;
+  top: -14px;
+  right: 32px;
+  width: 14px;
+  height: 38px;
+  border: 3px solid #8B9A8F;
+  border-radius: 8px 8px 6px 6px;
+  border-bottom: none;
+  box-shadow: 1px 2px 4px rgba(0, 0, 0, 0.15);
+  transform: rotate(8deg);
+  z-index: 15;
+  pointer-events: none;
+}
+
+/* 3. Authentic Park Cancellation & Passport Stamps */
+.np-stamp-seal {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 10px 14px;
+  border: 2.5px dashed var(--np-terracotta);
+  border-radius: 50%;
+  width: 100px;
+  height: 100px;
+  color: var(--np-terracotta);
+  font-family: var(--np-font-display);
+  text-align: center;
+  text-transform: uppercase;
+  font-size: 0.62rem;
+  letter-spacing: 0.08em;
+  line-height: 1.25;
+  transform: rotate(-6deg);
+  background: rgba(250, 246, 237, 0.6);
+  box-shadow: inset 0 0 12px rgba(189, 121, 86, 0.08);
+  user-select: none;
+  transition: transform 0.25s ease;
+}
+
+.np-stamp-seal:hover {
+  transform: rotate(-2deg) scale(1.04);
+}
+
+.np-stamp-seal strong {
+  font-size: 0.74rem;
+  font-weight: 800;
+  display: block;
+}
+
+.np-stamp-cancellation {
+  border-radius: 6px;
+  width: auto;
+  min-height: 52px;
+  border-style: solid;
+  border-width: 2px;
+  border-color: var(--np-forest);
+  color: var(--np-forest);
+  padding: 6px 14px;
+  font-family: var(--np-font-display);
+  letter-spacing: 0.06em;
+  transform: rotate(2deg);
+}
+
+/* 4. Scrapbook Polaroid Frames */
+.np-polaroid {
+  background: #FFFFFF;
+  padding: 12px 12px 28px 12px;
+  box-shadow: 0 4px 14px rgba(34, 55, 42, 0.14), 0 1px 3px rgba(34, 55, 42, 0.08);
+  border: 1px solid var(--np-border-soft);
+  border-radius: 3px;
+  position: relative;
+  transition: transform 0.22s ease, box-shadow 0.22s ease;
+}
+
+.np-polaroid:hover {
+  transform: translateY(-3px) scale(1.015);
+  box-shadow: 0 8px 22px rgba(34, 55, 42, 0.18);
+}
+
+.np-polaroid-caption {
+  font-family: var(--np-font-hand);
+  font-size: 1.15rem;
+  color: var(--np-ink);
+  text-align: center;
+  margin-top: 10px;
+  line-height: 1.2;
+}
+
+.np-tilt-left {
+  transform: rotate(-2.2deg);
+}
+
+.np-tilt-right {
+  transform: rotate(2.2deg);
+}
+
+/* Scrapbook side polaroid for Find Your Park - centered in left column adjacent to stats */
+.np-polaroid.np-polaroid-side {
+  width: 100% !important;
+  max-width: 345px !important;
+  padding: 11px 11px 20px 11px !important;
+  position: relative !important;
+  z-index: 12 !important;
+  box-shadow: 0 12px 28px rgba(26, 44, 32, 0.18), 0 2px 6px rgba(0, 0, 0, 0.08) !important;
+  transition: transform 0.25s ease, box-shadow 0.25s ease !important;
+  margin: 0 auto !important;
+  transform: rotate(-1.5deg) !important;
+}
+
+@media (min-width: 992px) {
+  .np-polaroid.np-polaroid-side {
+    max-width: 345px !important;
+    margin: 0 auto !important;
+    transform: rotate(-1.5deg) !important;
+  }
+  .np-polaroid.np-polaroid-side:hover {
+    transform: rotate(0deg) translateY(-4px) scale(1.02) !important;
+    box-shadow: 0 18px 36px rgba(24, 40, 30, 0.24) !important;
+  }
+}
+
+@media (min-width: 768px) and (max-width: 991.98px) {
+  .np-polaroid.np-polaroid-side {
+    max-width: 320px !important;
+    margin: 0 auto !important;
+    transform: rotate(-1.5deg) !important;
+  }
+  .np-polaroid.np-polaroid-side:hover {
+    transform: rotate(0deg) translateY(-3px) scale(1.02) !important;
+    box-shadow: 0 14px 28px rgba(24, 40, 30, 0.22) !important;
+  }
+}
+
+@media (max-width: 767.98px) {
+  .np-polaroid.np-polaroid-side {
+    max-width: 290px !important;
+    margin: 6px auto 16px auto !important;
+    transform: rotate(-1deg) !important;
+  }
+}
+
+#park-poster-img {
+  width: 100% !important;
+  max-width: 345px !important;
+  height: auto !important;
+  display: block !important;
+  margin: 0 auto !important;
+  grid-column: auto !important;
+}
+
+/* 5. Die-Cut Illustrated Adventure Stickers */
+.np-diecut-sticker {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 14px;
+  background: #FAF7F0;
+  border: 2px solid #FFFFFF;
+  border-radius: 30px;
+  box-shadow: 0 3px 8px rgba(34, 55, 42, 0.16);
+  font-family: var(--np-font-display);
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--np-forest-dark);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  user-select: none;
+  cursor: pointer;
+  transition: transform 0.22s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.22s ease;
+}
+
+.np-diecut-sticker:hover {
+  transform: rotate(-3.5deg) scale(1.08);
+  box-shadow: 0 6px 14px rgba(34, 55, 42, 0.22);
+}
+
+.np-diecut-sticker:nth-child(even):hover {
+  transform: rotate(3.5deg) scale(1.08);
+}
+
+.np-sticker-cluster {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  align-items: center;
+  margin: 18px 0;
+}
+
+/* 6. Field Note Sticky Notes & Marginalia */
+.np-field-note {
+  position: relative;
+  background: #FFF9E6;
+  border-left: 4px solid var(--np-gold);
+  border-radius: 0 6px 6px 0;
+  padding: 16px 20px;
+  box-shadow: 0 3px 10px rgba(34, 55, 42, 0.08);
+  font-family: var(--np-font-body);
+  font-size: 0.95rem;
+  margin: 22px 0;
+}
+
+.np-field-note::before {
+  display: none;
+}
+
+.np-margin-handwriting {
+  font-family: var(--np-font-hand);
+  font-size: 1.25rem;
+  color: var(--np-forest-dark);
+  line-height: 1.3;
+}
+
+/* 7. Animated Upward Stat Counters */
+.np-stat-value {
+  font-variant-numeric: tabular-nums;
+  display: inline-block;
+  transition: color 0.3s ease;
+}
+
+/* ==========================================================================
+   PHASE 6: SCRAPBOOK & FIELD JOURNAL VISUAL ENHANCEMENT
+   Authentic WPA posters + Granola/Outdoorsy vintage travel journal aesthetic
+   ========================================================================== */
+
+/* Distinctive Washi Tape Patterns */
+.np-tape-gingham {
+  background-color: #FAF4E8 !important;
+  background-image: 
+    linear-gradient(90deg, rgba(189,121,86,0.38) 50%, transparent 50%),
+    linear-gradient(rgba(189,121,86,0.38) 50%, transparent 50%) !important;
+  background-size: 10px 10px !important;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.14) !important;
+  border-left: 2px dashed rgba(255, 255, 255, 0.7) !important;
+  border-right: 2px dashed rgba(255, 255, 255, 0.7) !important;
+}
+
+.np-tape-gingham-green {
+  background-color: #F4F7F2 !important;
+  background-image: 
+    linear-gradient(90deg, rgba(62,105,75,0.35) 50%, transparent 50%),
+    linear-gradient(rgba(62,105,75,0.35) 50%, transparent 50%) !important;
+  background-size: 10px 10px !important;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.14) !important;
+  border-left: 2px dashed rgba(255, 255, 255, 0.7) !important;
+  border-right: 2px dashed rgba(255, 255, 255, 0.7) !important;
+}
+
+.np-tape-floral {
+  background: #E8EFE5;
+  background-image: radial-gradient(#849477 15%, transparent 16%), radial-gradient(#BD7956 15%, transparent 16%);
+  background-size: 14px 14px;
+  background-position: 0 0, 7px 7px;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.12);
+}
+
+.np-tape-topo {
+  background: #FAF3DE;
+  background-image: repeating-radial-gradient(circle at 50% 50%, transparent 0, transparent 4px, rgba(51,77,61,0.15) 5px, transparent 6px);
+  box-shadow: 0 1px 3px rgba(0,0,0,0.12);
+}
+
+.np-tape-sm {
+  width: 72px !important;
+  height: 18px !important;
+}
+
+/* Torn Notebook Paper Style */
+.np-torn-paper {
+  background: #FCF9F2;
+  border: 1px solid #DFD9C9;
+  border-radius: 4px;
+  position: relative;
+  box-shadow: 0 4px 14px rgba(34, 55, 42, 0.07);
+}
+
+.np-torn-paper::after {
+  content: "";
+  position: absolute;
+  bottom: -6px;
+  left: 0;
+  right: 0;
+  height: 6px;
+  background: radial-gradient(circle, transparent, transparent 50%, #FCF9F2 50%, #FCF9F2 100%);
+  background-size: 10px 10px;
+}
+
+/* Scrapbook Margin Floater & Asset Placements */
+.np-scrapbook-asset {
+  display: inline-block;
+  user-select: none;
+  pointer-events: auto;
+  transition: transform 0.28s cubic-bezier(0.34, 1.56, 0.64, 1), filter 0.28s ease;
+}
+
+.np-scrapbook-asset:hover {
+  transform: translateY(-4px) scale(1.06) rotate(1deg);
+  filter: drop-shadow(0 8px 12px rgba(34, 55, 42, 0.2));
+}
+
+/* Decorative trail post on bottom navigation card */
+.np-trail-post-marker {
+  position: absolute;
+  right: -36px;
+  bottom: -10px;
+  width: 44px;
+  z-index: 5;
+  pointer-events: none;
+}
+
+/* Layered Wooden Trail Sign Overlap */
+.np-sign-overlap {
+  position: absolute;
+  top: -30px;
+  right: 20px;
+  width: 195px;
+  z-index: 20;
+  pointer-events: auto;
+  filter: drop-shadow(2px 8px 18px rgba(31, 46, 37, 0.32));
+  transition: transform 0.28s cubic-bezier(0.34, 1.56, 0.64, 1), filter 0.28s ease;
+  user-select: none;
+}
+
+.np-sign-overlap img {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.np-sign-overlap:hover {
+  transform: translateY(-4px) scale(1.05) rotate(1.5deg) !important;
+  filter: drop-shadow(4px 14px 22px rgba(31, 46, 37, 0.38));
+}
+
+@media (max-width: 991px) {
+  .np-sign-overlap {
+    width: 155px;
+    top: -24px;
+    right: 16px;
+  }
+}
+
+@media (max-width: 767px) {
+  .np-sign-overlap {
+    width: 110px;
+    top: -18px;
+    right: 12px;
+  }
+}
+
+/* National Park Carved Wooden Trail Sign Grid / Layout */
+.np-trail-signs-container {
+  display: grid !important;
+  grid-template-columns: repeat(3, 1fr) !important; /* 2 even rows of 3 on desktop */
+  gap: 12px !important;
+  width: 100% !important;
+}
+
+/* Fix Pandoc wrapping inline links in a single <p> element */
+.np-trail-signs-container > p {
+  display: contents !important;
+  margin: 0 !important;
+  padding: 0 !important;
+}
+
+@media (max-width: 680px) {
+  .np-trail-signs-container {
+    grid-template-columns: repeat(2, 1fr) !important; /* 3 even rows of 2 on mobile/tablets */
+  }
+}
+
+@media (max-width: 440px) {
+  .np-trail-signs-container {
+    grid-template-columns: 1fr !important;
+  }
+}
+
+/* National Park Carved Wooden Trail Sign */
+.np-trail-sign {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  gap: 8px;
+  background: #4A341E;
+  color: #FAF6ED !important;
+  font-family: var(--np-font-body);
+  font-weight: 700;
+  font-size: 0.92rem;
+  letter-spacing: 0.02em;
+  padding: 10px 18px;
+  border-radius: 5px;
+  border: 1px solid #2E1F11;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.18), 0 3px 6px rgba(34, 22, 12, 0.22);
+  text-decoration: none !important;
+  transition: transform 0.18s cubic-bezier(0.2, 0, 0.2, 1), background-color 0.18s ease, box-shadow 0.18s ease;
+  position: relative;
+  box-sizing: border-box;
+  width: 100%;
+}
+
+.np-trail-sign::before {
+  content: "";
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #D8B866;
+}
+
+.np-trail-sign:hover {
+  background: #5E4226;
+  color: #FAF6ED !important;
+  transform: translateY(-2px);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.25), 0 6px 12px rgba(34, 22, 12, 0.28);
+}
+
+/* Layered Scrapbook Overlapping Badge */
+.np-badge-overlap {
+  position: absolute;
+  top: -36px;
+  right: 22px;
+  width: 178px;
+  z-index: 20;
+  pointer-events: auto;
+  filter: drop-shadow(2px 8px 18px rgba(31, 46, 37, 0.28));
+  transition: transform 0.28s cubic-bezier(0.34, 1.56, 0.64, 1), filter 0.28s ease;
+  user-select: none;
+}
+
+.np-badge-overlap p,
+.np-patch-overlap p {
+  margin: 0;
+  padding: 0;
+}
+
+.np-badge-overlap img {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.np-badge-overlap:hover {
+  transform: translateY(-5px) scale(1.06) rotate(2deg) !important;
+  filter: drop-shadow(4px 14px 22px rgba(31, 46, 37, 0.35));
+}
+
+@media (max-width: 991px) {
+  .np-badge-overlap {
+    width: 138px;
+    top: -26px;
+    right: 16px;
+  }
+}
+
+@media (max-width: 767px) {
+  .np-badge-overlap {
+    width: 96px;
+    top: -18px;
+    right: 12px;
+  }
+}
+
+@media (max-width: 480px) {
+  .np-badge-overlap {
+    width: 76px;
+    top: -14px;
+    right: 8px;
+  }
+}
+
+/* NPS Patch on Home Page */
+.np-patch-overlap.np-patch-home {
+  position: absolute;
+  top: -34px;
+  right: 18px;
+  width: 220px;
+  z-index: 25;
+  pointer-events: auto;
+  filter: drop-shadow(2px 8px 22px rgba(31, 46, 37, 0.34));
+  transition: transform 0.28s cubic-bezier(0.34, 1.56, 0.64, 1), filter 0.28s ease;
+  user-select: none;
+}
+
+/* Camping Sticker on Find Your Park header */
+.np-badge-overlap.np-badge-camping-explore {
+  width: 108px;
+  top: -18px;
+  right: 28px;
+  z-index: 20;
+  filter: drop-shadow(2px 8px 14px rgba(31, 46, 37, 0.22));
+}
+
+@media (max-width: 991px) {
+  .np-badge-overlap.np-badge-camping-explore {
+    width: 90px;
+    top: -14px;
+    right: 18px;
+  }
+}
+
+@media (max-width: 767px) {
+  .np-badge-overlap.np-badge-camping-explore {
+    width: 74px;
+    top: -10px;
+    right: 12px;
+  }
+}
+
+@media (max-width: 480px) {
+  .np-badge-overlap.np-badge-camping-explore {
+    width: 60px;
+    top: -8px;
+    right: 8px;
+  }
+}
+
+.np-patch-overlap img {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.np-patch-overlap:hover {
+  transform: translateY(-5px) scale(1.06) rotate(6deg) !important;
+  filter: drop-shadow(4px 14px 22px rgba(31, 46, 37, 0.38));
+}
+
+@media (max-width: 991px) {
+  .np-patch-overlap.np-patch-home {
+    width: 155px;
+    top: -26px;
+    right: 14px;
+  }
+}
+
+@media (max-width: 576px) {
+  .np-patch-overlap.np-patch-home {
+    width: 110px;
+    top: -18px;
+    right: 10px;
+  }
+}
+
+/* Postcard Hover Lift */
+.np-postcard {
+  display: inline-block;
+  background: #FAF6ED;
+  padding: 8px 8px 12px 8px;
+  border: 1px solid #E2DED2;
+  border-radius: 6px;
+  box-shadow: 0 4px 12px rgba(34, 55, 42, 0.12);
+  transition: transform 0.3s cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 0.3s ease;
+}
+
+.np-postcard:hover {
+  transform: translateY(-6px) rotate(0deg) scale(1.03);
+  box-shadow: 0 12px 24px rgba(34, 55, 42, 0.18);
+  z-index: 10;
+}
+
+/* Swaying Trail Signs */
+@keyframes np-sign-sway {
+  0% { transform: rotate(-1.5deg); }
+  50% { transform: rotate(1.5deg); }
+  100% { transform: rotate(-1.5deg); }
+}
+
+.np-sway {
+  transform-origin: top center;
+  animation: np-sign-sway 4.5s ease-in-out infinite;
+}
+
+/* Gentle Floating Animation */
+@keyframes np-float {
+  0% { transform: translateY(0px) rotate(0deg); }
+  50% { transform: translateY(-5px) rotate(1deg); }
+  100% { transform: translateY(0px) rotate(0deg); }
+}
+
+.np-floating {
+  animation: np-float 5s ease-in-out infinite;
+}
+
+/* Handwritten Underline Accent */
+.np-hand-underline {
+  position: relative;
+  display: inline-block;
+}
+
+.np-hand-underline::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -3px;
+  width: 100%;
+  height: 4px;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 20' preserveAspectRatio='none'%3E%3Cpath d='M0,15 Q50,5 100,12' stroke='%23BD7956' stroke-width='4' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");
+  background-size: 100% 100%;
+  background-repeat: no-repeat;
+}
+
+/* Accessible Reduced Motion Support */
+@media (prefers-reduced-motion: reduce) {
+  .np-sway,
+  .np-floating,
+  .np-scrapbook-asset:hover,
+  .np-postcard:hover,
+  .np-diecut-sticker:hover,
+  .panel-tabset .nav-tabs .nav-link {
+    animation: none !important;
+    transform: none !important;
+    transition: none !important;
+  }
+}
+
+/* ==========================================================================
+   ARTISTIC SCRAPBOOK TABS SYSTEM (ANNUAL & MONTHLY)
+   ========================================================================== */
+
+.panel-tabset .nav-tabs {
+  display: flex !important;
+  gap: 12px !important;
+  border-bottom: 2.5px dashed #C8C2B0 !important;
+  padding: 8px 4px 0 4px !important;
+  margin-bottom: 24px !important;
+  background: transparent !important;
+}
+
+.panel-tabset .nav-tabs .nav-item {
+  margin-bottom: -2.5px !important;
+}
+
+.panel-tabset .nav-tabs .nav-link {
+  font-family: var(--np-font-display, 'Fraunces', Georgia, serif) !important;
+  font-size: 1.08rem !important;
+  font-weight: 700 !important;
+  letter-spacing: 0.02em !important;
+  color: #556B5C !important;
+  background: #EAE5D6 !important;
+  border: 1.5px solid #D5CEBD !important;
+  border-bottom: 2.5px solid #C8C2B0 !important;
+  border-radius: 12px 12px 0 0 !important;
+  padding: 11px 26px !important;
+  position: relative !important;
+  box-shadow: 0 -2px 6px rgba(0, 0, 0, 0.04) !important;
+  cursor: pointer !important;
+  transition: all 0.28s cubic-bezier(0.2, 0, 0.2, 1) !important;
+}
+
+/* Playful index-tab subtle tilt on inactive tabs */
+.panel-tabset .nav-tabs .nav-item:nth-child(1) .nav-link:not(.active) {
+  transform: rotate(-0.8deg);
+}
+
+.panel-tabset .nav-tabs .nav-item:nth-child(2) .nav-link:not(.active) {
+  transform: rotate(0.8deg);
+}
+
+/* Inactive Tab Hover Animation: lift and straighten with warm glow */
+.panel-tabset .nav-tabs .nav-link:hover:not(.active) {
+  background: #F7F2E4 !important;
+  color: #1E382B !important;
+  border-color: #BD7956 !important;
+  border-bottom-color: #C8C2B0 !important;
+  transform: translateY(-5px) scale(1.02) rotate(0deg) !important;
+  box-shadow: 0 -8px 20px rgba(189, 121, 86, 0.22) !important;
+}
+
+/* Active Tab: Stood out proudly, connected to card background */
+.panel-tabset .nav-tabs .nav-link.active {
+  background: #FAF7F0 !important;
+  color: #1E382B !important;
+  border: 2px solid #2F6B48 !important;
+  border-top: 4.5px solid #BD7956 !important;
+  border-bottom: 2.5px solid #FAF7F0 !important;
+  font-weight: 800 !important;
+  transform: translateY(-3px) rotate(0deg) !important;
+  box-shadow: 0 -8px 22px rgba(30, 56, 43, 0.16), 0 2px 4px rgba(0, 0, 0, 0.05) !important;
+  animation: tabActivatePop 0.38s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+/* Mini decorative washi tape accent on the active tab */
+.panel-tabset .nav-tabs .nav-link.active::before {
+  content: "";
+  position: absolute;
+  top: -9px;
+  right: 18px;
+  width: 38px;
+  height: 12px;
+  background: rgba(229, 169, 60, 0.75);
+  transform: rotate(3deg);
+  border-left: 1.5px dashed rgba(255, 255, 255, 0.6);
+  border-right: 1.5px dashed rgba(255, 255, 255, 0.6);
+  border-radius: 1px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.15);
+  pointer-events: none;
+}
+
+@keyframes tabActivatePop {
+  0% { transform: translateY(0) scale(0.96); }
+  60% { transform: translateY(-6px) scale(1.03); }
+  100% { transform: translateY(-3px) scale(1); }
+}
+
+@media (max-width: 576px) {
+  .panel-tabset .nav-tabs .nav-link {
+    font-size: 0.94rem !important;
+    padding: 8px 16px !important;
+  }
+}
+
+/* Responsive adjustment for decorative side margins */
+@media (max-width: 768px) {
+  .np-scrapbook-asset-desktop {
+    display: none !important;
   }
 }

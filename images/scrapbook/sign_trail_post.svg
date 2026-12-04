@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 180" fill="none">
+      <!-- Wooden Trail Post -->
+      <rect x="52" y="10" width="16" height="165" fill="#5A4320" stroke="#382810" stroke-width="2.5" rx="2"/>
+      <!-- Arrow sign pointing right -->
+      <path d="M15 35 L88 35 L108 50 L88 65 L15 65 Z" fill="#725432" stroke="#2D1F10" stroke-width="3" stroke-linejoin="round"/>
+      <text x="52" y="53" fill="#FAF6ED" font-family="Fraunces, Georgia, serif" font-size="10" font-weight="700" text-anchor="middle">TRAIL</text>
+      <!-- Arrow sign pointing left -->
+      <path d="M105 85 L32 85 L12 100 L32 115 L105 115 Z" fill="#334D3D" stroke="#1F2E25" stroke-width="3" stroke-linejoin="round"/>
+      <text x="68" y="103" fill="#FAF6ED" font-family="Fraunces, Georgia, serif" font-size="9" font-weight="700" text-anchor="middle">CAMP</text>
+    </svg>

@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 80" fill="none">
+      <!-- Vintage Camera Enamel Pin -->
+      <rect x="10" y="22" width="80" height="52" rx="8" fill="#334D3D" stroke="#C89B3C" stroke-width="4"/>
+      <rect x="30" y="12" width="28" height="12" rx="3" fill="#22372A" stroke="#C89B3C" stroke-width="3"/>
+      <!-- Shutter button -->
+      <rect x="64" y="14" width="12" height="8" rx="2" fill="#BD7956" stroke="#C89B3C" stroke-width="2"/>
+      <!-- Viewfinder -->
+      <rect x="20" y="30" width="14" height="10" rx="2" fill="#D8B866" stroke="#22372A" stroke-width="1.5"/>
+      <!-- Lens -->
+      <circle cx="55" cy="48" r="18" fill="#FAF6ED" stroke="#C89B3C" stroke-width="3.5"/>
+      <circle cx="55" cy="48" r="13" fill="#22372A"/>
+      <circle cx="55" cy="48" r="8" fill="#4A7C82"/>
+      <circle cx="52" cy="45" r="2.5" fill="#FAF6ED"/>
+    </svg>

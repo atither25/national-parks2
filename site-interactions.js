@@ -88,13 +88,78 @@
     targets.forEach(el => observer.observe(el));
   }
 
+  function initStatCounters() {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      return;
+    }
+
+    const statElements = document.querySelectorAll('.np-stat-value');
+    if (!statElements.length || !('IntersectionObserver' in window)) {
+      return;
+    }
+
+    const observer = new IntersectionObserver((entries, obs) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          const el = entry.target;
+          obs.unobserve(el);
+
+          const rawText = el.textContent.trim();
+          // Match numbers with possible decimals and suffixes e.g., "87", "3.2B", "14.2M", "100%", "26"
+          const match = rawText.match(/^([^\d]*)([\d,.]+)(.*)$/);
+          if (!match) return;
+
+          const prefix = match[1] || '';
+          const numStr = match[2].replace(/,/g, '');
+          const suffix = match[3] || '';
+          const targetNum = parseFloat(numStr);
+          if (isNaN(targetNum)) return;
+
+          const hasDecimals = numStr.includes('.');
+          const decimalPlaces = hasDecimals ? (numStr.split('.')[1] || '').length : 0;
+          const duration = 1200; // ms
+          const startTime = performance.now();
+
+          function animate(currentTime) {
+            const elapsed = currentTime - startTime;
+            const progress = Math.min(elapsed / duration, 1);
+            // Ease-out cubic
+            const easeProgress = 1 - Math.pow(1 - progress, 3);
+            const currentNum = targetNum * easeProgress;
+
+            let displayNum = hasDecimals 
+              ? currentNum.toFixed(decimalPlaces) 
+              : Math.round(currentNum).toLocaleString();
+
+            el.textContent = `${prefix}${displayNum}${suffix}`;
+
+            if (progress < 1) {
+              requestAnimationFrame(animate);
+            } else {
+              el.textContent = rawText; // Ensure exact final text
+            }
+          }
+
+          requestAnimationFrame(animate);
+        }
+      });
+    }, {
+      rootMargin: '0px 0px -10px 0px',
+      threshold: 0.1
+    });
+
+    statElements.forEach(el => observer.observe(el));
+  }
+
   if (document.readyState === 'loading') {
     document.addEventListener('DOMContentLoaded', () => {
       initTrailProgress();
       initEntranceAnimations();
+      initStatCounters();
     });
   } else {
     initTrailProgress();
     initEntranceAnimations();
+    initStatCounters();
   }
 })();
