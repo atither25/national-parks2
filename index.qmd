@@ -19,7 +19,6 @@ As of 2025, the National Park System encompasses <strong>429 official units</str
 ```{=html}
 <div class="np-sticker-cluster">
   <span class="np-diecut-sticker">🌲 87 Curated Units</span>
-  <span class="np-diecut-sticker">🏛️ Park Travel Posters</span>
   <span class="np-diecut-sticker">📈 26 Years of Records</span>
   <span class="np-diecut-sticker">🥾 Expedition Journal</span>
 </div>

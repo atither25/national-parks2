@@ -585,7 +585,7 @@ a:hover {
 }
 
 /* ==========================================================================
-   PHASE 6: TRAVEL POSTER & MAXIMALIST SCRAPBOOK COLLAGE SYSTEM
+   PHASE 6: MAXIMALIST SCRAPBOOK COLLAGE SYSTEM
    ========================================================================== */
 
 /* 1. Washi Tape Accents */
@@ -710,7 +710,7 @@ a:hover {
   transform: rotate(2deg);
 }
 
-/* 4. Scrapbook Polaroid & Poster Frames */
+/* 4. Scrapbook Polaroid Frames */
 .np-polaroid {
   background: #FFFFFF;
   padding: 12px 12px 28px 12px;
@@ -791,18 +791,6 @@ a:hover {
 }
 
 .np-field-note::before {
-  content: "OBSERVATION";
-  display: block;
-  font-family: var(--np-font-display);
-  font-weight: 800;
-  font-size: 0.72rem;
-  letter-spacing: 0.1em;
-  color: var(--np-terracotta);
-  margin-bottom: 6px;
-}
-
-.np-field-note.np-no-label::before,
-.np-field-note.np-no-tag::before {
   display: none;
 }
 
