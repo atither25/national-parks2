@@ -141,7 +141,6 @@ ul.task-list li input[type="checkbox"] {
 <header id="title-block-header" class="quarto-title-block default">
 <div class="quarto-title">
 <h1 class="title">About the Journal</h1>
-<p class="subtitle lead">Research questions, methodological framework, data sources, and notes on National Park Service numbers</p>
 </div>
 
 
@@ -158,30 +157,25 @@ ul.task-list li input[type="checkbox"] {
 </header>
 
 
-<div class="np-page-header">
+<div class="np-page-header" style="position:relative;">
+<div class="np-sign-overlap np-floating" style="transform: rotate(2deg); width: 220px; top: -20px; right: 16px;">
+<p><img src="images/scrapbook/sign_end_of_trail.svg" alt="End of Trail Notice Sign" style="width: 100%; height: auto;"></p>
+</div>
+<span class="np-page-tag">Field Report No.&nbsp;00 · Project Mission</span>
 <h2 style="font-size: 1.65rem; margin-top: 6px; margin-bottom: 8px; color: #1F2E25;" class="anchored">
-Behind the Trailhead: Research Framework
+Research Framework
 </h2>
 <p style="margin-bottom: 0; color: #526357; max-width: 840px; font-size: 1.02rem;">
 This field journal investigates 26 years of attendance, overnight camping, and seasonal dynamics across America’s National Park System to better understand how the public interacts with preserved lands.
 </p>
 </div>
-<div class="np-field-note">
-<div class="np-field-note-hand">
-The Central Research Question
-</div>
-<p class="np-field-note-body" style="font-size: 1.12rem; font-weight: 600; color: #1F2E25;">
-“What factors influence visitation trends across U.S. National Parks?”
-</p>
-<p class="np-field-note-body" style="margin-top: 6px;">
-From seasonal weather shifts and geographic proximity to infrastructure, designations, and sudden shocks like the 2020 pandemic, this project explores the drivers that concentrate millions of visitors into specific public lands.
-</p>
-</div>
-<div class="row g-4 my-2">
-<div class="col-md-6">
-<div class="np-card h-100" style="position:relative;">
+<div class="my-3">
+<div class="np-card" style="position:relative;">
 <div class="np-tape np-tape-top-left np-tape-sage">
 
+</div>
+<div class="d-none d-lg-block np-scrapbook-asset" style="position:absolute; right: -12px; top: -14px; width: 44px; z-index: 5;">
+<p><img src="images/scrapbook/sign_trail_post.svg" alt="Trail Post Marker" style="width:100%; opacity:0.9;"></p>
 </div>
 <div class="np-card-header">
 <p><span class="np-badge np-badge-forest">Data Sources</span> <span class="np-stamp">NPS IRMA</span></p>
@@ -194,7 +188,7 @@ Public Land Records
 <strong>System-Wide Annual Records:</strong> 9,612 park-year observations from 2000 to 2025 covering 400 reporting units.
 </li>
 <li>
-<strong>Curated 87-Park Cohort:</strong> All 63 designated National Parks and Preserves, plus 24 high-profile exceptions (like Blue Ridge Parkway and Cape Cod) representing America’s premier outdoor public lands.
+<strong>Curated 87-Park Cohort:</strong> All 63 designated National Parks and Preserves, plus 24 high-profile exceptions (such as the Blue Ridge Parkway and Cape Cod National Seashore). We focused on this cohort to condense the massive 400-unit dataset, keeping interactive visualizations responsive while highlighting the country’s most recognizable, widely visited outdoor destinations.
 </li>
 <li>
 <strong>Monthly Visitation &amp; Camping:</strong> Detailed monthly records capturing day visits, tent campers, RV stays, and backcountry permits.
@@ -205,42 +199,20 @@ Public Land Records
 </ul>
 </div>
 </div>
-<div class="col-md-6">
-<div class="np-card h-100" style="position:relative;">
-<div class="np-tape np-tape-top-right np-tape-terracotta">
-
-</div>
-<div class="np-card-header">
-<p><span class="np-badge np-badge-terracotta">Interpreting the Data</span> <span class="np-stamp">Field Guidelines</span></p>
-</div>
-<h4 style="font-size: 1.15rem; color: #1F2E25; margin-top: 0;" class="anchored">
-Notes on Visitor Metrics
-</h4>
-<ul style="color: #526357; font-size: 0.94rem; padding-left: 20px; margin-bottom: 0;">
-<li>
-<strong>Visits vs.&nbsp;Unique Visitors:</strong> NPS measures <em>recreation visits</em> (entries onto park land). A person entering Yellowstone on three consecutive mornings registers as three separate visits.
-</li>
-<li>
-<strong>Counting Methods:</strong> Traffic induction loops, fee gate receipts, trail counters, and backcountry permits are used based on terrain.
-</li>
-<li>
-<strong>Scenic Corridors:</strong> Parkway units (such as the Blue Ridge Parkway) serve regional commuter traffic alongside leisure travel, naturally yielding higher totals.
-</li>
-</ul>
-</div>
-</div>
-</div>
 <div class="np-card-warm mt-4" style="position:relative;">
 <div class="np-paperclip"></div>
+<div style="position:absolute; right:-14px; bottom:-12px; width:54px; z-index:5; pointer-events:none;" class="d-none d-lg-block np-scrapbook-asset">
+  <img src="images/scrapbook/gear_hiking_boots.svg" alt="Hiking Boots" style="width:100%; opacity:0.9;">
+</div>
 <div class="d-flex align-items-center justify-content-between mb-3">
   <div>
     <span class="np-badge np-badge-forest">Project Author</span>
     <h3 style="font-size: 1.35rem; margin: 6px 0 0 0; color: #1F2E25;" class="anchored">Alexa Titherington</h3>
   </div>
-  <div class="np-stamp-seal">
-    <strong>FIELD GUIDE</strong>
-    <span>★ EXPEDITION ★</span>
-    <span>NCF 2026</span>
+  <div class="np-stamp-seal" style="width: 110px; height: 110px;">
+    <strong>FALL TECHNE</strong>
+    <span>★ 2026 ★</span>
+    <span>NCF EXPEDITION</span>
   </div>
 </div>
 <p style="color: #526357; font-size: 0.96rem; margin-bottom: 16px;">
@@ -249,7 +221,44 @@ Created as a data science project at <strong>New College of Florida</strong>, in
 <div class="d-flex flex-wrap gap-2">
   <a href="mailto:a.titherington30@ncf.edu" class="btn btn-sm" style="background:#334D3D; color:#FFF; font-weight:600; border-radius:20px; padding:6px 14px;">✉️ Contact</a>
   <a href="https://github.com/alexajt" class="btn btn-sm" style="background:#FAF6ED; border:1px solid #334D3D; color:#334D3D; font-weight:600; border-radius:20px; padding:6px 14px;">🐙 GitHub Profile</a>
-  <a href="https://github.com/alexajt/national-parks" class="btn btn-sm" style="background:#FAF6ED; border:1px solid #BD7956; color:#BD7956; font-weight:600; border-radius:20px; padding:6px 14px;">📁 Source Code Repository</a>
+  <a href="https://github.com/alexajt/national-parks" class="btn btn-sm" style="background:#4A341E; border:1px solid #2E1F11; color:#FAF6ED; font-weight:600; border-radius:20px; padding:6px 14px;">📁 Source Code Repository</a>
+</div>
+</div>
+<div class="np-trail-animation-box mt-4">
+<div class="d-flex justify-content-end align-items-center mb-2">
+<p><span style="font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.08em; font-weight: 700; color: #849477;"> Leave No Trace </span></p>
+</div>
+<div class="np-footsteps-track">
+<div class="np-footprint np-foot-left np-step-1">
+
+</div>
+<div class="np-footprint np-foot-right np-step-2">
+
+</div>
+<div class="np-footprint np-foot-left np-step-3">
+
+</div>
+<div class="np-footprint np-foot-right np-step-4">
+
+</div>
+<div class="np-footprint np-foot-left np-step-5">
+
+</div>
+<div class="np-footprint np-foot-right np-step-6">
+
+</div>
+<div class="np-footprint np-foot-left np-step-7">
+
+</div>
+<div class="np-footprint np-foot-right np-step-8">
+
+</div>
+<div class="np-footprint np-foot-left np-step-9">
+
+</div>
+<div class="np-footprint np-foot-right np-step-10">
+
+</div>
 </div>
 </div>
 

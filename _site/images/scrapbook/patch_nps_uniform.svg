@@ -1,0 +1,211 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 290" width="100%" height="100%">
+  <defs>
+    <!-- Realistic Patch Drop Shadow -->
+    <filter id="housePatchShadow" x="-20%" y="-15%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="6" stdDeviation="6" flood-color="#0E1B13" flood-opacity="0.38"/>
+      <feDropShadow dx="0" dy="2" stdDeviation="2" flood-color="#0E1B13" flood-opacity="0.22"/>
+    </filter>
+
+    <!-- Deep Dark Forest Green Twill Fabric Gradient -->
+    <linearGradient id="darkGreenTwill" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#244832"/>
+      <stop offset="40%" stop-color="#1B3827"/>
+      <stop offset="100%" stop-color="#122419"/>
+    </linearGradient>
+
+    <!-- Golden Thread Gradient -->
+    <linearGradient id="goldThread" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#F7E7A8"/>
+      <stop offset="50%" stop-color="#D8B866"/>
+      <stop offset="100%" stop-color="#B28F3D"/>
+    </linearGradient>
+
+    <!-- Mountain Gradient (Shaded Rock Face) -->
+    <linearGradient id="rockShade" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#3A4D41"/>
+      <stop offset="100%" stop-color="#223328"/>
+    </linearGradient>
+
+    <!-- River Gradient -->
+    <linearGradient id="riverGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#3F6F77"/>
+      <stop offset="50%" stop-color="#5B8E96"/>
+      <stop offset="100%" stop-color="#3F6F77"/>
+    </linearGradient>
+  </defs>
+
+  <!-- ================= 1. HOUSE-SHAPED BASE & TWILL BACKING ================= -->
+  <!-- Outer Cream Twill Border Edge -->
+  <path d="M 120,12 
+           L 223,80 
+           C 227,83 229,87 229,93 
+           L 229,267 
+           C 229,273 225,278 219,278 
+           L 21,278 
+           C 15,278 11,273 11,267 
+           L 11,93 
+           C 11,87 13,83 17,80 
+           Z"
+        fill="#FAF6ED" stroke="#D3CBBB" stroke-width="2" filter="url(#housePatchShadow)"/>
+
+  <!-- Thick Dark Green Merrowed Embroidered Edge -->
+  <path d="M 120,16 
+           L 219,81 
+           C 222,83 224,87 224,92 
+           L 224,263 
+           C 224,268 220,273 215,273 
+           L 25,273 
+           C 20,273 16,268 16,263 
+           L 16,92 
+           C 16,87 18,83 21,81 
+           Z"
+        fill="#0D1A12" stroke="#172C20" stroke-width="2"/>
+
+  <!-- Main House-Shaped Dark Green Patch Body -->
+  <path d="M 120,20 
+           L 215,83 
+           C 218,85 220,88 220,93 
+           L 220,259 
+           C 220,264 216,268 211,268 
+           L 29,268 
+           C 24,268 20,264 20,259 
+           L 20,93 
+           C 20,88 22,85 25,83 
+           Z"
+        fill="url(#darkGreenTwill)"/>
+
+  <!-- ================= 2. DETAILED EMBROIDERY STITCHING ================= -->
+  <!-- Outer Gold Dashed Perimeter Stitching -->
+  <path d="M 120,26 
+           L 210,86 
+           C 212,87 214,90 214,94 
+           L 214,253 
+           C 214,257 211,261 207,261 
+           L 33,261 
+           C 29,261 26,257 26,253 
+           L 26,94 
+           C 26,90 28,87 30,86 
+           Z"
+        fill="none" stroke="url(#goldThread)" stroke-width="2.6" stroke-dasharray="5.5,3.5"/>
+
+  <!-- Inner Fine Accent Stitching Line -->
+  <path d="M 120,32 
+           L 204,89 
+           C 206,90 207,92 207,95 
+           L 207,247 
+           C 207,250 205,253 202,253 
+           L 38,253 
+           C 35,253 33,250 33,247 
+           L 33,95 
+           C 33,92 34,90 36,89 
+           Z"
+        fill="none" stroke="#FAF6ED" stroke-width="0.8" opacity="0.4" stroke-dasharray="3,3"/>
+
+  <!-- ================= 3. COOL LETTERING IN ROOF GABLE ================= -->
+  <!-- Gold Star Accent at Roof Peak -->
+  <path d="M 120,38 L 122.2,43.5 L 128,43.8 L 123.6,47.3 L 125.1,53 L 120,49.8 L 114.9,53 L 116.4,47.3 L 112,43.8 L 117.8,43.5 Z" 
+        fill="url(#goldThread)"/>
+
+  <!-- Bold Cool Typography: NATIONAL PARK -->
+  <text x="120" y="65" 
+        font-family="'DM Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" 
+        font-size="14" font-weight="900" fill="#FAF6ED" letter-spacing="3" text-anchor="middle">
+    NATIONAL PARK
+  </text>
+
+  <!-- Highlight Stitched Subtitle: SYSTEM -->
+  <text x="120" y="84" 
+        font-family="'DM Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" 
+        font-size="15.5" font-weight="900" fill="url(#goldThread)" letter-spacing="4.5" text-anchor="middle">
+    ★ SYSTEM ★
+  </text>
+
+  <!-- ================= 4. MAJESTIC MOUNTAIN ICON (CENTER) ================= -->
+  <!-- Sunburst Rays behind Peaks -->
+  <g opacity="0.32" stroke="url(#goldThread)" stroke-width="1.4" stroke-linecap="round">
+    <line x1="120" y1="120" x2="120" y2="94"/>
+    <line x1="120" y1="120" x2="98" y2="99"/>
+    <line x1="120" y1="120" x2="142" y2="99"/>
+    <line x1="120" y1="120" x2="80" y2="110"/>
+    <line x1="120" y1="120" x2="160" y2="110"/>
+  </g>
+
+  <!-- Mountain Crest Outer Frame / Shadow -->
+  <!-- Background Peak (Left Shoulder) -->
+  <polygon points="46,182 78,126 112,182" fill="#2C3D32"/>
+  <polygon points="78,126 112,182 85,182" fill="#1E2B23"/>
+  <!-- Left Snow Cap -->
+  <polygon points="70,140 78,126 86,140 82,146 78,142 74,146" fill="#FAF6ED"/>
+
+  <!-- Background Peak (Right Shoulder) -->
+  <polygon points="128,182 162,126 194,182" fill="#2C3D32"/>
+  <polygon points="162,126 194,182 168,182" fill="#1E2B23"/>
+  <!-- Right Snow Cap -->
+  <polygon points="154,140 162,126 170,140 166,146 162,142 158,146" fill="#FAF6ED"/>
+
+  <!-- Foreground Main Alpine Summit (Center Peak) -->
+  <polygon points="68,185 120,104 172,185" fill="url(#rockShade)"/>
+  <polygon points="120,104 172,185 124,185" fill="#18251D"/>
+  
+  <!-- Main Peak Majestic Snow Cap -->
+  <polygon points="104,130 120,104 136,130 128,138 120,132 112,138" fill="#FAF6ED"/>
+  <!-- Snow shadow/facet -->
+  <polygon points="120,104 136,130 128,138 120,132" fill="#E4EAE6"/>
+
+  <!-- Geometric Ridge Highlight Line (Embroidered Summit Ridge) -->
+  <line x1="120" y1="104" x2="120" y2="185" stroke="#D8B866" stroke-width="1.4" opacity="0.8"/>
+
+  <!-- Evergreen Pine Trees Flanking the Base -->
+  <!-- Left Pine -->
+  <g transform="translate(56, 150) scale(0.72)">
+    <polygon points="0,0 -12,18 12,18" fill="#182E1F"/>
+    <polygon points="0,10 -15,30 15,30" fill="#14261A"/>
+    <polygon points="0,20 -18,44 18,44" fill="#0F1E14"/>
+    <rect x="-2" y="44" width="4" height="6" fill="#3D2918"/>
+  </g>
+  <!-- Right Pine -->
+  <g transform="translate(184, 150) scale(0.72)">
+    <polygon points="0,0 -12,18 12,18" fill="#182E1F"/>
+    <polygon points="0,10 -15,30 15,30" fill="#14261A"/>
+    <polygon points="0,20 -18,44 18,44" fill="#0F1E14"/>
+    <rect x="-2" y="44" width="4" height="6" fill="#3D2918"/>
+  </g>
+
+  <!-- Flowing Alpine River Waters -->
+  <path d="M 40,188 Q 80,182 120,188 T 200,186 L 200,198 Q 160,204 120,198 T 40,202 Z" 
+        fill="url(#riverGrad)"/>
+  <!-- River Stitch Waves -->
+  <path d="M 52,192 Q 86,187 120,192 T 188,190" stroke="#A8CCD2" stroke-width="1.3" stroke-linecap="round" fill="none"/>
+  <path d="M 68,196 Q 102,192 136,196 T 172,195" stroke="#FAF6ED" stroke-width="1" stroke-linecap="round" fill="none" opacity="0.75"/>
+
+  <!-- ================= 5. GOLD EMBROIDERED BANNER & DETAILS ================= -->
+  <!-- Embroidered Gold Banner for 429 Official Units -->
+  <g transform="translate(120, 218)">
+    <!-- Drop Shadow / Backing for Ribbon -->
+    <rect x="-82" y="-14" width="164" height="28" rx="5" fill="#0E1C13" opacity="0.5"/>
+    <!-- Gold Ribbon Fill -->
+    <rect x="-80" y="-15" width="160" height="28" rx="5" fill="url(#goldThread)" stroke="#FAF6ED" stroke-width="1.4"/>
+    <!-- Inner Thread Stitch on Ribbon -->
+    <rect x="-76" y="-12" width="152" height="22" rx="3" fill="none" stroke="#876822" stroke-width="1.1" stroke-dasharray="3,2"/>
+    <!-- Banner Lettering -->
+    <text x="0" y="3.5" 
+          font-family="'DM Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" 
+          font-size="12" font-weight="900" fill="#182C20" letter-spacing="2" text-anchor="middle">
+      429 OFFICIAL UNITS
+    </text>
+  </g>
+
+  <!-- Bottom Details: U.S. DEPT. OF THE INTERIOR -->
+  <text x="120" y="246" 
+        font-family="'DM Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" 
+        font-size="8.5" font-weight="800" fill="#FAF6ED" letter-spacing="2" text-anchor="middle">
+    U.S. DEPT. OF THE INTERIOR
+  </text>
+
+  <!-- Bottom Accent: EST. 1916 -->
+  <text x="120" y="258" 
+        font-family="'DM Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" 
+        font-size="8" font-weight="800" fill="url(#goldThread)" letter-spacing="2" text-anchor="middle">
+    ★ EST. 1916 ★
+  </text>
+</svg>

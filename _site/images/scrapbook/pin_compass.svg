@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" fill="none">
+      <!-- Brass Enamel Pin -->
+      <circle cx="50" cy="50" r="44" fill="#FAF6ED" stroke="#C89B3C" stroke-width="5"/>
+      <circle cx="50" cy="50" r="39" fill="none" stroke="#334D3D" stroke-width="1.5" stroke-dasharray="2 3"/>
+      <circle cx="50" cy="50" r="36" fill="#FAF6ED"/>
+      <!-- Cardinal points -->
+      <text x="50" y="22" fill="#BD7956" font-family="Fraunces, Georgia, serif" font-size="11" font-weight="800" text-anchor="middle">N</text>
+      <text x="50" y="86" fill="#526357" font-family="Fraunces, Georgia, serif" font-size="10" font-weight="700" text-anchor="middle">S</text>
+      <text x="81" y="54" fill="#526357" font-family="Fraunces, Georgia, serif" font-size="10" font-weight="700" text-anchor="middle">E</text>
+      <text x="19" y="54" fill="#526357" font-family="Fraunces, Georgia, serif" font-size="10" font-weight="700" text-anchor="middle">W</text>
+      <!-- Compass needle -->
+      <polygon points="50,25 54,50 50,47 46,50" fill="#C85A46"/>
+      <polygon points="50,75 54,50 50,47 46,50" fill="#334D3D"/>
+      <circle cx="50" cy="50" r="4" fill="#C89B3C" stroke="#FAF6ED" stroke-width="1.5"/>
+    </svg>

@@ -1,6 +1,5 @@
 ---
 title: "The Big Picture: System-Wide Visitation"
-subtitle: "Annual visitation patterns from 2000 to 2025 across 9,612 park-year observations"
 page-layout: full
 execute:
   echo: false
@@ -9,51 +8,43 @@ execute:
 toc: false
 ---
 
-::: {.np-page-header}
-<span class="np-page-tag">Field Report No. 01 · System Overview</span>
-<h2 style="font-size: 1.85rem; margin-top: 6px; margin-bottom: 8px; color: #1F2E25;">The Entire National Park System at a Glance</h2>
-<p style="margin-bottom: 12px; color: #526357; max-width: 1100px; font-size: 1.08rem;">
-As of 2025, the National Park System encompasses <strong>429 official units</strong>, with 400 reporting public recreation visits in modern records. This journal tracks <strong>2000–2025</strong> attendance patterns across the full system, while establishing a specialized field database of <strong>87 curated units</strong> (all 63 designated National Parks and Preserves, plus 24 high-profile parkways, memorials, and recreation areas) for focused comparisons.
-</p>
+::: {.np-page-header .np-hero-canyon style="position:relative; overflow:visible;"}
 
 ```{=html}
-<div class="np-sticker-cluster">
-  <span class="np-diecut-sticker">🌲 87 Curated Units</span>
-  <span class="np-diecut-sticker">📈 26 Years of Records</span>
-  <span class="np-diecut-sticker">🥾 Expedition Journal</span>
+<div class="np-hero-canyon-bg" aria-hidden="true"></div>
+
+<div class="np-patch-overlap np-patch-home" style="transform: rotate(3deg);">
+  <img src="images/Embroidered Ranger Mountain Badge.png" alt="Embroidered Ranger Mountain Badge" />
 </div>
 
-<div class="row g-3 mt-2 mb-1">
-  <div class="col-6 col-md-3">
-    <div class="np-stat-box" style="position:relative;">
-      <div class="np-tape np-tape-top-left np-tape-sage" style="width:70px; height:18px; top:-9px; left:12px;"></div>
-      <div class="np-stat-value">87</div>
-      <div class="np-stat-label">Curated Parks & Units</div>
+<div class="row align-items-center g-4" style="position:relative; z-index:10;">
+  <div class="col-lg-7">
+    <span class="np-page-tag">Field Report No. 01 · System Overview</span>
+    <h2 style="font-size: 1.85rem; margin-top: 6px; margin-bottom: 8px; color: #1F2E25;">The Entire National Park System at a Glance</h2>
+    <p style="margin-bottom: 12px; color: #526357; max-width: 720px; font-size: 1.05rem; line-height: 1.55;">
+      As of 2025, the National Park System encompasses <strong>429 official units</strong>, with 400 reporting public recreation visits in modern records. This journal tracks <strong>2000–2025</strong> attendance patterns across the full system, while establishing a specialized field database of <strong>87 curated units</strong> (all 63 designated National Parks and Preserves, plus 24 high-profile parkways, memorials, and recreation areas) for focused comparisons.
+    </p>
+
+    <div class="np-sticker-cluster mt-3 mb-1">
+      <span class="np-diecut-sticker">🌲 87 Curated Units</span>
+      <span class="np-diecut-sticker">📈 26 Years of Records</span>
+      <span class="np-diecut-sticker">🥾 Expedition Journal</span>
+      <span class="np-diecut-sticker">🏕️ 9,612 Observations</span>
     </div>
   </div>
-  <div class="col-6 col-md-3">
-    <div class="np-stat-box" style="position:relative;">
-      <div class="np-tape np-tape-top-right np-tape-gold" style="width:70px; height:18px; top:-9px; right:12px;"></div>
-      <div class="np-stat-value">26</div>
-      <div class="np-stat-label">Years of History (2000–2025)</div>
-    </div>
-  </div>
-  <div class="col-6 col-md-3">
-    <div class="np-stat-box" style="position:relative;">
-      <div class="np-tape np-tape-top-left np-tape-terracotta" style="width:70px; height:18px; top:-9px; left:12px;"></div>
-      <div class="np-stat-value">9,612</div>
-      <div class="np-stat-label">Park-Year Data Points</div>
-    </div>
-  </div>
-  <div class="col-6 col-md-3">
-    <div class="np-stat-box" style="position:relative;">
-      <div class="np-tape np-tape-top-right np-tape-forest" style="width:70px; height:18px; top:-9px; right:12px;"></div>
-      <div class="np-stat-value">3.2B</div>
-      <div class="np-stat-label">Estimated System Visits</div>
+
+  <div class="col-lg-5 text-center d-none d-lg-block">
+    <div class="np-hero-poster-wrapper" style="position:relative; display:inline-block; margin-top:8px;">
+      <div class="np-tape np-tape-gingham" style="width:78px; height:18px; top:-10px; left:18px; transform:rotate(-4deg); z-index:20;"></div>
+      <div class="np-tape np-tape-topo" style="width:72px; height:18px; bottom:-8px; right:18px; transform:rotate(3deg); z-index:20;"></div>
+      <div class="np-polaroid np-tilt-right" style="padding:8px 8px 10px 8px; width:320px; max-width:100%; box-shadow:0 8px 24px rgba(31,46,37,0.18); background:#FFFFFF; border:1px solid #DCD6C5; border-radius:4px;">
+        <img src="images/vintage_canyon_valley_poster.png" alt="Vintage Canyon Valley Travel Poster" style="width:100%; height:auto; display:block; border-radius:3px;" />
+      </div>
     </div>
   </div>
 </div>
 ```
+
 :::
 
 ```{r}
@@ -111,7 +102,12 @@ palette_cols <- c(
 
 ```
 
-::: {.np-card}
+::: {.np-card style="position:relative;"}
+<div class="np-tape np-tape-top-left np-tape-gingham" style="width:85px; height:20px; top:-10px; left:28px;"></div>
+<div class="np-tape np-tape-top-right np-tape-forest" style="width:75px; height:20px; top:-10px; right:28px;"></div>
+<div style="position:absolute; right: -15px; bottom: 20px; width: 65px; z-index: 5;" class="d-none d-lg-block np-scrapbook-asset">
+  <img src="images/scrapbook/botanical_fern.svg" alt="Botanical Fern" style="width:100%; opacity:0.85;" />
+</div>
 ```{=html}
 <div class="np-card-header">
   <div>
@@ -225,10 +221,17 @@ If this visualization were drawn on a standard linear scale, the Blue Ridge Park
 
 ## NPS Classification Findings
 
-::: {.row .g-3 .mt-2}
+<p style="color:#526357; font-size:0.95rem; margin-bottom:12px;">
+Field records reveal how management designation shapes visitor foot traffic across American public lands:
+</p>
+
+::: {.row .g-3 .mt-1}
 ::: {.col-sm-6 .col-lg-3}
-::: {.card .h-100 style="background-color:#FAF6ED; border:1px solid #DCD6C5; border-top:4px solid #334D3D; border-radius:12px; padding:18px 20px;"}
-<span class="np-badge np-badge-forest" style="margin-bottom:8px; font-size:0.85rem;">National Parks & Preserves</span>
+::: {.card .h-100 style="background-color:#FAF6ED; border:1px solid #DCD6C5; border-top:4px solid #334D3D; border-radius:12px; padding:18px 20px; position:relative;"}
+<div class="np-tape np-tape-top-left np-tape-sage" style="width:55px; height:15px; top:-7px; left:12px;"></div>
+<div class="mb-2">
+  <span class="np-badge np-badge-forest" style="font-size:0.82rem;">National Parks</span>
+</div>
 <p style="font-size:1.45rem; font-weight:700; color:#334D3D; margin:4px 0 6px 0;">520K median</p>
 <p style="font-size:0.86rem; color:#526357; margin-bottom:0;">
 Large, congressionally designated natural landscapes known for scenic, geological, and ecological significance. Preserves share park characteristics but permit regulated hunting and trapping.
@@ -237,8 +240,11 @@ Large, congressionally designated natural landscapes known for scenic, geologica
 :::
 
 ::: {.col-sm-6 .col-lg-3}
-::: {.card .h-100 style="background-color:#FAF6ED; border:1px solid #DCD6C5; border-top:4px solid #4A7C82; border-radius:12px; padding:18px 20px;"}
-<span class="np-badge np-badge-sky" style="margin-bottom:8px; font-size:0.85rem;">Recreation Areas & Parkways</span>
+::: {.card .h-100 style="background-color:#FAF6ED; border:1px solid #DCD6C5; border-top:4px solid #4A7C82; border-radius:12px; padding:18px 20px; position:relative;"}
+<img src="images/scrapbook/clip_paperclip_brass.svg" alt="Brass Paperclip" style="position:absolute; top:-14px; right:18px; width:18px; height:42px; z-index:10; pointer-events:none; transform:rotate(6deg);" />
+<div class="mb-2">
+  <span class="np-badge np-badge-sky" style="font-size:0.82rem;">Recreation Areas</span>
+</div>
 <p style="font-size:1.45rem; font-weight:700; color:#4A7C82; margin:4px 0 6px 0;">1.09M median</p>
 <p style="font-size:0.86rem; color:#526357; margin-bottom:0;">
 Units focused on outdoor water recreation, coastal shorelines, and scenic driving corridors. Open access and multi-entry road networks contribute to high annual volume.
@@ -247,8 +253,11 @@ Units focused on outdoor water recreation, coastal shorelines, and scenic drivin
 :::
 
 ::: {.col-sm-6 .col-lg-3}
-::: {.card .h-100 style="background-color:#FAF6ED; border:1px solid #DCD6C5; border-top:4px solid #BD7956; border-radius:12px; padding:18px 20px;"}
-<span class="np-badge np-badge-terracotta" style="margin-bottom:8px; font-size:0.85rem;">Historic Sites & Memorials</span>
+::: {.card .h-100 style="background-color:#FAF6ED; border:1px solid #DCD6C5; border-top:4px solid #BD7956; border-radius:12px; padding:18px 20px; position:relative;"}
+<div class="np-tape np-tape-top-left np-tape-gingham" style="width:55px; height:15px; top:-7px; left:12px;"></div>
+<div class="mb-2">
+  <span class="np-badge np-badge-terracotta" style="font-size:0.82rem;">Historic Sites</span>
+</div>
 <p style="font-size:1.45rem; font-weight:700; color:#BD7956; margin:4px 0 6px 0;">113K median</p>
 <p style="font-size:0.86rem; color:#526357; margin-bottom:0;">
 Sites dedicated to American history, military battlefields, and national commemorative memorials. These make up over half of all system units and emphasize education and preservation.
@@ -257,8 +266,11 @@ Sites dedicated to American history, military battlefields, and national commemo
 :::
 
 ::: {.col-sm-6 .col-lg-3}
-::: {.card .h-100 style="background-color:#FAF6ED; border:1px solid #DCD6C5; border-top:4px solid #D8B866; border-radius:12px; padding:18px 20px;"}
-<span class="np-badge np-badge-gold" style="margin-bottom:8px; font-size:0.85rem;">National Monuments</span>
+::: {.card .h-100 style="background-color:#FAF6ED; border:1px solid #DCD6C5; border-top:4px solid #D8B866; border-radius:12px; padding:18px 20px; position:relative;"}
+<div class="np-tape np-tape-top-right np-tape-gold" style="width:55px; height:15px; top:-7px; right:12px;"></div>
+<div class="mb-2">
+  <span class="np-badge np-badge-gold" style="font-size:0.82rem;">Monuments</span>
+</div>
 <p style="font-size:1.45rem; font-weight:700; color:#B58A2A; margin:4px 0 6px 0;">97K median</p>
 <p style="font-size:0.86rem; color:#526357; margin-bottom:0;">
 Established primarily by Presidential proclamation under the Antiquities Act to protect specific historic landmarks, archaeological sites, or scientific resources.
@@ -267,19 +279,23 @@ Established primarily by Presidential proclamation under the Antiquities Act to 
 :::
 :::
 
-::: {.np-card-warm .mt-4}
+::: {.np-card-warm .mt-4 style="position:relative;"}
+<div class="d-none d-lg-block np-scrapbook-asset np-trail-post-marker">
+  <img src="images/scrapbook/sign_trail_post.svg" alt="Trail Post Marker" style="width:100%; opacity:0.92;" />
+</div>
 <div class="d-flex align-items-center justify-content-between mb-2">
-  <h4 style="font-size: 1.15rem; margin: 0; color: #1F2E25;">Continue Exploring the Journal</h4>
-  <span class="np-stamp">Field Chapters</span>
+  <h4 style="font-size: 1.15rem; margin: 0; color: #4A341E; font-family: var(--np-font-display);">Continue Along the Trail</h4>
+  <span class="np-stamp np-stamp-wood">Trailhead Markers</span>
 </div>
 <p style="color: #526357; font-size: 0.94rem; margin-bottom: 12px;">
-Dive deeper into individual park histories, geographic concentrations, and overnight patterns across our notes:
+Follow the carved trail signs to explore the other field reports in this journal:
 </p>
-<div class="d-flex flex-wrap gap-2">
-  <a href="explore.qmd" class="btn btn-sm" style="background:#334D3D; color:#FFF; font-weight:600; border-radius:20px; padding:6px 14px;">🌲 Find Your Park</a>
-  <a href="map.qmd" class="btn btn-sm" style="background:#FAF6ED; border:1px solid #334D3D; color:#334D3D; font-weight:600; border-radius:20px; padding:6px 14px;">🗺️ Map by State</a>
-  <a href="top-parks.qmd" class="btn btn-sm" style="background:#FAF6ED; border:1px solid #BD7956; color:#BD7956; font-weight:600; border-radius:20px; padding:6px 14px;">🏆 Top Parks</a>
-  <a href="camping.qmd" class="btn btn-sm" style="background:#FAF6ED; border:1px solid #D8B866; color:#8C6D1F; font-weight:600; border-radius:20px; padding:6px 14px;">⛺ Camping & Stays</a>
-  <a href="story.qmd" class="btn btn-sm" style="background:#FAF6ED; border:1px solid #526357; color:#526357; font-weight:600; border-radius:20px; padding:6px 14px;">📈 Shifts After 2020</a>
+<div class="np-trail-signs-container">
+  <a href="explore.qmd" class="np-trail-sign">🌲 Find Your Park</a>
+  <a href="map.qmd" class="np-trail-sign">🗺️ Map by State</a>
+  <a href="top-parks.qmd" class="np-trail-sign">🏆 Top Parks</a>
+  <a href="camping.qmd" class="np-trail-sign">⛺ Camping &amp; Stays</a>
+  <a href="story.qmd" class="np-trail-sign">📈 Shifts After 2020</a>
+  <a href="about.qmd" class="np-trail-sign">📖 About &amp; Data Notes</a>
 </div>
 :::

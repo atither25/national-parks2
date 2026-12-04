@@ -1,6 +1,5 @@
 ---
 title: "Camping & Overnight Stays"
-subtitle: "Tracking tent campers, RV travelers, backcountry permits, and wilderness stays from 2000 to 2025"
 execute:
   echo: false
   warning: false
@@ -8,18 +7,40 @@ execute:
 toc: false
 ---
 
-::: {.np-page-header}
-<span class="np-page-tag">Field Report No. 04 · Wilderness Stays</span>
-<h2 style="font-size: 1.65rem; margin-top: 6px; margin-bottom: 8px; color: #1F2E25;">Life Under the Stars: 26 Years of National Park Camping</h2>
-<p style="margin-bottom: 12px; color: #526357; max-width: 840px; font-size: 1.02rem;">
-While millions of visitors experience national parks on scenic drives and day hikes, staying overnight reveals another dimension of public land use. National Park Service records track over <strong>223 million camper nights</strong> and <strong>361 million total overnight stays</strong> between 2000 and 2025 across designated campgrounds, RV pads, backcountry permits, and concession lodging.
-</p>
-<div class="np-sticker-cluster">
-  <span class="np-diecut-sticker">⛺ Tent Campers</span>
-  <span class="np-diecut-sticker">🚐 RV Sites</span>
-  <span class="np-diecut-sticker">🧭 Backcountry Permits</span>
-  <span class="np-diecut-sticker">🌌 Dark Sky Wilderness</span>
+::: {.np-page-header .np-hero-camping style="position:relative; overflow:visible;"}
+
+```{=html}
+<div class="np-hero-camping-bg" aria-hidden="true"></div>
+
+
+<div class="row align-items-center g-4" style="position:relative; z-index:10;">
+  <div class="col-lg-7">
+    <span class="np-page-tag">Field Report No. 05 · Wilderness Stays</span>
+    <h2 style="font-size: 1.85rem; margin-top: 6px; margin-bottom: 8px; color: #1F2E25; max-width: 580px;">Life Under the Stars: 26 Years of National Park Camping</h2>
+    <p style="margin-bottom: 12px; color: #526357; max-width: 720px; font-size: 1.05rem; line-height: 1.55;">
+      While millions of visitors experience national parks on scenic drives and day hikes, staying overnight reveals another dimension of public land use. National Park Service records track over <strong>223 million camper nights</strong> and <strong>361 million total overnight stays</strong> between 2000 and 2025 across designated campgrounds, RV pads, backcountry permits, and concession lodging.
+    </p>
+
+    <div class="np-sticker-cluster mt-3 mb-1">
+      <span class="np-diecut-sticker">⛺ Developed Campgrounds</span>
+      <span class="np-diecut-sticker">🚐 RV Sites</span>
+      <span class="np-diecut-sticker">🥾 Backcountry Stays</span>
+      <span class="np-diecut-sticker">🌌 361M Overnight Nights</span>
+    </div>
+  </div>
+
+  <div class="col-lg-5 text-center d-none d-lg-block">
+    <div class="np-hero-poster-wrapper" style="position:relative; display:inline-block; margin-top:8px;">
+      <div class="np-tape np-tape-terracotta" style="width:78px; height:18px; top:-10px; left:18px; transform:rotate(-4deg); z-index:20;"></div>
+      <div class="np-tape np-tape-sage" style="width:72px; height:18px; bottom:-8px; right:18px; transform:rotate(3deg); z-index:20;"></div>
+      <div class="np-polaroid np-tilt-right" style="padding:8px 8px 10px 8px; width:300px; max-width:100%; box-shadow:0 8px 24px rgba(31,46,37,0.18); background:#FFFFFF; border:1px solid #DCD6C5; border-radius:4px;">
+        <img src="images/stickers/sticker_campsite.png" alt="Vintage Campsite Sunset Travel Illustration" style="width:100%; height:auto; display:block; border-radius:3px;" />
+      </div>
+    </div>
+  </div>
 </div>
+```
+
 :::
 
 ```{r}
@@ -173,6 +194,15 @@ scatter_camp_json <- toJSON(scatter_camp_payload, auto_unbox = TRUE)
 ```
 
 ::: {.row .g-3 .mb-4}
+
+```{=html}
+<div class="d-none d-xl-block" style="position:relative; width:100%; height:0; pointer-events:none; z-index:1;" aria-hidden="true">
+  <div class="np-gutter-sticker" style="top:620px; right:-72px; width:88px; transform:rotate(-5deg); opacity:0.88;">
+    <img src="images/stickers/sticker_backpack.png" alt="" style="width:100%;" />
+  </div>
+</div>
+```
+
 ::: {.col-sm-6 .col-lg-3}
 ::: {.np-stat-box style="border-top: 4px solid #BD7956;"}
 <span class="np-stat-label">Tent Campers</span>
@@ -208,6 +238,12 @@ scatter_camp_json <- toJSON(scatter_camp_payload, auto_unbox = TRUE)
 
 ::: {.np-card style="position:relative;"}
 <div class="np-tape np-tape-top-right np-tape-terracotta"></div>
+<div style="position:absolute; top:-16px; left:48px; width:22px; z-index:15; pointer-events:none;">
+  <img src="images/scrapbook/clip_paperclip_brass.svg" alt="Brass Paperclip" style="width:100%; transform: rotate(-8deg);" />
+</div>
+<div style="position:absolute; right:-14px; bottom:-16px; width:64px; z-index:5; pointer-events:none;" class="d-none d-lg-block np-scrapbook-asset">
+  <img src="images/stickers/sticker_trail_directions.png" alt="Trail Directions Sign" style="width:100%; filter: drop-shadow(0 4px 10px rgba(0,0,0,0.18));" />
+</div>
 ```{=html}
 <div class="np-card-header">
   <div>
@@ -278,7 +314,14 @@ plot_ly(data = annual_camping, height = 440) |>
   config(displayModeBar = FALSE)
 ```
 
-::: {.np-field-note}
+::: {.np-field-note style="position:relative;"}
+<div class="np-tape np-tape-top-left np-tape-gingham np-tape-sm" style="top: -9px; left: 24px;"></div>
+<div style="position:absolute; top:-14px; right:28px; width:20px; z-index:12; pointer-events:none;">
+  <img src="images/scrapbook/clip_paperclip_brass.svg" alt="Paperclip" style="width:100%; transform: rotate(6deg);" />
+</div>
+<div style="position:absolute; right:-14px; bottom:-14px; width:52px; z-index:5; pointer-events:none;" class="d-none d-lg-block np-scrapbook-asset">
+  <img src="images/stickers/sticker_campfire.png" alt="Campfire Sticker" style="width:100%; filter: drop-shadow(0 4px 8px rgba(0,0,0,0.15));" />
+</div>
 <div class="np-field-note-hand">Note: The 2020 Camping Anomaly</div>
 <p class="np-field-note-body">
 During spring 2020, virtually all developed campgrounds closed under COVID health directives. Yet while tent and RV camping plunged by nearly 35%, backcountry wilderness stays rebounded the quickest in late summer 2020 as hikers sought solitary outdoor refuge with physical distancing.
@@ -286,332 +329,17 @@ During spring 2020, virtually all developed campgrounds closed under COVID healt
 :::
 :::
 
-```{r}
-#| label: interactive-park-camping-explorer
-#| column: page-inset
-
-camp_explorer_ui <- HTML(paste0(
-'
-<div class="np-card mt-4">
-  <div class="np-card-header">
-    <div>
-      <span class="np-badge np-badge-forest">Interactive Field Notebook</span>
-      <h3 style="font-size: 1.35rem; margin: 6px 0 0 0;">Park Camping Explorer: 127 Overnight Destinations</h3>
-    </div>
-    <span class="np-stamp">Field Explorer</span>
-  </div>
-
-  <p style="color: #526357; font-size: 0.96rem; margin-bottom: 14px;">
-    Select any national park below to examine its 2000–2025 camping breakdown between tent campers, RV travelers, and backcountry wilderness permits.
-  </p>
-
-  <div class="np-explore-controls" style="margin-bottom:18px;">
-    <div class="row g-3 align-items-end">
-      <div class="col-md-5">
-        <label for="camp-park-select" style="font-size:0.78rem;text-transform:uppercase;letter-spacing:0.05em;font-weight:700;color:#1E382B;display:block;margin-bottom:4px;">
-          Choose Primary Camping Park
-        </label>
-        <select id="camp-park-select" class="form-select" style="background-color:#FAF7F0;border-color:#C6C2B2;color:#1E382B;font-weight:600;"></select>
-      </div>
-      <div class="col-md-4">
-        <label for="camp-type-filter" style="font-size:0.78rem;text-transform:uppercase;letter-spacing:0.05em;font-weight:700;color:#4A5B51;display:block;margin-bottom:4px;">
-          Accommodation View
-        </label>
-        <select id="camp-type-filter" class="form-select" style="background-color:#FAF7F0;border-color:#C6C2B2;color:#223028;">
-          <option value="ALL">All Accommodations (Comparative)</option>
-          <option value="TENT">Tent Campers Only</option>
-          <option value="RV">RV Campers Only</option>
-          <option value="BACKCOUNTRY">Backcountry Permits Only</option>
-          <option value="TOTAL">Total Overnight Campers Only</option>
-        </select>
-      </div>
-      <div class="col-md-3">
-        <label for="camp-search-input" style="font-size:0.78rem;text-transform:uppercase;letter-spacing:0.05em;font-weight:700;color:#4A5B51;display:block;margin-bottom:4px;">
-          Filter by Name
-        </label>
-        <input type="text" id="camp-search-input" class="form-control" placeholder="Search park..." style="background-color:#FAF7F0;border-color:#C6C2B2;color:#223028;">
-      </div>
-    </div>
-
-    <div class="row g-2 align-items-center mt-2 pt-2 border-top" style="border-color:#E2DED2 !important;">
-      <div class="col-md-6 d-flex align-items-center gap-2">
-        <label for="camp-compare-select" style="font-size:0.8rem;font-weight:700;color:#BD7956;white-space:nowrap;margin:0;">
-          ⚖️ Compare with:
-        </label>
-        <select id="camp-compare-select" class="form-select form-select-sm" style="background-color:#FAF7F0;border-color:#D8C9A8;color:#223028;">
-          <option value="">-- None (Single Park View) --</option>
-        </select>
-      </div>
-      <div class="col-md-6 text-md-end">
-        <span style="font-size:0.8rem;color:#677A6D;font-style:italic;">
-          Overlay a second park to contrast camping volume, tent/RV preferences, and wilderness stays.
-        </span>
-      </div>
-    </div>
-  </div>
-
-  <div class="row g-3 mb-3">
-    <div class="col-sm-6 col-lg-3">
-      <div class="np-stat-box" style="border-top:3px solid #334D3D;background:#FAF7F0;padding:12px 14px;">
-        <span class="np-stat-label">Total Camper Nights</span>
-        <div id="stat-camp-total" class="np-stat-value" style="color:#1F2E25;font-size:1.45rem;">-</div>
-        <p class="np-stat-sub">2000–2025 cumulative nights</p>
-      </div>
-    </div>
-    <div class="col-sm-6 col-lg-3">
-      <div class="np-stat-box" style="border-top:3px solid #BD7956;background:#FAF7F0;padding:12px 14px;">
-        <span class="np-stat-label">Dominant Style</span>
-        <div id="stat-camp-style" class="np-stat-value" style="color:#BD7956;font-size:1.45rem;">-</div>
-        <p id="stat-camp-style-sub" class="np-stat-sub">Largest share of camper nights</p>
-      </div>
-    </div>
-    <div class="col-sm-6 col-lg-3">
-      <div class="np-stat-box" style="border-top:3px solid #4A7C82;background:#FAF7F0;padding:12px 14px;">
-        <span class="np-stat-label">Overnight Ratio</span>
-        <div id="stat-camp-ratio" class="np-stat-value" style="color:#4A7C82;font-size:1.45rem;">-</div>
-        <p class="np-stat-sub">Camper nights per recreation visit</p>
-      </div>
-    </div>
-    <div class="col-sm-6 col-lg-3">
-      <div class="np-stat-box" style="border-top:3px solid #D8B866;background:#FAF7F0;padding:12px 14px;">
-        <span class="np-stat-label">Peak Camping Year</span>
-        <div id="stat-camp-peak" class="np-stat-value" style="color:#B58A2A;font-size:1.45rem;">-</div>
-        <p id="stat-camp-peak-sub" class="np-stat-sub">Highest single-year volume</p>
-      </div>
-    </div>
-  </div>
-
-  <div style="background:#FAF7F0;border:1px solid #D5D2C4;border-radius:12px;padding:16px 18px 8px 18px;">
-    <div id="park-camping-title" style="font-family: var(--np-font-display), Georgia, serif; font-size: 1.15rem; font-weight: 700; color: #1E382B; margin-bottom: 8px;"></div>
-    <div id="park-camping-plot" style="width:100%;height:380px;"></div>
-  </div>
-
-  <div class="np-field-note mt-3">
-    <div class="np-field-note-hand">Note: Overnight Profile</div>
-    <p id="camp-dynamic-note" class="np-field-note-body mb-0">
-      Select a park above to view its overnight profile and camping trends.
-    </p>
-  </div>
-</div>
-
-<script>
-(() => {
-  const CAMP_PARKS = ', park_camp_json, ';
-  const fmt = new Intl.NumberFormat("en-US");
-  const pSelect = document.getElementById("camp-park-select");
-  const tSelect = document.getElementById("camp-type-filter");
-  const sInput = document.getElementById("camp-search-input");
-
-  function populateList(fav) {
-    const q = (sInput.value || "").toLowerCase().trim();
-    pSelect.innerHTML = "";
-    CAMP_PARKS.forEach((p, idx) => {
-      if (q === "" || p.ParkName.toLowerCase().includes(q)) {
-        const opt = document.createElement("option");
-        opt.value = idx;
-        opt.textContent = `${p.ParkName} (${fmt.format(p.grand_total)} camper nights)`;
-        if (p.ParkName === fav || (!fav && idx === 0)) opt.selected = true;
-        pSelect.appendChild(opt);
-      }
-    });
-    if (pSelect.options.length > 0 && pSelect.selectedIndex === -1) {
-      pSelect.options[0].selected = true;
-    }
-  }
-
-  function renderPlot() {
-    const idx = Number(pSelect.value);
-    const d = CAMP_PARKS[idx];
-    if (!d) return;
-
-    const mode = tSelect.value;
-    const tentTotal = d.total_tent;
-    const rvTotal = d.total_rv;
-    const bcTotal = d.total_backcountry;
-    const grand = d.grand_total;
-
-    document.getElementById("stat-camp-total").textContent = fmt.format(grand);
-
-    let domStyle = "Tent Campers";
-    let domPct = grand > 0 ? (tentTotal / grand * 100).toFixed(0) : 0;
-    if (rvTotal > tentTotal && rvTotal > bcTotal) {
-      domStyle = "RV Campers";
-      domPct = (rvTotal / grand * 100).toFixed(0);
-    } else if (bcTotal > tentTotal && bcTotal > rvTotal) {
-      domStyle = "Backcountry";
-      domPct = (bcTotal / grand * 100).toFixed(0);
-    }
-    document.getElementById("stat-camp-style").textContent = `${domStyle}`;
-    document.getElementById("stat-camp-style-sub").textContent = `${domPct}% of total overnight stays`;
-
-    const ratioPct = d.total_visits > 0 ? (grand / d.total_visits * 100).toFixed(1) : "0";
-    document.getElementById("stat-camp-ratio").textContent = `${ratioPct}%`;
-
-    const peakVal = Math.max(...d.total);
-    const peakIdx = d.total.indexOf(peakVal);
-    const peakYear = d.years[peakIdx];
-    document.getElementById("stat-camp-peak").textContent = `${peakYear}`;
-    document.getElementById("stat-camp-peak-sub").textContent = `${fmt.format(peakVal)} nights in ${peakYear}`;
-
-    document.getElementById("camp-dynamic-note").textContent =
-      `At ${d.ParkName}, campers spent ${fmt.format(grand)} total nights between 2000 and 2025. ` +
-      `${domStyle} formed the leading accommodation style with ${fmt.format(Math.max(tentTotal, rvTotal, bcTotal))} nights (${domPct}%). ` +
-      `Overnight camper stays equate to approximately ${ratioPct}% of the unit\'s cumulative recreation visits.`;
-
-    const traces = [];
-    if (mode === "ALL" || mode === "TENT") {
-      traces.push({
-        x: d.years, y: d.tent, name: "Tent Campers",
-        type: "scatter", mode: "lines+markers",
-        line: { color: "#BD7956", width: 2.8 },
-        marker: { color: "#BD7956", size: 6 },
-        hovertemplate: "Tent: <b>%{y:,.0f}</b> nights<extra></extra>"
-      });
-    }
-    if (mode === "ALL" || mode === "RV") {
-      traces.push({
-        x: d.years, y: d.rv, name: "RV Campers",
-        type: "scatter", mode: "lines+markers",
-        line: { color: "#4A7C82", width: 2.8 },
-        marker: { color: "#4A7C82", size: 6 },
-        hovertemplate: "RV: <b>%{y:,.0f}</b> nights<extra></extra>"
-      });
-    }
-    if (mode === "ALL" || mode === "BACKCOUNTRY") {
-      traces.push({
-        x: d.years, y: d.backcountry, name: "Backcountry Permits",
-        type: "scatter", mode: "lines+markers",
-        line: { color: "#334D3D", width: 2.8 },
-        marker: { color: "#334D3D", size: 6 },
-        hovertemplate: "Backcountry: <b>%{y:,.0f}</b> nights<extra></extra>"
-      });
-    }
-    if (mode === "ALL" || mode === "TOTAL") {
-      traces.push({
-        x: d.years, y: d.total, name: `${d.ParkName} (Total)`,
-        type: "scatter", mode: "lines+markers",
-        line: { color: "#1F2E25", width: 2, dash: "dot" },
-        marker: { color: "#1F2E25", size: 5 },
-        hovertemplate: "Total Campers: <b>%{y:,.0f}</b> nights<extra></extra>"
-      });
-    }
-
-    // Comparison traces
-    const cmpIdx = cSelect.value !== "" ? Number(cSelect.value) : null;
-    const d2 = (cmpIdx !== null && CAMP_PARKS[cmpIdx]) ? CAMP_PARKS[cmpIdx] : null;
-
-    if (d2) {
-      if (mode === "ALL" || mode === "TOTAL") {
-        traces.push({
-          x: d2.years, y: d2.total, name: `${d2.ParkName} (Total)`,
-          type: "scatter", mode: "lines+markers",
-          line: { color: "#D89E44", width: 2.4, dash: "dash" },
-          marker: { color: "#D89E44", size: 5 },
-          hovertemplate: `[${d2.ParkName}] Total: <b>%{y:,.0f}</b> nights<extra></extra>`
-        });
-      }
-      if (mode === "TENT") {
-        traces.push({
-          x: d2.years, y: d2.tent, name: `${d2.ParkName} (Tent)`,
-          type: "scatter", mode: "lines+markers",
-          line: { color: "#D89E44", width: 2.4, dash: "dash" },
-          marker: { color: "#D89E44", size: 5 },
-          hovertemplate: `[${d2.ParkName}] Tent: <b>%{y:,.0f}</b> nights<extra></extra>`
-        });
-      }
-      if (mode === "RV") {
-        traces.push({
-          x: d2.years, y: d2.rv, name: `${d2.ParkName} (RV)`,
-          type: "scatter", mode: "lines+markers",
-          line: { color: "#6BA292", width: 2.4, dash: "dash" },
-          marker: { color: "#6BA292", size: 5 },
-          hovertemplate: `[${d2.ParkName}] RV: <b>%{y:,.0f}</b> nights<extra></extra>`
-        });
-      }
-      if (mode === "BACKCOUNTRY") {
-        traces.push({
-          x: d2.years, y: d2.backcountry, name: `${d2.ParkName} (Backcountry)`,
-          type: "scatter", mode: "lines+markers",
-          line: { color: "#E5A93C", width: 2.4, dash: "dash" },
-          marker: { color: "#E5A93C", size: 5 },
-          hovertemplate: `[${d2.ParkName}] Backcountry: <b>%{y:,.0f}</b> nights<extra></extra>`
-        });
-      }
-    }
-
-    if (d2) {
-      const d2Ratio = d2.total_visits > 0 ? (d2.grand_total / d2.total_visits * 100).toFixed(1) : "0";
-      document.getElementById("camp-dynamic-note").textContent =
-        `Comparison: ${d.ParkName} recorded ${fmt.format(grand)} total camper nights (${domStyle} leading at ${domPct}%, ${ratioPct}% camper-to-visit ratio), ` +
-        `versus ${d2.ParkName} with ${fmt.format(d2.grand_total)} camper nights (${d2Ratio}% camper-to-visit ratio).`;
-    }
-
-    const titleEl = document.getElementById("park-camping-title");
-    if (titleEl) {
-      titleEl.innerHTML = d2
-        ? `<b>${d.ParkName}</b> vs. <b>${d2.ParkName}</b> <span style="font-size:0.9rem;font-weight:400;color:#526357;">— Camping Trends Comparison</span>`
-        : `<b>${d.ParkName}</b> <span style="font-size:0.9rem;font-weight:400;color:#526357;">— Annual Camping Trends (2000–2025)</span>`;
-    }
-
-    const layout = {
-      paper_bgcolor: "#FAF7F0",
-      plot_bgcolor: "#FAF7F0",
-      hovermode: "x unified",
-      legend: {
-        orientation: "h", x: 0, y: 1.12, yanchor: "bottom",
-        font: { family: "var(--np-font-body), sans-serif", size: 11.5, color: "#1E382B" }
-      },
-      margin: { t: 38, r: 20, b: 40, l: 70 },
-      xaxis: { title: "", dtick: 4, gridcolor: "#E6E1D2", tickfont: { color: "#4A5B51", size: 11.5 } },
-      yaxis: { title: "Camper Nights per Year", rangemode: "tozero", gridcolor: "#E6E1D2", tickfont: { color: "#4A5B51", size: 11.5 } }
-    };
-
-    if (window.Plotly) {
-      window.Plotly.react("park-camping-plot", traces, layout, { responsive: true, displaylogo: false });
-    }
-  }
-
-  function populateCompare() {
-    cSelect.innerHTML = `<option value="">-- None (Single Park View) --</option>`;
-    CAMP_PARKS.forEach((p, idx) => {
-      const opt = document.createElement("option");
-      opt.value = idx;
-      opt.textContent = `${p.ParkName} (${fmt.format(p.grand_total)} nights)`;
-      cSelect.appendChild(opt);
-    });
-  }
-
-  const cSelect = document.getElementById("camp-compare-select");
-  populateCompare();
-  populateList("Yosemite NP");
-  sInput.addEventListener("input", () => {
-    const curName = CAMP_PARKS[Number(pSelect.value)] ? CAMP_PARKS[Number(pSelect.value)].ParkName : "";
-    populateList(curName);
-    renderPlot();
-  });
-  pSelect.addEventListener("change", renderPlot);
-  tSelect.addEventListener("change", renderPlot);
-  cSelect.addEventListener("change", renderPlot);
-
-  if (document.readyState === "loading") {
-    document.addEventListener("DOMContentLoaded", renderPlot);
-  } else {
-    renderPlot();
-  }
-})();
-</script>
-'
-))
-
-attachDependencies(camp_explorer_ui, list(plotly:::plotlyMainBundle()))
-```
-
-
-
 
 ::: {.row .g-4 .mt-2}
 ::: {.col-lg-6}
-::: {.np-card .h-100}
+::: {.np-card .h-100 style="position:relative;"}
+<div class="np-tape np-tape-top-left np-tape-topo"></div>
+<div style="position:absolute; top:-15px; right:36px; width:20px; z-index:15; pointer-events:none;">
+  <img src="images/scrapbook/clip_paperclip_brass.svg" alt="Brass Paperclip" style="width:100%; transform: rotate(12deg);" />
+</div>
+<div style="position:absolute; left:-14px; bottom:-12px; width:54px; z-index:5; pointer-events:none;" class="d-none d-lg-block np-scrapbook-asset">
+  <img src="images/stickers/sticker_enamel_mug.png" alt="Enamel Mug" style="width:100%; filter: drop-shadow(0 4px 8px rgba(0,0,0,0.15));" />
+</div>
 ```{=html}
 <div class="np-card-header">
   <div>
@@ -658,7 +386,11 @@ plot_ly(data = monthly_pattern, height = 350) |>
 :::
 
 ::: {.col-lg-6}
-::: {.np-card .h-100}
+::: {.np-card .h-100 style="position:relative;"}
+<div class="np-tape np-tape-top-right np-tape-floral"></div>
+<div style="position:absolute; top:-15px; left:36px; width:20px; z-index:15; pointer-events:none;">
+  <img src="images/scrapbook/clip_paperclip_brass.svg" alt="Brass Paperclip" style="width:100%; transform: rotate(-6deg);" />
+</div>
 ```{=html}
 <div class="np-card-header">
   <div>
@@ -711,20 +443,23 @@ plot_ly(data = top_parks_clean, height = 350) |>
 :::
 :::
 
-::: {.np-card-warm .mt-4}
+::: {.np-card-warm .mt-4 style="position:relative;"}
+<div class="d-none d-lg-block np-scrapbook-asset np-trail-post-marker">
+  <img src="images/scrapbook/sign_trail_post.svg" alt="Trail Post Marker" style="width:100%; opacity:0.92;" />
+</div>
 <div class="d-flex align-items-center justify-content-between mb-2">
-  <h4 style="font-size: 1.15rem; margin: 0; color: #1F2E25;">Continue Exploring the Journal</h4>
-  <span class="np-stamp">Field Chapters</span>
+  <h4 style="font-size: 1.15rem; margin: 0; color: #4A341E; font-family: var(--np-font-display);">Continue Along the Trail</h4>
+  <span class="np-stamp np-stamp-wood">Trailhead Markers</span>
 </div>
 <p style="color: #526357; font-size: 0.94rem; margin-bottom: 12px;">
-Follow the trail forward to explore individual park trends, state distributions, or post-2020 shifts:
+Follow the carved trail signs to explore the other field reports in this journal:
 </p>
-<div class="d-flex flex-wrap gap-2">
-  <a href="index.qmd" class="btn btn-sm" style="background:#FAF6ED; border:1px solid #334D3D; color:#334D3D; font-weight:600; border-radius:20px; padding:6px 14px;">🏕️ The Big Picture</a>
-  <a href="explore.qmd" class="btn btn-sm" style="background:#FAF6ED; border:1px solid #334D3D; color:#334D3D; font-weight:600; border-radius:20px; padding:6px 14px;">🌲 Find Your Park</a>
-  <a href="map.qmd" class="btn btn-sm" style="background:#FAF6ED; border:1px solid #334D3D; color:#334D3D; font-weight:600; border-radius:20px; padding:6px 14px;">🗺️ Map by State</a>
-  <a href="top-parks.qmd" class="btn btn-sm" style="background:#FAF6ED; border:1px solid #BD7956; color:#BD7956; font-weight:600; border-radius:20px; padding:6px 14px;">🏆 Top Parks</a>
-  <a href="story.qmd" class="btn btn-sm" style="background:#FAF6ED; border:1px solid #526357; color:#526357; font-weight:600; border-radius:20px; padding:6px 14px;">📈 Shifts After 2020</a>
-  <a href="about.qmd" class="btn btn-sm" style="background:#FAF6ED; border:1px solid #849477; color:#334D3D; font-weight:600; border-radius:20px; padding:6px 14px;">📖 About & Data Notes</a>
+<div class="np-trail-signs-container">
+  <a href="index.qmd" class="np-trail-sign">🏕️ The Big Picture</a>
+  <a href="explore.qmd" class="np-trail-sign">🌲 Find Your Park</a>
+  <a href="map.qmd" class="np-trail-sign">🗺️ Map by State</a>
+  <a href="top-parks.qmd" class="np-trail-sign">🏆 Top Parks</a>
+  <a href="story.qmd" class="np-trail-sign">📈 Shifts After 2020</a>
+  <a href="about.qmd" class="np-trail-sign">📖 About &amp; Data Notes</a>
 </div>
 :::

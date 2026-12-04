@@ -1,6 +1,5 @@
 ---
 title: "Weather & Seasons: Climate & Visitation"
-subtitle: "Investigating how temperature, precipitation, and extreme climates drive visitor surges and winter retreats"
 execute:
   echo: false
   warning: false
@@ -8,7 +7,10 @@ execute:
 toc: false
 ---
 
-::: {.np-page-header}
+::: {.np-page-header style="position:relative;"}
+<div class="np-badge-overlap np-floating" style="transform: rotate(4deg);">
+  <img src="images/scrapbook/badge_explorer.svg" alt="Explorer Badge" />
+</div>
 <span class="np-page-tag">Field Report No. 05 · Environmental Drivers</span>
 <h2 style="font-size: 1.65rem; margin-top: 6px; margin-bottom: 8px; color: #1F2E25;">Weather & Seasons: How Climate Shapes Park Attendance</h2>
 <p style="margin-bottom: 0; color: #526357; max-width: 840px; font-size: 1.02rem;">

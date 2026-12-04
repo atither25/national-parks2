@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 80 100" fill="none">
+      <ellipse cx="40" cy="52" rx="24" ry="34" fill="#5A4320" opacity="0.15"/>
+      <!-- Pinecone scales -->
+      <path d="M40 18 Q30 24 40 32 Q50 24 40 18 Z" fill="#7A5832" stroke="#4A351E" stroke-width="1.5"/>
+      <path d="M26 30 Q16 38 28 48 Q38 40 26 30 Z" fill="#8A6338" stroke="#4A351E" stroke-width="1.5"/>
+      <path d="M54 30 Q64 38 52 48 Q42 40 54 30 Z" fill="#8A6338" stroke="#4A351E" stroke-width="1.5"/>
+      <path d="M40 34 Q28 44 40 54 Q52 44 40 34 Z" fill="#7A5832" stroke="#4A351E" stroke-width="1.5"/>
+      <path d="M22 46 Q12 56 24 66 Q36 58 22 46 Z" fill="#8A6338" stroke="#4A351E" stroke-width="1.5"/>
+      <path d="M58 46 Q68 56 56 66 Q44 58 58 46 Z" fill="#8A6338" stroke="#4A351E" stroke-width="1.5"/>
+      <path d="M40 50 Q28 62 40 72 Q52 62 40 50 Z" fill="#7A5832" stroke="#4A351E" stroke-width="1.5"/>
+      <path d="M26 64 Q18 72 30 80 Q38 74 26 64 Z" fill="#6E4E2A" stroke="#4A351E" stroke-width="1.5"/>
+      <path d="M54 64 Q62 72 50 80 Q42 74 54 64 Z" fill="#6E4E2A" stroke="#4A351E" stroke-width="1.5"/>
+      <path d="M40 68 Q34 78 40 86 Q46 78 40 68 Z" fill="#5A3E20" stroke="#4A351E" stroke-width="1.5"/>
+      <!-- Top stem -->
+      <path d="M40 18 Q41 10 38 6" stroke="#4A351E" stroke-width="2.5" stroke-linecap="round"/>
+    </svg>

@@ -142,7 +142,6 @@ ul.task-list li input[type="checkbox"] {
 <header id="title-block-header" class="quarto-title-block default">
 <div class="quarto-title">
 <h1 class="title">Map by State: Geographic Distribution</h1>
-<p class="subtitle lead">Explore monthly National Park Service attendance and regional concentrations across the United States</p>
 </div>
 
 
@@ -159,7 +158,10 @@ ul.task-list li input[type="checkbox"] {
 </header>
 
 
-<div class="np-page-header">
+<div class="np-page-header np-header-box-grid" style="position:relative;">
+<div class="np-badge-overlap np-floating" style="transform: rotate(4deg);">
+<p><img src="images/scrapbook/badge_cartography.svg" alt="Cartography Badge"></p>
+</div>
 <span class="np-page-tag">Field Report No.&nbsp;03 · Geographic Footprint</span>
 <h2 style="font-size: 1.65rem; margin-top: 6px; margin-bottom: 8px; color: #1F2E25;" class="anchored">
 Monthly Attendance Across the 50 States
@@ -167,22 +169,30 @@ Monthly Attendance Across the 50 States
 <p style="margin-bottom: 0; color: #526357; max-width: 840px; font-size: 1.02rem;">
 Choose a month and year to see where visits were recorded across the country. Hover over any state for its monthly total, reporting units, regional classification, and leading park destination.
 </p>
+<div class="np-sticker-cluster mt-3">
+<p><span class="np-diecut-sticker">🗺️ 50 States &amp; DC</span> <span class="np-diecut-sticker">📅 2000–2025 Monthly</span> <span class="np-diecut-sticker">📍 Regional Footprint</span> <span class="np-diecut-sticker">🧭 Leading Destinations</span></p>
+</div>
 </div>
 <div class="cell page-columns page-full">
 <div class="cell-output-display column-page-inset no-overflow-x">
 
-<div class="row g-3 align-items-end mb-3">
-  <div class="col-sm-6 col-md-4">
-    <label for="state-map-month" class="form-label fw-semibold" style="color:#1E382B;">Month</label>
-    <select id="state-map-month" class="form-select" aria-label="Select month"></select>
+<div class="d-flex flex-wrap align-items-end gap-3 mb-3">
+  <div style="width: 170px;">
+    <label for="state-map-month" class="form-label fw-semibold" style="color:#1E382B; margin-bottom: 4px;">Month</label>
+    <select id="state-map-month" class="form-select" aria-label="Select month" style="background-color:#FAF7F0; border-color:#C6C2B2; color:#1E382B; font-weight:600;"></select>
   </div>
-  <div class="col-sm-6 col-md-4">
-    <label for="state-map-year" class="form-label fw-semibold" style="color:#1E382B;">Year</label>
-    <select id="state-map-year" class="form-select" aria-label="Select year"></select>
+  <div style="width: 130px;">
+    <label for="state-map-year" class="form-label fw-semibold" style="color:#1E382B; margin-bottom: 4px;">Year</label>
+    <select id="state-map-year" class="form-select" aria-label="Select year" style="background-color:#FAF7F0; border-color:#C6C2B2; color:#1E382B; font-weight:600;"></select>
   </div>
 </div>
 
-<div style="background:#FAF7F0;border:1px solid #D5D2C4;border-radius:14px;padding:12px 16px 8px;box-shadow:0 4px 16px rgba(30,56,43,0.04);">
+<div class="np-map-board">
+  <div class="np-tape np-tape-gingham np-tape-top-left"></div>
+  <div class="np-tape np-tape-gingham np-tape-top-right"></div>
+  <div style="position:absolute; right:-14px; top:-12px; width:48px; z-index:15; pointer-events:none;" class="d-none d-lg-block np-scrapbook-asset">
+    <img src="images/scrapbook/pin_binoculars.svg" alt="Binoculars" style="width:100%; opacity:0.9;">
+  </div>
   <div id="state-choropleth" style="width:100%;height:min(68vh,620px);min-height:430px;" role="img" aria-label="Map of monthly National Park Service recreation visits by state"></div>
   <p style="font-size:0.83rem;color:#5A6B60;margin:0 0 6px 4px;">
     Darker green indicates more recreation visits. This state map includes the 50 states and D.C.; U.S. territories are not shown.
@@ -190,26 +200,38 @@ Choose a month and year to see where visits were recorded across the country. Ho
 </div>
 
 <div class="row g-3 my-3">
-  <div class="col-sm-6 col-xl-3"><div class="h-100" style="background:#FFFFFF;border:1px solid #DCD6C5;border-top:4px solid #334D3D;border-radius:10px;padding:16px 18px;box-shadow:0 2px 8px rgba(31,46,37,0.04);">
-    <div style="font-size:0.78rem;text-transform:uppercase;letter-spacing:0.05em;font-weight:700;color:#526357;">Busiest State</div>
-    <div id="map-busiest-state" style="font-size:1.35rem;font-weight:700;color:#1F2E25;margin:2px 0;"></div>
-    <div id="map-busiest-detail" style="font-size:0.83rem;color:#526357;"></div>
-  </div></div>
-  <div class="col-sm-6 col-xl-3"><div class="h-100" style="background:#FFFFFF;border:1px solid #DCD6C5;border-top:4px solid #4A7C82;border-radius:10px;padding:16px 18px;box-shadow:0 2px 8px rgba(31,46,37,0.04);">
-    <div style="font-size:0.78rem;text-transform:uppercase;letter-spacing:0.05em;font-weight:700;color:#526357;">Visits Shown</div>
-    <div id="map-total-visits" style="font-size:1.35rem;font-weight:700;color:#1F2E25;margin:2px 0;"></div>
-    <div style="font-size:0.83rem;color:#526357;">Across states with reported data</div>
-  </div></div>
-  <div class="col-sm-6 col-xl-3"><div class="h-100" style="background:#FFFFFF;border:1px solid #DCD6C5;border-top:4px solid #BD7956;border-radius:10px;padding:16px 18px;box-shadow:0 2px 8px rgba(31,46,37,0.04);">
-    <div style="font-size:0.78rem;text-transform:uppercase;letter-spacing:0.05em;font-weight:700;color:#526357;">Reporting Units</div>
-    <div id="map-unit-count" style="font-size:1.35rem;font-weight:700;color:#1F2E25;margin:2px 0;"></div>
-    <div style="font-size:0.83rem;color:#526357;">Park units reporting visits</div>
-  </div></div>
-  <div class="col-sm-6 col-xl-3"><div class="h-100" style="background:#FFFFFF;border:1px solid #DCD6C5;border-top:4px solid #D8B866;border-radius:10px;padding:16px 18px;box-shadow:0 2px 8px rgba(31,46,37,0.04);">
-    <div style="font-size:0.78rem;text-transform:uppercase;letter-spacing:0.05em;font-weight:700;color:#526357;">Top Park in Busiest State</div>
-    <div id="map-top-park" style="font-size:1.02rem;font-weight:700;color:#1F2E25;margin:4px 0 2px;line-height:1.25;overflow-wrap:anywhere;"></div>
-    <div id="map-top-park-detail" style="font-size:0.83rem;color:#526357;"></div>
-  </div></div>
+  <div class="col-sm-6 col-xl-3">
+    <div class="h-100 np-stat-card-grid" style="position:relative;border:1px solid #DCD6C5;border-top:4px solid #334D3D;border-radius:10px;padding:18px 18px 14px 18px;box-shadow:0 2px 8px rgba(31,46,37,0.04);transform:rotate(-0.4deg);">
+      <div class="np-tape np-tape-gingham-green np-tape-sm" style="position:absolute; top:-9px; left:18px; transform:rotate(-3deg); z-index:10;"></div>
+      <div style="font-size:0.78rem;text-transform:uppercase;letter-spacing:0.05em;font-weight:700;color:#526357;">Busiest State</div>
+      <div id="map-busiest-state" style="font-size:1.35rem;font-weight:700;color:#1F2E25;margin:2px 0;"></div>
+      <div id="map-busiest-detail" style="font-size:0.83rem;color:#526357;"></div>
+    </div>
+  </div>
+  <div class="col-sm-6 col-xl-3">
+    <div class="h-100 np-stat-card-grid" style="position:relative;border:1px solid #DCD6C5;border-top:4px solid #4A7C82;border-radius:10px;padding:18px 18px 14px 18px;box-shadow:0 2px 8px rgba(31,46,37,0.04);transform:rotate(0.3deg);">
+      <img src="images/scrapbook/clip_paperclip_brass.svg" alt="Brass Paperclip" style="position:absolute; top:-14px; right:18px; width:18px; height:42px; z-index:10; pointer-events:none; transform:rotate(6deg);">
+      <div style="font-size:0.78rem;text-transform:uppercase;letter-spacing:0.05em;font-weight:700;color:#526357;">Visits Shown</div>
+      <div id="map-total-visits" style="font-size:1.35rem;font-weight:700;color:#1F2E25;margin:2px 0;"></div>
+      <div style="font-size:0.83rem;color:#526357;">Across states with reported data</div>
+    </div>
+  </div>
+  <div class="col-sm-6 col-xl-3">
+    <div class="h-100 np-stat-card-grid" style="position:relative;border:1px solid #DCD6C5;border-top:4px solid #BD7956;border-radius:10px;padding:18px 18px 14px 18px;box-shadow:0 2px 8px rgba(31,46,37,0.04);transform:rotate(-0.3deg);">
+      <div class="np-tape np-tape-gingham np-tape-sm" style="position:absolute; top:-9px; right:20px; transform:rotate(2.5deg); z-index:10;"></div>
+      <div style="font-size:0.78rem;text-transform:uppercase;letter-spacing:0.05em;font-weight:700;color:#526357;">Reporting Units</div>
+      <div id="map-unit-count" style="font-size:1.35rem;font-weight:700;color:#1F2E25;margin:2px 0;"></div>
+      <div style="font-size:0.83rem;color:#526357;">Park units reporting visits</div>
+    </div>
+  </div>
+  <div class="col-sm-6 col-xl-3">
+    <div class="h-100 np-stat-card-grid" style="position:relative;border:1px solid #DCD6C5;border-top:4px solid #D8B866;border-radius:10px;padding:18px 18px 14px 18px;box-shadow:0 2px 8px rgba(31,46,37,0.04);transform:rotate(0.4deg);">
+      <img src="images/scrapbook/clip_paperclip.svg" alt="Silver Paperclip" style="position:absolute; top:-14px; right:18px; width:18px; height:42px; z-index:10; pointer-events:none; transform:rotate(-5deg);">
+      <div style="font-size:0.78rem;text-transform:uppercase;letter-spacing:0.05em;font-weight:700;color:#526357;">Top Park in Busiest State</div>
+      <div id="map-top-park" style="font-size:1.02rem;font-weight:700;color:#1F2E25;margin:4px 0 2px;line-height:1.25;overflow-wrap:anywhere;"></div>
+      <div id="map-top-park-detail" style="font-size:0.83rem;color:#526357;"></div>
+    </div>
+  </div>
 </div>
 
 <p style="font-size:0.82rem;color:#5A6B60;margin-top:12px;">
@@ -265,15 +287,15 @@ Choose a month and year to see where visits were recorded across the country. Ho
       text: selected.map(row => row.state),
       customdata: selected.map(row => [row.n_parks, row.top_park, row.top_park_visits, row.region]),
       colorscale: [
-        [0, "#F5F0E2"],
-        [0.16, "#E6BC72"],
-        [0.34, "#D89E44"],
-        [0.52, "#B06242"],
-        [0.7, "#4E7A7E"],
-        [0.86, "#2F6B48"],
-        [1, "#163122"]
+        [0, "#EDE7D8"],
+        [0.05, "#D8DFCC"],
+        [0.15, "#A8BF9B"],
+        [0.3, "#6E916B"],
+        [0.5, "#3E694B"],
+        [0.75, "#244B34"],
+        [1, "#142C1E"]
       ],
-      marker: { line: { color: "#FAF7F0", width: 1.2 } },
+      marker: { line: { color: "#FFFFFF", width: 1.2 } },
       hovertemplate:
         "<b>%{text} (%{location})</b><br>" +
         `${monthLabel} ${year} visits: <b>%{z:,.0f}</b><br>` +
@@ -312,6 +334,23 @@ Choose a month and year to see where visits were recorded across the country. Ho
 })();
 </script>
 
+</div>
+</div>
+<div class="np-card-warm mt-4" style="position:relative;">
+<div class="d-none d-lg-block np-scrapbook-asset np-trail-post-marker">
+<p><img src="images/scrapbook/sign_trail_post.svg" alt="Trail Post Marker" style="width:100%; opacity:0.92;"></p>
+</div>
+<div class="d-flex align-items-center justify-content-between mb-2">
+<h4 style="font-size: 1.15rem; margin: 0; color: #4A341E; font-family: var(--np-font-display);" class="anchored">
+Continue Along the Trail
+</h4>
+<p><span class="np-stamp np-stamp-wood">Trailhead Markers</span></p>
+</div>
+<p style="color: #526357; font-size: 0.94rem; margin-bottom: 12px;">
+Follow the carved trail signs to explore the other field reports in this journal:
+</p>
+<div class="np-trail-signs-container">
+<p><a href="./index.html" class="np-trail-sign">🏕️ The Big Picture</a> <a href="./explore.html" class="np-trail-sign">🌲 Find Your Park</a> <a href="./top-parks.html" class="np-trail-sign">🏆 Top Parks</a> <a href="./camping.html" class="np-trail-sign">⛺ Camping &amp; Stays</a> <a href="./story.html" class="np-trail-sign">📈 Shifts After 2020</a> <a href="./about.html" class="np-trail-sign">📖 About &amp; Data Notes</a></p>
 </div>
 </div>
 

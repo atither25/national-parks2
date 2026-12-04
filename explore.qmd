@@ -1,6 +1,5 @@
 ---
 title: "Find Your Park: Individual Attendance"
-subtitle: "Annual visitation trajectories, system rank, and seasonal patterns across National Park Service units"
 execute:
   echo: false
   warning: false
@@ -8,26 +7,24 @@ execute:
 toc: false
 ---
 
-::: {.np-page-header}
-<span class="np-page-tag">Field Report No. 02 · Park Directory</span>
-<h2 style="font-size: 1.65rem; margin-top: 6px; margin-bottom: 8px; color: #1F2E25;">Individual Attendance Trajectories</h2>
-<p style="margin-bottom: 12px; color: #526357; max-width: 840px; font-size: 1.02rem;">
-Examine 26 years of attendance history for the curated cohort of 87 National Park Service units. Use the category filters to narrow your search, inspect annual trends and national ranks, or switch to monthly patterns to see seasonal surges.
-</p>
-<div class="np-sticker-cluster">
-  <span class="np-diecut-sticker">🌲 All 63 National Parks</span>
-  <span class="np-diecut-sticker">🏛️ 24 High-Profile Units</span>
-  <span class="np-diecut-sticker">📜 Dept. of the Interior</span>
+::: {.np-page-header style="margin-bottom: 22px; padding: 18px 24px; min-height: auto; position: relative;"}
+
+```{=html}
+<div class="np-badge-overlap np-badge-camping-explore np-floating" style="transform: rotate(4deg);">
+  <img src="images/stickers/sticker_tent_triangle.png" alt="Camping Tent Sticker" />
 </div>
+```
+
+<span class="np-page-tag">Field Report No. 02 · Park Directory</span>
+<h2 style="font-size: 1.65rem; margin-top: 6px; margin-bottom: 0; color: #1F2E25;">Individual Attendance Trajectories</h2>
 :::
 
 ::: {.panel-tabset}
 
-## Annual Visitation
+## 📈 Annual Visitation
 
 ```{r}
 #| label: unified-park-explorer
-#| column: page-inset
 
 library(tidyverse)
 library(plotly)
@@ -188,95 +185,63 @@ parks_json <- toJSON(park_payload, auto_unbox = TRUE)
 
 ui <- HTML(paste0(
 '
-<!-- 1. TOP BAR: Choose Park, Category Filter & Year Dropdown -->
+<!-- 1. TOP BAR: Choose Park (Single Option) -->
 <div class="np-explore-controls">
-  <div class="row g-3 align-items-end">
-    <div class="col-md-5">
-      <label for="park-art-select" style="font-size:0.78rem;text-transform:uppercase;letter-spacing:0.05em;font-weight:700;color:#1E382B;display:block;margin-bottom:4px;">
+  <div class="row align-items-end">
+    <div class="col-12 col-md-7 col-lg-5">
+      <label for="park-art-select" style="font-size:0.8rem;text-transform:uppercase;letter-spacing:0.05em;font-weight:700;color:#1E382B;display:block;margin-bottom:6px;">
         Choose Park (87 Curated Units)
       </label>
-      <select id="park-art-select" class="form-select" style="background-color:#FAF7F0;border-color:#C6C2B2;color:#1E382B;font-weight:600;" aria-label="Select a National Park Service unit"></select>
-    </div>
-
-    <div class="col-md-4">
-      <label for="park-cat-filter" style="font-size:0.78rem;text-transform:uppercase;letter-spacing:0.05em;font-weight:700;color:#4A5B51;display:block;margin-bottom:4px;">
-        Filter Category
-      </label>
-      <select id="park-cat-filter" class="form-select" style="background-color:#FAF7F0;border-color:#C6C2B2;color:#223028;">
-        <option value="ALL">All Categories</option>
-        <option value="National Parks & Preserves">National Parks &amp; Preserves</option>
-        <option value="Recreation Areas, Seashores & Parkways">Recreation Areas, Seashores &amp; Parkways</option>
-        <option value="Historic Sites, Battlefields & Memorials">Historic Sites, Battlefields &amp; Memorials</option>
-        <option value="National Monuments">National Monuments</option>
-      </select>
-    </div>
-
-    <div class="col-md-3">
-      <label for="year-select" style="font-size:0.78rem;text-transform:uppercase;letter-spacing:0.05em;font-weight:700;color:#4A5B51;display:block;margin-bottom:4px;">
-        Year Highlight
-      </label>
-      <select id="year-select" class="form-select" style="background-color:#FAF7F0;border-color:#C6C2B2;color:#223028;font-weight:600;">
-        <option value="ALL">All (2000–2025)</option>
-      </select>
-    </div>
-  </div>
-
-  <div class="row g-2 align-items-center mt-2 pt-2 border-top" style="border-color:#E2DED2 !important;">
-    <div class="col-md-6 d-flex align-items-center gap-2">
-      <label for="park-compare-select" style="font-size:0.8rem;font-weight:700;color:#BD7956;white-space:nowrap;margin:0;">
-        ⚖️ Compare with:
-      </label>
-      <select id="park-compare-select" class="form-select form-select-sm" style="background-color:#FAF7F0;border-color:#D8C9A8;color:#223028;">
-        <option value="">-- None (Single Park View) --</option>
-      </select>
-    </div>
-    <div class="col-md-6 text-md-end">
-      <span style="font-size:0.8rem;color:#677A6D;font-style:italic;">
-        Overlay a second park above to compare visitation trends side-by-side.
-      </span>
+      <select id="park-art-select" class="form-select form-select-lg" style="background-color:#FAF7F0;border-color:#C6C2B2;color:#1E382B;font-weight:600;font-size:1.02rem;" aria-label="Select a National Park Service unit"></select>
     </div>
   </div>
 </div>
 
-<!-- 2. MIDDLE ROW: Poster on Left + Park Information on Right -->
-<div class="np-card" style="background:#FAF7F0;border:1px solid #D5D2C4;border-radius:14px;padding:24px 22px;box-shadow:0 4px 16px rgba(30,56,43,0.04);">
-  <div class="row g-4 align-items-center">
-    <div class="col-md-5 col-lg-4 text-center">
-      <figure class="np-polaroid np-tilt-left" style="margin:0 auto; max-width:320px; position:relative;">
-        <div class="np-tape np-tape-top-left np-tape-gold"></div>
-        <img id="park-poster-img" src="images/posters/acadia_np.png" alt="Vintage National Park Poster" style="width:100%; border-radius:3px; display:block; box-shadow:0 2px 8px rgba(30,56,43,0.12);" />
-        <figcaption class="np-polaroid-caption" id="park-poster-caption">National Park Service • Historic Poster</figcaption>
-      </figure>
+<!-- 2. MIDDLE ROW: Side-by-Side Compact Poster & Park Details -->
+<div class="np-card mt-4" style="position:relative;background:#FAF7F0;border:1px solid #D5D2C4;border-radius:14px;padding:16px 20px;box-shadow:0 4px 16px rgba(30,56,43,0.04); overflow: visible;">
+  <div style="position:absolute; right:-14px; top:-12px; width:48px; z-index:5; pointer-events:none;" class="d-none d-lg-block np-scrapbook-asset">
+    <img src="images/scrapbook/botanical_wildflower.svg" alt="Wildflower" style="width:100%; opacity:0.85;" />
+  </div>
+  <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 30px; align-items: center;">
+    <div style="display: flex; justify-content: center; align-items: center; padding: 2px 0;">
+      <div class="np-polaroid np-polaroid-side">
+        <div class="np-tape np-tape-gingham" style="width: 74px; height: 18px; top: -10px; left: 14px; transform: rotate(-5deg); z-index: 20;"></div>
+        <div style="position: absolute; top: -14px; right: 22px; width: 20px; z-index: 20; pointer-events: none;">
+          <img src="images/scrapbook/clip_paperclip_brass.svg" alt="Brass Paperclip" style="width: 100%; transform: rotate(8deg);" />
+        </div>
+        <img id="park-poster-img" src="images/posters/acadia_np.png" alt="Vintage National Park Poster" style="border-radius: 3px; display: block; box-shadow: 0 2px 8px rgba(30,56,43,0.12);" />
+      </div>
     </div>
 
-    <div class="col-md-7 col-lg-8">
-      <h3 id="info-park-title" style="margin:0 0 10px 0;font-size:1.6rem;color:#1E382B;font-family:Fraunces, Georgia, serif;font-weight:700;"></h3>
-
-      <div class="d-flex flex-wrap gap-2 mb-3">
-        <span id="park-art-category-badge" style="display:inline-block;font-size:0.78rem;font-weight:600;padding:4px 12px;border-radius:999px;background:#E2EAE3;color:#1E382B;border:1px solid #BFCFC2;"></span>
-        <span id="park-location-badge" style="display:inline-block;font-size:0.78rem;font-weight:600;padding:4px 12px;border-radius:999px;background:#F3EFE4;color:#5A4320;border:1px solid #D8C9A8;"></span>
+    <div style="min-width: 0;">
+      <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-2">
+        <h3 id="info-park-title" style="margin:0;font-size:1.35rem;color:#1E382B;font-family:Fraunces, Georgia, serif;font-weight:700;"></h3>
+        <div class="d-flex align-items-center gap-2">
+          <span id="park-art-category-badge" style="display:inline-block;font-size:0.75rem;font-weight:600;padding:2px 10px;border-radius:999px;background:#E2EAE3;color:#1E382B;border:1px solid #BFCFC2;"></span>
+          <span id="park-location-badge" style="display:inline-block;font-size:0.75rem;font-weight:600;padding:2px 10px;border-radius:999px;background:#F3EFE4;color:#5A4320;border:1px solid #D8C9A8;"></span>
+        </div>
       </div>
 
-      <div style="background:#FFFFFF;border:1px solid #DFDBD0;border-radius:10px;padding:14px 18px;box-shadow:0 2px 8px rgba(30,56,43,0.03);">
-        <table class="table table-sm mb-0" style="font-size:0.9rem;--bs-table-bg:transparent;color:#223028;">
+      <div style="background:#FFFFFF;border:1px solid #DFDBD0;border-radius:8px;padding:8px 14px;box-shadow:0 2px 8px rgba(30,56,43,0.03);">
+        <table class="table table-sm mb-0" style="font-size:0.86rem;--bs-table-bg:transparent;color:#223028;">
           <tbody>
-            <tr><th id="stat-lbl-1" scope="row" style="color:#4A5B51;border-color:#EAE6DA;">Years Shown</th><td id="stat-val-1" class="text-end fw-semibold" style="border-color:#EAE6DA;"></td></tr>
-            <tr><th id="stat-lbl-2" scope="row" style="color:#4A5B51;border-color:#EAE6DA;">End-Year Visits</th><td id="stat-val-2" class="text-end fw-semibold" style="border-color:#EAE6DA;"></td></tr>
-            <tr><th id="stat-lbl-3" scope="row" style="color:#4A5B51;border-color:#EAE6DA;">Peak Year in Range</th><td id="stat-val-3" class="text-end fw-semibold" style="border-color:#EAE6DA;"></td></tr>
-            <tr><th id="stat-lbl-4" scope="row" style="color:#4A5B51;border-color:#EAE6DA;">Lowest Year in Range</th><td id="stat-val-4" class="text-end fw-semibold" style="border-color:#EAE6DA;"></td></tr>
-            <tr><th id="stat-lbl-5" scope="row" style="color:#4A5B51;border-color:#EAE6DA;">Median Annual Visits</th><td id="stat-val-5" class="text-end fw-semibold" style="border-color:#EAE6DA;"></td></tr>
-            <tr><th id="stat-lbl-6" scope="row" style="color:#4A5B51;border-bottom:none;">Total Visits in Range</th><td id="stat-val-6" class="text-end fw-semibold" style="border-bottom:none;"></td></tr>
+            <tr><th id="stat-lbl-1" scope="row" style="color:#4A5B51;border-color:#EAE6DA;padding:3px 6px;">Years Shown</th><td id="stat-val-1" class="text-end fw-semibold" style="border-color:#EAE6DA;padding:3px 6px;"></td></tr>
+            <tr><th id="stat-lbl-2" scope="row" style="color:#4A5B51;border-color:#EAE6DA;padding:3px 6px;">End-Year Visits</th><td id="stat-val-2" class="text-end fw-semibold" style="border-color:#EAE6DA;padding:3px 6px;"></td></tr>
+            <tr><th id="stat-lbl-3" scope="row" style="color:#4A5B51;border-color:#EAE6DA;padding:3px 6px;">Peak Year in Range</th><td id="stat-val-3" class="text-end fw-semibold" style="border-color:#EAE6DA;padding:3px 6px;"></td></tr>
+            <tr><th id="stat-lbl-4" scope="row" style="color:#4A5B51;border-color:#EAE6DA;padding:3px 6px;">Lowest Year in Range</th><td id="stat-val-4" class="text-end fw-semibold" style="border-color:#EAE6DA;padding:3px 6px;"></td></tr>
+            <tr><th id="stat-lbl-5" scope="row" style="color:#4A5B51;border-color:#EAE6DA;padding:3px 6px;">Median Annual Visits</th><td id="stat-val-5" class="text-end fw-semibold" style="border-color:#EAE6DA;padding:3px 6px;"></td></tr>
+            <tr><th id="stat-lbl-6" scope="row" style="color:#4A5B51;border-bottom:none;padding:3px 6px;">Total Visits in Range</th><td id="stat-val-6" class="text-end fw-semibold" style="border-bottom:none;padding:3px 6px;"></td></tr>
           </tbody>
         </table>
       </div>
 
-      <div class="mt-3 pt-2" style="border-top:1px dashed #DCD6C5;">
-        <div style="font-size:0.75rem;text-transform:uppercase;letter-spacing:0.06em;font-weight:700;color:#526357;margin-bottom:2px;">
+      <div class="mt-2 pt-1 d-flex justify-content-between align-items-center" style="border-top:1px dashed #DCD6C5;">
+        <span style="font-size:0.75rem;text-transform:uppercase;letter-spacing:0.06em;font-weight:700;color:#526357;">
           Official Park Site
-        </div>
-        <a id="park-nps-link" href="https://www.nps.gov" target="_blank" rel="noopener noreferrer" style="font-size:0.95rem;font-weight:700;color:#BD7956;text-decoration:underline;text-underline-offset:3px;display:inline-flex;align-items:center;gap:4px;">
+        </span>
+        <a id="park-nps-link" href="https://www.nps.gov" target="_blank" rel="noopener noreferrer" style="font-size:0.86rem;font-weight:700;color:#BD7956;text-decoration:underline;text-underline-offset:3px;display:inline-flex;align-items:center;gap:4px;">
           <span id="park-nps-text">Explore on NPS.gov</span>
-          <span aria-hidden="true" style="font-size:0.85rem;">↗</span>
+          <span aria-hidden="true" style="font-size:0.8rem;">↗</span>
         </a>
       </div>
     </div>
@@ -314,44 +279,20 @@ const fmt = new Intl.NumberFormat("en-US");
   }
 
 
-  const catSel = document.getElementById("park-cat-filter");
   const parkSel = document.getElementById("park-art-select");
-  const compareSel = document.getElementById("park-compare-select");
-  const yearSel = document.getElementById("year-select");
 
-  for (let y = 2025; y >= 2000; y--) {
-    const opt = document.createElement("option");
-    opt.value = y;
-    opt.textContent = y;
-    yearSel.appendChild(opt);
-  }
-
-  function populateCompareDropdown() {
-    compareSel.innerHTML = `<option value="">-- None (Single Park View) --</option>`;
+  function populateParkDropdown(preferredPark) {
+    parkSel.innerHTML = "";
+    let chosenIdx = -1;
     PARKS.forEach((d, idx) => {
       const opt = document.createElement("option");
       opt.value = idx;
       opt.textContent = d.park;
-      compareSel.appendChild(opt);
-    });
-  }
-
-  function populateParkDropdown(preferredPark) {
-    const cat = catSel.value;
-    parkSel.innerHTML = "";
-    let chosenIdx = -1;
-    PARKS.forEach((d, idx) => {
-      const matchesCat = (cat === "ALL" || d.park_type === cat);
-      if (matchesCat) {
-        const opt = document.createElement("option");
-        opt.value = idx;
-        opt.textContent = d.park;
-        if (d.park === preferredPark) {
-          opt.selected = true;
-          chosenIdx = idx;
-        }
-        parkSel.appendChild(opt);
+      if (d.park === preferredPark) {
+        opt.selected = true;
+        chosenIdx = idx;
       }
+      parkSel.appendChild(opt);
     });
     if (chosenIdx === -1 && parkSel.options.length > 0) {
       parkSel.options[0].selected = true;
@@ -362,8 +303,6 @@ const fmt = new Intl.NumberFormat("en-US");
     const idx = Number(parkSel.value);
     const d = PARKS[idx];
     if (!d) return;
-    const selYearVal = yearSel.value;
-    const isAll = (selYearVal === "ALL");
 
     const allYrs = d.years;
     const allVis = d.visits;
@@ -388,7 +327,7 @@ const fmt = new Intl.NumberFormat("en-US");
     }
     const posterCaption = document.getElementById("park-poster-caption");
     if (posterCaption) {
-      posterCaption.textContent = d.park + " • Historic Poster";
+      posterCaption.textContent = "";
     }
     document.getElementById("park-art-category-badge").textContent = d.park_type;
 
@@ -406,49 +345,23 @@ const fmt = new Intl.NumberFormat("en-US");
       }
     }
 
-    let activeYear = null;
+    document.getElementById("stat-lbl-1").textContent = "Years Shown";
+    document.getElementById("stat-val-1").textContent = `${allYrs[0]}–${allYrs[latestIdx]} (${n} yrs)`;
 
-    if (isAll) {
-      document.getElementById("stat-lbl-1").textContent = "Years Shown";
-      document.getElementById("stat-val-1").textContent = `${allYrs[0]}–${allYrs[latestIdx]} (${n} yrs)`;
+    document.getElementById("stat-lbl-2").textContent = `End-Year Visits (${allYrs[latestIdx]})`;
+    document.getElementById("stat-val-2").textContent = fmt.format(allVis[latestIdx]);
 
-      document.getElementById("stat-lbl-2").textContent = `End-Year Visits (${allYrs[latestIdx]})`;
-      document.getElementById("stat-val-2").textContent = fmt.format(allVis[latestIdx]);
+    document.getElementById("stat-lbl-3").textContent = "Peak Year in Range";
+    document.getElementById("stat-val-3").textContent = `${allYrs[peakIdx]} (${fmt.format(maxVal)})`;
 
-      document.getElementById("stat-lbl-3").textContent = "Peak Year in Range";
-      document.getElementById("stat-val-3").textContent = `${allYrs[peakIdx]} (${fmt.format(maxVal)})`;
+    document.getElementById("stat-lbl-4").textContent = "Lowest Year in Range";
+    document.getElementById("stat-val-4").textContent = `${allYrs[minIdx]} (${fmt.format(minVal)})`;
 
-      document.getElementById("stat-lbl-4").textContent = "Lowest Year in Range";
-      document.getElementById("stat-val-4").textContent = `${allYrs[minIdx]} (${fmt.format(minVal)})`;
+    document.getElementById("stat-lbl-5").textContent = "Median Annual Visits";
+    document.getElementById("stat-val-5").textContent = fmt.format(medVal);
 
-      document.getElementById("stat-lbl-5").textContent = "Median Annual Visits";
-      document.getElementById("stat-val-5").textContent = fmt.format(medVal);
-
-      document.getElementById("stat-lbl-6").textContent = "Total Visits in Range";
-      document.getElementById("stat-val-6").textContent = fmt.format(totVal);
-    } else {
-      activeYear = Number(selYearVal);
-      const targetIdx = allYrs.indexOf(activeYear);
-
-      document.getElementById("stat-lbl-1").textContent = "Selected Year";
-      document.getElementById("stat-val-1").textContent = `${activeYear}`;
-
-      document.getElementById("stat-lbl-2").textContent = "Annual Recreation Visits";
-      document.getElementById("stat-val-2").textContent = targetIdx !== -1 ? fmt.format(allVis[targetIdx]) : "Not Reported";
-
-      document.getElementById("stat-lbl-3").textContent = "National Park System Rank";
-      document.getElementById("stat-val-3").textContent = targetIdx !== -1 ? `#${allRnks[targetIdx]} of ${allUnts[targetIdx]} units` : "N/A";
-
-      document.getElementById("stat-lbl-4").textContent = "Peak Year (2000–2025)";
-      document.getElementById("stat-val-4").textContent = `${allYrs[peakIdx]} (${fmt.format(maxVal)})`;
-
-      document.getElementById("stat-lbl-5").textContent = "Median Annual Visits";
-      document.getElementById("stat-val-5").textContent = fmt.format(medVal);
-
-      document.getElementById("stat-lbl-6").textContent = "Total Visits (2000–2025)";
-      document.getElementById("stat-val-6").textContent = fmt.format(totVal);
-    }
-
+    document.getElementById("stat-lbl-6").textContent = "Total Visits in Range";
+    document.getElementById("stat-val-6").textContent = fmt.format(totVal);
 
     const npsLink = document.getElementById("park-nps-link");
     const npsText = document.getElementById("park-nps-text");
@@ -487,14 +400,8 @@ const fmt = new Intl.NumberFormat("en-US");
           text: hoverTxt,
           hovertemplate: "%{text}<extra></extra>",
           showlegend: false
-        }
-      ];
-
-      let chartAnnotations = [];
-      let chartTitle = `<b>${esc(d.park)} — Yearly Recreation Visits (${allYrs[0]}–${allYrs[latestIdx]})</b>`;
-
-      if (isAll) {
-        traces.push({
+        },
+        {
           x: [allYrs[peakIdx]],
           y: [allVis[peakIdx]],
           type: "scatter",
@@ -504,9 +411,11 @@ const fmt = new Intl.NumberFormat("en-US");
           text: [hoverTxt[peakIdx]],
           hovertemplate: "<b>Peak Year</b><br>%{text}<extra></extra>",
           showlegend: false
-        });
+        }
+      ];
 
-        chartAnnotations.push({
+      const chartAnnotations = [
+        {
           x: allYrs[peakIdx],
           y: allVis[peakIdx],
           text: `Peak (${allYrs[peakIdx]}): ${fmt.format(allVis[peakIdx])}`,
@@ -520,76 +429,12 @@ const fmt = new Intl.NumberFormat("en-US");
           bordercolor: "#D89E44",
           borderwidth: 1.2,
           font: { size: 11.5, color: "#1E382B" }
-        });
-      } else {
-        const targetIdx = allYrs.indexOf(activeYear);
-        if (targetIdx !== -1) {
-          chartTitle = `<b>${esc(d.park)} — Yearly Recreation Visits (Highlighting ${activeYear})</b>`;
-
-          traces.push({
-            x: [activeYear],
-            y: [allVis[targetIdx]],
-            type: "scatter",
-            mode: "markers",
-            name: `Year ${activeYear}`,
-            marker: { color: "#D89E44", size: 14, line: { color: "#1B3326", width: 2.2 } },
-            text: [hoverTxt[targetIdx]],
-            hovertemplate: `<b>Selected Year: ${activeYear}</b><br>%{text}<extra></extra>`,
-            showlegend: false
-          });
-
-          chartAnnotations.push({
-            x: activeYear,
-            y: allVis[targetIdx],
-            text: `${activeYear}: ${fmt.format(allVis[targetIdx])} (Rank #${allRnks[targetIdx]})`,
-            showarrow: true,
-            arrowhead: 2,
-            arrowsize: 0.8,
-            arrowcolor: "#1B3326",
-            ax: activeYear > (allYrs[0] + allYrs[latestIdx]) / 2 ? -65 : 65,
-            ay: -32,
-            bgcolor: "#FAF7F0",
-            bordercolor: "#D89E44",
-            borderwidth: 1.4,
-            font: { size: 11.5, color: "#1E382B" }
-          });
         }
-      }
-
-      // Check if comparison park is selected
-      const compVal = compareSel.value;
-      let hasComp = false;
-      if (compVal !== "" && Number(compVal) !== idx) {
-        const compPark = PARKS[Number(compVal)];
-        if (compPark) {
-          hasComp = true;
-          chartTitle = `<b>${esc(d.park)} vs. ${esc(compPark.park)} — Comparative Visits</b>`;
-          const compHover = compPark.years.map((yr, i) =>
-            `<b>${esc(compPark.park)}</b><br>` +
-            `Year: ${yr}<br>` +
-            `Recreation visits: ${fmt.format(compPark.visits[i])}<br>` +
-            `Rank: #${compPark.ranks[i]} of ${compPark.units[i]} units`
-          );
-          traces.push({
-            x: compPark.years,
-            y: compPark.visits,
-            type: "scatter",
-            mode: "lines+markers",
-            name: compPark.park,
-            line: { color: "#BD7956", width: 2.8, dash: "dot" },
-            marker: { color: "#BD7956", size: 7.5, symbol: "diamond" },
-            text: compHover,
-            hovertemplate: "%{text}<extra></extra>",
-            showlegend: true
-          });
-          traces[0].showlegend = true;
-          traces[0].name = d.park;
-        }
-      }
+      ];
 
       const layout = {
         title: {
-          text: chartTitle,
+          text: `<b>${esc(d.park)} — Yearly Recreation Visits (${allYrs[0]}–${allYrs[latestIdx]})</b>`,
           x: 0,
           xanchor: "left",
           font: { family: "Georgia, Palatino, serif", size: 17, color: "#1E382B" }
@@ -597,23 +442,13 @@ const fmt = new Intl.NumberFormat("en-US");
         paper_bgcolor: "#FAF7F0",
         plot_bgcolor: "#FAF7F0",
         hovermode: "closest",
-        showlegend: hasComp,
-        legend: {
-          orientation: "h",
-          x: 0,
-          y: 1.12,
-          yanchor: "bottom",
-          bgcolor: "rgba(250, 247, 240, 0.9)",
-          bordercolor: "#DFDBD0",
-          borderwidth: 1,
-          font: { family: "system-ui, sans-serif", size: 12, color: "#1E382B" }
-        },
+        showlegend: false,
         hoverlabel: {
           bgcolor: "#FAF7F0",
           bordercolor: "#C8C2B0",
           font: { family: "system-ui, sans-serif", size: 12.5, color: "#1E382B" }
         },
-        margin: { t: hasComp ? 64 : 48, r: 22, b: 44, l: 74 },
+        margin: { t: 48, r: 22, b: 44, l: 74 },
         xaxis: {
           title: "",
           tickformat: "d",
@@ -641,17 +476,8 @@ const fmt = new Intl.NumberFormat("en-US");
     }
   }
 
-  populateCompareDropdown();
   populateParkDropdown("Acadia NP");
-
-  catSel.addEventListener("change", () => {
-    const curName = PARKS[Number(parkSel.value)] ? PARKS[Number(parkSel.value)].park : "Acadia NP";
-    populateParkDropdown(curName);
-    renderAll();
-  });
   parkSel.addEventListener("change", renderAll);
-  yearSel.addEventListener("change", renderAll);
-  compareSel.addEventListener("change", renderAll);
 
   if (document.readyState === "loading") {
     document.addEventListener("DOMContentLoaded", renderAll);
@@ -666,11 +492,10 @@ const fmt = new Intl.NumberFormat("en-US");
 attachDependencies(ui, list(plotly:::plotlyMainBundle()))
 ```
 
-## Monthly Visitation
+## 🗓️ Monthly Visitation
 
 ```{r}
 #| label: monthly-visitation-explorer
-#| column: page-inset
 
 monthly_exports <- list.files(
   "nps_data/monthly_data",
@@ -705,18 +530,38 @@ monthly_json <- toJSON(
 
 monthly_ui <- HTML(paste0(
 '
-<div style="background:#FAF7F0;border:1px solid #D5D2C4;border-radius:14px;padding:18px 20px;margin-top:8px;box-shadow:0 4px 16px rgba(30,56,43,0.04);">
-  <div class="row g-3 align-items-end mb-3">
-    <div class="col-md-4">
-      <label for="monthly-month" class="form-label fw-semibold">Month</label>
+<div class="np-card" style="position:relative;background:#FAF7F0;border:1px solid #D5D2C4;border-radius:14px;padding:22px 24px;box-shadow:0 6px 20px rgba(30,56,43,0.05);overflow:visible;">
+  <div class="np-pin"></div>
+  <div class="np-tape np-tape-top-left np-tape-topo" style="width: 85px; height: 18px; top: -10px; left: 24px; transform: rotate(-4deg); z-index: 10;"></div>
+  <div class="np-tape np-tape-top-right np-tape-terracotta" style="width: 80px; height: 18px; top: -10px; right: 28px; transform: rotate(3deg); z-index: 10;"></div>
+  <div style="position:absolute; top:-16px; right:72px; width:22px; z-index:15; pointer-events:none;">
+    <img src="images/scrapbook/clip_paperclip_brass.svg" alt="Brass Paperclip" style="width:100%; transform: rotate(10deg);" />
+  </div>
+  <div style="position:absolute; right:-14px; top:28px; width:44px; z-index:5; pointer-events:none;" class="d-none d-lg-block np-scrapbook-asset">
+    <img src="images/scrapbook/pin_compass.svg" alt="Compass Pin" style="width:100%; opacity:0.9;" />
+  </div>
+  <div style="position:absolute; left:-14px; bottom:-12px; width:48px; z-index:5; pointer-events:none;" class="d-none d-lg-block np-scrapbook-asset">
+    <img src="images/scrapbook/botanical_fern.svg" alt="Fern" style="width:100%; opacity:0.88; transform: rotate(-12deg);" />
+  </div>
+
+  <div class="np-card-header mb-3">
+    <div>
+      <span class="np-badge np-badge-forest">Seasonal Flow</span>
+      <h3 style="font-size: 1.3rem; margin: 6px 0 0 0; color: #1E382B; font-family: var(--np-font-display);">Monthly Visitation Patterns &amp; Top 10 Parks</h3>
+    </div>
+  </div>
+
+  <div class="row g-2 g-md-3 align-items-end mb-3">
+    <div class="col-auto" style="min-width: 140px;">
+      <label for="monthly-month" class="form-label fw-semibold mb-1" style="font-size: 0.88rem;">Month</label>
       <select id="monthly-month" class="form-select"></select>
     </div>
-    <div class="col-md-4">
-      <label for="monthly-year" class="form-label fw-semibold">Year for park comparison</label>
+    <div class="col-auto" style="min-width: 120px;">
+      <label for="monthly-year" class="form-label fw-semibold mb-1" style="font-size: 0.88rem;">Year</label>
       <select id="monthly-year" class="form-select"></select>
     </div>
-    <div class="col-md-4">
-      <label for="monthly-park" class="form-label fw-semibold">Park trend</label>
+    <div class="col-auto" style="min-width: 240px; max-width: 380px;">
+      <label for="monthly-park" class="form-label fw-semibold mb-1" style="font-size: 0.88rem;">Park</label>
       <select id="monthly-park" class="form-select"></select>
     </div>
   </div>
@@ -724,9 +569,20 @@ monthly_ui <- HTML(paste0(
     Hover over a point or bar for exact recreation visits. Park rankings include
     only units reporting data for the selected month and year.
   </p>
-  <div class="row g-3">
-    <div class="col-lg-7"><div id="monthly-trend-chart" style="height:380px;"></div></div>
-    <div class="col-lg-5"><div id="monthly-ranking-chart" style="height:380px;"></div></div>
+  <div class="row g-4 justify-content-center">
+    <div class="col-12"><div id="monthly-trend-chart" style="height:380px; width:100%;"></div></div>
+    <div class="col-12"><div id="monthly-ranking-chart" style="height:400px; width:100%;"></div></div>
+  </div>
+
+  <div class="np-field-note mt-3" style="position:relative;">
+    <div class="np-tape np-tape-top-left np-tape-gingham np-tape-sm" style="top: -9px; left: 22px;"></div>
+    <div style="position:absolute; top:-14px; right:24px; width:20px; z-index:12; pointer-events:none;">
+      <img src="images/scrapbook/clip_paperclip_brass.svg" alt="Paperclip" style="width:100%; transform: rotate(-8deg);" />
+    </div>
+    <div class="np-field-note-hand">Field Note: Tracking Seasonal Surges &amp; Off-Peak Windows</div>
+    <p class="np-field-note-body">
+      National park visitation follows a powerful seasonal pulse. Mountain and northern parks experience dramatic peaks from June through August, while desert parks in Utah, Arizona, and California see their highest attendance during mild spring and late autumn months.
+    </p>
   </div>
 </div>
 <script>
@@ -767,7 +623,7 @@ monthly_ui <- HTML(paste0(
       marker: { color: "#D89E44", size: 8 },
       hovertemplate: "%{x}: %{y:,.0f} visits<extra></extra>"
     }], {
-      title: { text: `Monthly visits at ${park} — ${year}`, x: 0, font: { color: "#1E382B", size: 16 } },
+      title: { text: `Monthly visits at ${park} — ${year}`, x: 0.5, xanchor: "center", font: { color: "#1E382B", size: 16 } },
       paper_bgcolor: "#FAF7F0",
       plot_bgcolor: "#FAF7F0",
       margin: { t: 55, r: 20, b: 45, l: 70 },
@@ -783,7 +639,7 @@ monthly_ui <- HTML(paste0(
       marker: { color: rankedRows.map(row => row.park === park ? "#D89E44" : "#B06242") },
       hovertemplate: "%{y}<br>%{x:,.0f} visits<extra></extra>"
     }], {
-      title: { text: `Top 10 parks — ${monthNames[month]} ${year}`, x: 0, font: { color: "#1E382B", size: 16 } },
+      title: { text: `Top 10 parks — ${monthNames[month]} ${year}`, x: 0.5, xanchor: "center", font: { color: "#1E382B", size: 16 } },
       paper_bgcolor: "#FAF7F0",
       plot_bgcolor: "#FAF7F0",
       margin: { t: 55, r: 20, b: 80, l: 150 },
@@ -805,6 +661,14 @@ monthly_ui <- HTML(paste0(
   monthSelect.addEventListener("change", renderMonthlyCharts);
   yearSelect.addEventListener("change", renderMonthlyCharts);
   parkSelect.addEventListener("change", renderMonthlyCharts);
+  
+  const monthlyTabLink = document.querySelector(\'a[data-bs-target="#tabset-1-2"], a[href="#tabset-1-2"], #tabset-1-2-tab\');
+  if (monthlyTabLink) {
+    monthlyTabLink.addEventListener("shown.bs.tab", () => {
+      setTimeout(renderMonthlyCharts, 50);
+    });
+  }
+
   renderMonthlyCharts();
 })();
 </script>
@@ -817,20 +681,23 @@ attachDependencies(monthly_ui, list(plotly:::plotlyMainBundle()))
 
 :::
 
-::: {.np-card-warm .mt-4}
+::: {.np-card-warm .mt-4 style="position:relative;"}
+<div class="d-none d-lg-block np-scrapbook-asset np-trail-post-marker">
+  <img src="images/scrapbook/sign_trail_post.svg" alt="Trail Post Marker" style="width:100%; opacity:0.92;" />
+</div>
 <div class="d-flex align-items-center justify-content-between mb-2">
-  <h4 style="font-size: 1.15rem; margin: 0; color: #1F2E25;">Continue Exploring the Journal</h4>
-  <span class="np-stamp">Field Chapters</span>
+  <h4 style="font-size: 1.15rem; margin: 0; color: #4A341E; font-family: var(--np-font-display);">Continue Along the Trail</h4>
+  <span class="np-stamp np-stamp-wood">Trailhead Markers</span>
 </div>
 <p style="color: #526357; font-size: 0.94rem; margin-bottom: 12px;">
-Follow the trail forward to explore park rankings, state maps, or camping wilderness stays:
+Follow the carved trail signs to explore the other field reports in this journal:
 </p>
-<div class="d-flex flex-wrap gap-2">
-  <a href="index.qmd" class="btn btn-sm" style="background:#FAF6ED; border:1px solid #334D3D; color:#334D3D; font-weight:600; border-radius:20px; padding:6px 14px;">🏕️ The Big Picture</a>
-  <a href="top-parks.qmd" class="btn btn-sm" style="background:#FAF6ED; border:1px solid #BD7956; color:#BD7956; font-weight:600; border-radius:20px; padding:6px 14px;">🏆 Top Parks</a>
-  <a href="map.qmd" class="btn btn-sm" style="background:#FAF6ED; border:1px solid #334D3D; color:#334D3D; font-weight:600; border-radius:20px; padding:6px 14px;">🗺️ Map by State</a>
-  <a href="camping.qmd" class="btn btn-sm" style="background:#FAF6ED; border:1px solid #334D3D; color:#334D3D; font-weight:600; border-radius:20px; padding:6px 14px;">⛺ Camping & Stays</a>
-  <a href="story.qmd" class="btn btn-sm" style="background:#FAF6ED; border:1px solid #526357; color:#526357; font-weight:600; border-radius:20px; padding:6px 14px;">📈 Shifts After 2020</a>
-  <a href="about.qmd" class="btn btn-sm" style="background:#FAF6ED; border:1px solid #849477; color:#334D3D; font-weight:600; border-radius:20px; padding:6px 14px;">📖 About & Data Notes</a>
+<div class="np-trail-signs-container">
+  <a href="index.qmd" class="np-trail-sign">🏕️ The Big Picture</a>
+  <a href="map.qmd" class="np-trail-sign">🗺️ Map by State</a>
+  <a href="top-parks.qmd" class="np-trail-sign">🏆 Top Parks</a>
+  <a href="camping.qmd" class="np-trail-sign">⛺ Camping &amp; Stays</a>
+  <a href="story.qmd" class="np-trail-sign">📈 Shifts After 2020</a>
+  <a href="about.qmd" class="np-trail-sign">📖 About &amp; Data Notes</a>
 </div>
 :::

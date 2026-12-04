@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 260 260" width="100%" height="100%">
+  <defs>
+    <filter id="badgeShadowWild" x="-10%" y="-10%" width="125%" height="125%">
+      <feDropShadow dx="0" dy="4" stdDeviation="4" flood-color="#1F2E25" flood-opacity="0.25"/>
+    </filter>
+    <path id="wildTopArc" d="M 42,130 A 88,88 0 0,1 218,130" fill="none" />
+    <path id="wildBottomArc" d="M 30,130 A 100,100 0 0,0 230,130" fill="none" />
+  </defs>
+
+  <!-- Outer Shadow & Base Patch -->
+  <circle cx="130" cy="130" r="122" fill="#FAF6ED" stroke="#DCD6C5" stroke-width="2" filter="url(#badgeShadowWild)"/>
+  <circle cx="130" cy="130" r="118" fill="#9F5939" stroke="#7E4226" stroke-width="2"/>
+  
+  <!-- Stitched Ring -->
+  <circle cx="130" cy="130" r="110" fill="none" stroke="#FAF6ED" stroke-width="2.5" stroke-dasharray="5,4"/>
+  <circle cx="130" cy="130" r="104" fill="#BD7956"/>
+
+  <!-- Top Arc Text -->
+  <text font-family="'DM Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" 
+        font-size="13" font-weight="800" fill="#FAF6ED" letter-spacing="2.5">
+    <textPath href="#wildTopArc" startOffset="50%" text-anchor="middle">★ WILD &amp; SCENIC ★</textPath>
+  </text>
+
+  <!-- Camp / Night Nature Icon (Upper center) -->
+  <g transform="translate(130, 83)">
+    <!-- Crescent Moon -->
+    <path d="M 18,-20 A 10,10 0 0,1 22,-2 A 13,13 0 1,0 18,-20 Z" fill="#D8B866"/>
+    <!-- Pine Tree Left -->
+    <polygon points="-22,18 -14,2 -6,18" fill="#1F2E25"/>
+    <!-- A-Frame Tent Center -->
+    <polygon points="0,-12 -18,18 18,18" fill="#FAF6ED"/>
+    <polygon points="0,-12 0,18 18,18" fill="#EDE8DB"/>
+    <!-- Tent Door -->
+    <polygon points="0,0 -8,18 8,18" fill="#1F2E25"/>
+    <!-- Pine Tree Right -->
+    <polygon points="8,18 16,5 24,18" fill="#1F2E25"/>
+  </g>
+
+  <!-- Center Bold Banner -->
+  <rect x="28" y="112" width="204" height="42" rx="6" fill="#1F2E25" stroke="#FAF6ED" stroke-width="1.5"/>
+  <text x="130" y="141" 
+        font-family="'DM Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" 
+        font-size="24" font-weight="900" fill="#FAF6ED" letter-spacing="3" text-anchor="middle">
+    CAMPING
+  </text>
+
+  <!-- Subtitle Text -->
+  <text x="130" y="171" 
+        font-family="'DM Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" 
+        font-size="12" font-weight="800" fill="#FAF6ED" letter-spacing="2.5" text-anchor="middle">
+    WILDERNESS STAYS
+  </text>
+
+  <!-- Bottom Arc Text -->
+  <text font-family="'DM Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" 
+        font-size="12" font-weight="800" fill="#FAF3DE" letter-spacing="2.5">
+    <textPath href="#wildBottomArc" startOffset="50%" text-anchor="middle">★ UNDER THE STARS ★</textPath>
+  </text>
+</svg>

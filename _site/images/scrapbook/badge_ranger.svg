@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 260 260" width="100%" height="100%">
+  <defs>
+    <filter id="badgeShadow" x="-10%" y="-10%" width="125%" height="125%">
+      <feDropShadow dx="0" dy="4" stdDeviation="4" flood-color="#3A180E" flood-opacity="0.28"/>
+    </filter>
+    <path id="rangerTopArc" d="M 42,130 A 88,88 0 0,1 218,130" fill="none" />
+    <path id="rangerBottomArc" d="M 30,130 A 100,100 0 0,0 230,130" fill="none" />
+  </defs>
+
+  <!-- Outer Shadow & Base Patch (Canyon Terracotta) -->
+  <circle cx="130" cy="130" r="122" fill="#FAF6ED" stroke="#DCD6C5" stroke-width="2" filter="url(#badgeShadow)"/>
+  <circle cx="130" cy="130" r="118" fill="#6B2D18" stroke="#4D1E0E" stroke-width="2"/>
+  
+  <!-- Stitched Ring -->
+  <circle cx="130" cy="130" r="110" fill="none" stroke="#D8B866" stroke-width="2.5" stroke-dasharray="5,4"/>
+  <circle cx="130" cy="130" r="104" fill="#9E4324"/>
+
+  <!-- Top Arc Text -->
+  <text font-family="'DM Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" 
+        font-size="13" font-weight="800" fill="#FAF6ED" letter-spacing="2.5">
+    <textPath href="#rangerTopArc" startOffset="50%" text-anchor="middle">★ NATIONAL PARKS ★</textPath>
+  </text>
+
+  <!-- Mountain Peak / Shield Icon (Upper center) -->
+  <g transform="translate(130, 82)">
+    <!-- Mountain Peaks -->
+    <polygon points="-32,22 0,-14 32,22" fill="#D8B866" opacity="0.4"/>
+    <polygon points="-24,22 0,-8 24,22" fill="#FAF6ED"/>
+    <polygon points="-8,22 8,22 18,7 4,-8 0,-8 -12,8" fill="#D8B866"/>
+    <!-- Gold Star above peaks -->
+    <path d="M 0,-24 L 2.5,-16 L 10.5,-16 L 4,-11 L 6.5,-3 L 0,-8 L -6.5,-3 L -4,-11 L -10.5,-16 L -2.5,-16 Z" fill="#D8B866"/>
+  </g>
+
+  <!-- Center Bold Banner -->
+  <rect x="28" y="112" width="204" height="42" rx="6" fill="#D8B866" stroke="#FAF6ED" stroke-width="1.5"/>
+  <text x="130" y="141" 
+        font-family="'DM Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" 
+        font-size="24" font-weight="900" fill="#4D1E0E" letter-spacing="3" text-anchor="middle">
+    RANGER
+  </text>
+
+  <!-- Subtitle Text -->
+  <text x="130" y="171" 
+        font-family="'DM Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" 
+        font-size="12" font-weight="800" fill="#FAF6ED" letter-spacing="2.5" text-anchor="middle">
+    FIELD STATION
+  </text>
+
+  <!-- Bottom Arc Text -->
+  <text font-family="'DM Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" 
+        font-size="12" font-weight="800" fill="#D8B866" letter-spacing="2.5">
+    <textPath href="#rangerBottomArc" startOffset="50%" text-anchor="middle">★ TOP 10 PARKS ★</textPath>
+  </text>
+</svg>

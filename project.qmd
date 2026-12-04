@@ -1,6 +1,5 @@
 ---
 title: "A Year in the National Parks"
-subtitle: "A project proposal on visitation, seasons, and change"
 execute: 
  echo: false
 format:

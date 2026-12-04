@@ -1,6 +1,5 @@
 ---
 title: "Top Parks"
-subtitle: "Watch the ranking of the 10 busiest National Park Service units change from 2000 to 2025"
 execute:
   echo: false
   warning: false
@@ -8,16 +7,26 @@ execute:
 toc: false
 ---
 
-::: {.np-page-header}
-<span class="np-page-tag">Field Report No. 05 · Leaderboards</span>
-<h2 style="font-size: 1.65rem; margin-top: 6px; margin-bottom: 8px; color: #1F2E25;">The Top 10 Busiest Parks Through Time</h2>
-<p style="margin-bottom: 12px; color: #526357; max-width: 840px; font-size: 1.02rem;">
-Move the year slider to compare the <strong>10 reporting units with the highest attendance</strong> in each year from 2000 to 2025. Notice how open-access scenic corridors like the Blue Ridge Parkway and Golden Gate National Recreation Area consistently rank near the top alongside flagship wilderness parks.
-</p>
-<div class="np-sticker-cluster">
-  <span class="np-diecut-sticker">🥇 Annual Top 10</span>
-  <span class="np-diecut-sticker">🚗 Parkway Corridors</span>
-  <span class="np-diecut-sticker">🏔️ Wilderness Giants</span>
+```{=html}
+<style>
+#title-block-header {
+  display: none;
+}
+</style>
+```
+
+::: {.np-page-header style="position:relative; margin-bottom: 20px;"}
+<div class="np-badge-overlap np-floating">
+  <img src="images/scrapbook/badge_ranger.svg" alt="Ranger Badge" style="transform: rotate(-12deg); display: block;" />
+</div>
+<span class="np-page-tag" style="margin-bottom: 4px;">Field Report No. 04 · Leaderboards</span>
+<h2 style="font-size: 1.45rem; margin-top: 4px; margin-bottom: 4px; color: #1F2E25;">The Top 10 Busiest Parks (2000–2025)</h2>
+
+<div class="np-sticker-cluster mt-2">
+  <span class="np-diecut-sticker">🏆 Annual Top 10</span>
+  <span class="np-diecut-sticker">🛣️ Parkway Corridors</span>
+  <span class="np-diecut-sticker">⛰️ Wilderness Giants</span>
+  <span class="np-diecut-sticker">📊 26-Year Animated Race</span>
 </div>
 :::
 
@@ -32,7 +41,7 @@ annual_visits <- read_csv(
 ) |>
   filter(year >= 2000, year <= 2025)
 
-# Keep the consistent pool of all parks that ever entered the top 10 so Plotly smoothly interpolates every bar
+# Pool of parks that ever placed in the top 10 so Plotly smoothly tracks rank transitions
 ever_top10 <- annual_visits |>
   group_by(year) |>
   slice_max(recreation_visits, n = 10, with_ties = FALSE) |>
@@ -47,22 +56,51 @@ top_by_year <- annual_visits |>
   arrange(year, rank)
 ```
 
-::: {.np-card style="position:relative;"}
-<div class="np-tape np-tape-center np-tape-gold"></div>
-```{=html}
-<div class="np-card-header">
-  <h3 style="font-size: 1.35rem; margin: 0;">Compare the Annual Top 10 (2000–2025)</h3>
-  <span class="np-stamp">Animated Timeline</span>
-</div>
-```
+::: {.row .g-3 .mb-4}
+::: {.col-md-4}
+::: {.np-stat-box style="border-top: 4px solid #BD7956; position:relative;"}
+<div class="np-tape np-tape-top-left np-tape-sage np-tape-sm" style="top:-8px; left:16px;"></div>
+<span class="np-stat-label">🥇 All-Time #1 National Park</span>
+<div class="np-stat-value" style="color: #BD7956; font-size:1.45rem;">Great Smokies</div>
+<p class="np-stat-sub">12.1M+ annual visits · #1 every year since 1944</p>
+:::
+:::
 
-<p style="color: #526357; font-size: 0.96rem; margin-bottom: 14px;">
-Press play or drag the year slider below the chart to watch rankings shift across 26 years. Hover over any bar to view the exact annual visit count and ranking.
-</p>
+::: {.col-md-4}
+::: {.np-stat-box style="border-top: 4px solid #4A7C82; position:relative;"}
+<div class="np-tape np-tape-top-right np-tape-gingham np-tape-sm" style="top:-8px; right:16px;"></div>
+<span class="np-stat-label">🛣️ Most-Driven Parkway</span>
+<div class="np-stat-value" style="color: #4A7C82; font-size:1.45rem;">Blue Ridge Pkwy</div>
+<p class="np-stat-sub">15.7M+ annual motorists &amp; mountain cruisers</p>
+:::
+:::
+
+::: {.col-md-4}
+::: {.np-stat-box style="border-top: 4px solid #334D3D; position:relative;"}
+<div class="np-tape np-tape-top-left np-tape-gold np-tape-sm" style="top:-8px; left:16px;"></div>
+<span class="np-stat-label">📈 Decade Climber</span>
+<div class="np-stat-value" style="color: #334D3D; font-size:1.45rem;">Zion Canyon</div>
+<p class="np-stat-sub">Surged from #10 to #2 during the 2010s outdoor boom</p>
+:::
+:::
+:::
+
+::: {.np-card style="position:relative; padding: 22px 24px; margin-bottom: 24px;"}
+<div class="np-tape np-tape-center np-tape-gold"></div>
+<div style="position:absolute; top:-16px; left:42px; width:22px; z-index:15; pointer-events:none;">
+  <img src="images/scrapbook/clip_paperclip_brass.svg" alt="Brass Paperclip" style="width:100%; transform: rotate(-8deg);" />
+</div>
+<div style="position:absolute; top:-16px; right:42px; width:34px; z-index:15; pointer-events:none;" class="d-none d-md-block">
+  <img src="images/scrapbook/pin_binoculars.svg" alt="Binoculars Pin" style="width:100%; opacity:0.92; transform: rotate(10deg);" />
+</div>
+<div style="position:absolute; right:-14px; bottom:-12px; width:50px; z-index:5; pointer-events:none;" class="d-none d-lg-block np-scrapbook-asset">
+  <img src="images/scrapbook/botanical_fern.svg" alt="Botanical Fern" style="width:100%; opacity:0.85;" />
+</div>
+
+<div style="max-width: 920px; margin: 0 auto;">
 
 ```{r}
 #| label: fig-top-parks
-#| column: page-inset
 
 plot_ly(
   data = top_by_year,
@@ -70,7 +108,7 @@ plot_ly(
   y = ~rank,
   type = "bar",
   orientation = "h",
-  height = 500,
+  height = 580,
   frame = ~year,
   ids = ~park,
   hovertext = ~paste0(
@@ -90,13 +128,17 @@ plot_ly(
   layout(
     paper_bgcolor = "#FFFFFF",
     plot_bgcolor = "#FAF6ED",
-    margin = list(l = 55, r = 190, t = 20, b = 55),
+    margin = list(l = 75, r = 75, t = 20, b = 80),
     xaxis = list(
-      title = list(text = "Annual recreation visits", font = list(color = "#526357", size = 12, family = "'DM Sans', sans-serif")),
+      title = list(
+        text = "Annual recreation visits",
+        font = list(color = "#526357", size = 12, family = "'DM Sans', sans-serif"),
+        standoff = 10
+      ),
       tickformat = "~s",
       gridcolor = "#EDE8DB",
       zeroline = FALSE,
-      range = c(0, 23500000),
+      range = c(0, 22000000),
       tickfont = list(color = "#526357", size = 11, family = "'DM Sans', sans-serif")
     ),
     yaxis = list(
@@ -112,17 +154,26 @@ plot_ly(
   ) |>
   animation_opts(
     frame = 1000,
-    transition = 800,
+    transition = 700,
     easing = "cubic-in-out",
     redraw = FALSE
   ) |>
   animation_slider(
-    currentvalue = list(prefix = "Year: ", font = list(color = "#1F2E25", family = "'DM Sans', sans-serif"))
+    currentvalue = list(
+      prefix = "Year: ",
+      font = list(color = "#1F2E25", size = 14, family = "'DM Sans', sans-serif")
+    ),
+    pad = list(t = 25, b = 10)
   ) |>
-  config(displayModeBar = FALSE)
+  config(displayModeBar = FALSE, responsive = TRUE)
 ```
+</div>
 
-::: {.np-field-note}
+::: {.np-field-note style="position:relative;"}
+<div class="np-tape np-tape-top-left np-tape-terracotta np-tape-sm" style="top: -9px; left: 20px;"></div>
+<div style="position:absolute; top:-14px; right:28px; width:20px; z-index:12; pointer-events:none;">
+  <img src="images/scrapbook/clip_paperclip_brass.svg" alt="Paperclip" style="width:100%; transform: rotate(8deg);" />
+</div>
 <div class="np-field-note-hand">Note: Why Parkways Dominate the Top Ranks</div>
 <p class="np-field-note-body">
 The Blue Ridge Parkway in North Carolina and Virginia regularly tops 15 million visits per year. Unlike self-contained parks like Yellowstone or Grand Canyon with guarded entrance gates, the Parkway features hundreds of open access intersections connecting mountain towns, welcoming both long-distance road trippers and daily regional commuters.
@@ -130,20 +181,23 @@ The Blue Ridge Parkway in North Carolina and Virginia regularly tops 15 million 
 :::
 :::
 
-::: {.np-card-warm .mt-4}
+::: {.np-card-warm .mt-4 style="position:relative;"}
+<div class="d-none d-lg-block np-scrapbook-asset np-trail-post-marker">
+  <img src="images/scrapbook/sign_trail_post.svg" alt="Trail Post Marker" style="width:100%; opacity:0.92;" />
+</div>
 <div class="d-flex align-items-center justify-content-between mb-2">
-  <h4 style="font-size: 1.15rem; margin: 0; color: #1F2E25;">Continue Exploring the Journal</h4>
-  <span class="np-stamp">Field Chapters</span>
+  <h4 style="font-size: 1.15rem; margin: 0; color: #4A341E; font-family: var(--np-font-display);">Continue Along the Trail</h4>
+  <span class="np-stamp np-stamp-wood">Trailhead Markers</span>
 </div>
 <p style="color: #526357; font-size: 0.94rem; margin-bottom: 12px;">
-Explore other chapters in the journal:
+Follow the carved trail signs to explore the other field reports in this journal:
 </p>
-<div class="d-flex flex-wrap gap-2">
-  <a href="index.qmd" class="btn btn-sm" style="background:#FAF6ED; border:1px solid #334D3D; color:#334D3D; font-weight:600; border-radius:20px; padding:6px 14px;">🏕️ The Big Picture</a>
-  <a href="explore.qmd" class="btn btn-sm" style="background:#FAF6ED; border:1px solid #334D3D; color:#334D3D; font-weight:600; border-radius:20px; padding:6px 14px;">🌲 Find Your Park</a>
-  <a href="map.qmd" class="btn btn-sm" style="background:#FAF6ED; border:1px solid #334D3D; color:#334D3D; font-weight:600; border-radius:20px; padding:6px 14px;">🗺️ Map by State</a>
-  <a href="camping.qmd" class="btn btn-sm" style="background:#FAF6ED; border:1px solid #D8B866; color:#8C6D1F; font-weight:600; border-radius:20px; padding:6px 14px;">⛺ Camping & Stays</a>
-  <a href="story.qmd" class="btn btn-sm" style="background:#FAF6ED; border:1px solid #526357; color:#526357; font-weight:600; border-radius:20px; padding:6px 14px;">📈 Shifts After 2020</a>
-  <a href="about.qmd" class="btn btn-sm" style="background:#FAF6ED; border:1px solid #849477; color:#334D3D; font-weight:600; border-radius:20px; padding:6px 14px;">📖 About & Data Notes</a>
+<div class="np-trail-signs-container">
+  <a href="index.qmd" class="np-trail-sign">🏕️ The Big Picture</a>
+  <a href="explore.qmd" class="np-trail-sign">🌲 Find Your Park</a>
+  <a href="map.qmd" class="np-trail-sign">🗺️ Map by State</a>
+  <a href="camping.qmd" class="np-trail-sign">⛺ Camping &amp; Stays</a>
+  <a href="story.qmd" class="np-trail-sign">📈 Shifts After 2020</a>
+  <a href="about.qmd" class="np-trail-sign">📖 About &amp; Data Notes</a>
 </div>
 :::
